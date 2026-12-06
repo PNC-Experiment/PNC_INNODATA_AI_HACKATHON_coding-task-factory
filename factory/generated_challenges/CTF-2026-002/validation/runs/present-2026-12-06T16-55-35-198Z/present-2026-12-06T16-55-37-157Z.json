@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "ctf-verifier-v1",
+  "verifierVersion": "1.0.0",
+  "challengeId": "CTF-2026-002",
+  "challengeTitle": "Harden leave review decisions",
+  "mode": "present",
+  "status": "UPDATED_FEATURE_VERIFIED",
+  "exitCode": 0,
+  "target": "/home/aidev/iboxed/Innodata/coding-task-factory/reports/work/CTF-2026-002-2026-12-06T16-55-35-198Z/reference",
+  "targetRevision": null,
+  "database": {
+    "disposable": true,
+    "name": "ctf_verify_1"
+  },
+  "startedAt": "2026-12-06T16:55:37.155Z",
+  "finishedAt": "2026-12-06T16:55:38.929Z",
+  "runtime": {
+    "node": "v22.23.5",
+    "platform": "linux"
+  },
+  "checks": [
+    {
+      "id": "A1",
+      "category": "acceptance",
+      "name": "Rejection without a note is refused and changes nothing",
+      "criteria": [
+        "AC1"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "400 and PENDING",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 12
+    },
+    {
+      "id": "A2",
+      "category": "acceptance",
+      "name": "Malformed leave id is a client error, not a server error",
+      "criteria": [
+        "AC2"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "400",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 6
+    },
+    {
+      "id": "A3",
+      "category": "acceptance",
+      "name": "Overlong review note is refused",
+      "criteria": [
+        "AC3"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "400",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 7
+    },
+    {
+      "id": "E1",
+      "category": "edge",
+      "name": "Exactly 500 characters is accepted",
+      "criteria": [
+        "AC3"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "200",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 10
+    },
+    {
+      "id": "R2",
+      "category": "regression",
+      "name": "A reasoned rejection still records the decision",
+      "criteria": [],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "REJECTED with note",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 11
+    },
+    {
+      "id": "R3",
+      "category": "regression",
+      "name": "Approval without a note is still allowed",
+      "criteria": [],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "APPROVED",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 10
+    },
+    {
+      "id": "R4",
+      "category": "regression",
+      "name": "A reviewed leave cannot be reviewed twice",
+      "criteria": [],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "404",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 12
+    },
+    {
+      "id": "R5",
+      "category": "regression",
+      "name": "Leave review queue still lists applications",
+      "criteria": [],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "200 array",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 5
+    },
+    {
+      "id": "S1",
+      "category": "security",
+      "name": "Student cannot review leave",
+      "criteria": [],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "403",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 5
+    },
+    {
+      "id": "S2",
+      "category": "security",
+      "name": "Anonymous review is denied",
+      "criteria": [],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "401",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 5
+    },
+    {
+      "id": "R1",
+      "category": "regression",
+      "name": "Health endpoint still works",
+      "criteria": [],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "200",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 1
+    }
+  ],
+  "summary": {
+    "acceptance": {
+      "passed": 3,
+      "total": 3
+    },
+    "edge": {
+      "passed": 1,
+      "total": 1
+    },
+    "regression": {
+      "passed": 5,
+      "total": 5
+    },
+    "security": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "fatal": null,
+  "limitations": [
+    "Checks exercise the HTTP review workflow; browser rendering is not covered.",
+    "The note-length limit is a policy choice (500), not a database constraint.",
+    "Target is not a git repository; revision is a filesystem snapshot only."
+  ]
+}

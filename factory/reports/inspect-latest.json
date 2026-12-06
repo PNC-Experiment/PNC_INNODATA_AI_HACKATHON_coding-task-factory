@@ -1,0 +1,840 @@
+{
+  "generatedAt": "2026-12-06T16:54:40.993Z",
+  "generator": "coding-task-factory v1.0.0",
+  "repository": {
+    "root": "/home/aidev/iboxed/Innodata/Sample_RUN_1/baseline_worktree",
+    "name": "smartnfc-attendance-suite",
+    "git": {
+      "isGit": true,
+      "revision": "45eda35c5a68ee3d33917479d6da7f30c3b6c28f",
+      "branch": "HEAD",
+      "dirty": false,
+      "changedFiles": []
+    },
+    "snapshot": {
+      "hash": "530c517e9768a4449bf9d06bbe2d147e7b2f6789fa90f33ff0743982931f07e0",
+      "fileCount": 103,
+      "excludedSensitive": []
+    },
+    "totalFiles": 111,
+    "totalBytes": 2047213,
+    "languages": [
+      {
+        "language": "TypeScript (React)",
+        "files": 43,
+        "bytes": 576140
+      },
+      {
+        "language": "webp",
+        "files": 8,
+        "bytes": 522610
+      },
+      {
+        "language": "txt",
+        "files": 2,
+        "bytes": 453689
+      },
+      {
+        "language": "TypeScript",
+        "files": 45,
+        "bytes": 280348
+      },
+      {
+        "language": "JSON",
+        "files": 5,
+        "bytes": 208925
+      },
+      {
+        "language": "JavaScript",
+        "files": 2,
+        "bytes": 2218
+      },
+      {
+        "language": "CSS",
+        "files": 1,
+        "bytes": 1290
+      },
+      {
+        "language": "JavaScript (ESM)",
+        "files": 2,
+        "bytes": 996
+      },
+      {
+        "language": "Markdown",
+        "files": 1,
+        "bytes": 542
+      },
+      {
+        "language": "HTML",
+        "files": 1,
+        "bytes": 359
+      },
+      {
+        "language": "other",
+        "files": 1,
+        "bytes": 96
+      }
+    ],
+    "frameworks": [
+      "react",
+      "express",
+      "vite",
+      "socket.io",
+      "postgres.js"
+    ],
+    "entryPoints": [
+      "server.ts",
+      "src/main.tsx"
+    ],
+    "testFiles": [],
+    "buildSystem": [
+      "npm"
+    ],
+    "commands": {
+      "test": null,
+      "build": "vite build",
+      "lint": "tsc --noEmit",
+      "start": "concurrently \"tsx server.ts\" \"vite --port=3000 --host=0.0.0.0\""
+    },
+    "hasNodeModules": true,
+    "hasLockfile": true,
+    "sensitiveFiles": []
+  },
+  "knowledge": {
+    "modules": [
+      {
+        "path": "(root)",
+        "files": 8,
+        "lines": 885,
+        "descriptions": [
+          "Application entrypoint for the SmartNFC Institutional Attendance Suite.",
+          "Centralized Type Definitions for SmartNFC Institutional Attendance & Academic Suite."
+        ]
+      },
+      {
+        "path": "NEW_Items",
+        "files": 4,
+        "lines": 1679,
+        "descriptions": [
+          "Modern, responsive public landing page for SmartNFC Attendance Suite.",
+          "Universal Multi-Tenant Organisation Registration with the"
+        ]
+      },
+      {
+        "path": "server",
+        "files": 1,
+        "lines": 83,
+        "descriptions": [
+          "PostgreSQL connection pool and schema management utilities."
+        ]
+      },
+      {
+        "path": "server/chief",
+        "files": 7,
+        "lines": 2350,
+        "descriptions": [
+          "HTTP Controllers for Admin Endpoints (Level 3 & 4 Admin pages).",
+          "Controller for unauthenticated device-side telemetry ingest",
+          "HTTP Controllers for Faculty Endpoints.",
+          "HTTP controllers for the leave application portal."
+        ]
+      },
+      {
+        "path": "server/config",
+        "files": 1,
+        "lines": 43,
+        "descriptions": [
+          "Environment variable validation and configuration export."
+        ]
+      },
+      {
+        "path": "server/db",
+        "files": 1,
+        "lines": 171,
+        "descriptions": [
+          "Idempotent, per-tenant (schema-scoped) DDL migrations."
+        ]
+      },
+      {
+        "path": "server/middleware",
+        "files": 2,
+        "lines": 210,
+        "descriptions": [
+          "Authentication (JWT), Role Authorisation, and Multi-Tenant Schema"
+        ]
+      },
+      {
+        "path": "server/realtime",
+        "files": 1,
+        "lines": 139,
+        "descriptions": [
+          "Socket.IO realtime bus for live telemetry (terminal heartbeats,"
+        ]
+      },
+      {
+        "path": "server/routes",
+        "files": 6,
+        "lines": 251,
+        "descriptions": [
+          "Device ingest lane — mounted at `/api/device` BEFORE the JWT gateway"
+        ]
+      },
+      {
+        "path": "server/services",
+        "files": 7,
+        "lines": 2779,
+        "descriptions": [
+          "Admin business logic: NFC registry, access logs, compliance rules, at-risk students.",
+          "Authentication business logic: credential verification for Admin, Faculty, Student.",
+          "Faculty business logic: dashboard, lectures, attendance, amendments, scheduling.",
+          "Leave application business logic (student submission + admin review)."
+        ]
+      },
+      {
+        "path": "src",
+        "files": 2,
+        "lines": 78,
+        "descriptions": []
+      },
+      {
+        "path": "src/adminComponents",
+        "files": 7,
+        "lines": 3215,
+        "descriptions": [
+          "Connected Admin Dashboard with real-time telemetry from PostgreSQL.",
+          "Admin Faculty Management with Zod Validation & Web NFC API Integration",
+          "Responsive Admin Sidebar with Mobile Drawer Support",
+          "Admin Student Management with Zod Validation & Web NFC API Integration"
+        ]
+      },
+      {
+        "path": "src/api",
+        "files": 1,
+        "lines": 49,
+        "descriptions": []
+      },
+      {
+        "path": "src/assets",
+        "files": 1,
+        "lines": 14,
+        "descriptions": []
+      },
+      {
+        "path": "src/components",
+        "files": 19,
+        "lines": 4171,
+        "descriptions": [
+          "Dedicated Administrator Login Gateway for SmartNFC Attendance Suite.",
+          "Responsive Public Navigation Bar with Mobile Hamburger Menu",
+          "Dedicated Faculty Authentication Gateway for the SmartNFC Attendance Suite.",
+          "Modern, responsive public landing page for SmartNFC Attendance Suite."
+        ]
+      },
+      {
+        "path": "src/context",
+        "files": 1,
+        "lines": 75,
+        "descriptions": []
+      },
+      {
+        "path": "src/facultyComponents",
+        "files": 8,
+        "lines": 2349,
+        "descriptions": [
+          "Phase 3 faculty workspace — subject-wise division analytics (Recharts).",
+          "Faculty Attendance Ammends:",
+          "Faculty Dashboard:",
+          "Faculty Lectures & Classes:"
+        ]
+      },
+      {
+        "path": "src/hooks",
+        "files": 5,
+        "lines": 273,
+        "descriptions": [
+          "Shared Web NFC API Integration Hook",
+          "Socket.IO client hook — subscribes a dashboard to live tenant events"
+        ]
+      },
+      {
+        "path": "src/studentComponents",
+        "files": 6,
+        "lines": 1638,
+        "descriptions": [
+          "Student Academic Dashboard:",
+          "Student Lecture Attendance Ledger:",
+          "Responsive Student Sidebar with Mobile Drawer Support",
+          "Phase 3 student workspace — compliance warnings + medical/personal leave portal."
+        ]
+      },
+      {
+        "path": "src/utils",
+        "files": 4,
+        "lines": 643,
+        "descriptions": [
+          "Transformers to convert snake_case database responses to camelCase frontend types.",
+          "Formatting utilities for dates, times, percentages, and hardware identifiers.",
+          "Zod validation schemas for Student, Faculty, Terminal, and Lecture entities."
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "method": "GET",
+        "routePath": "/dashboard-stats",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 35
+      },
+      {
+        "method": "GET",
+        "routePath": "/dashboard-graph",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 36
+      },
+      {
+        "method": "GET",
+        "routePath": "/todays-lectures",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 37
+      },
+      {
+        "method": "GET",
+        "routePath": "/users",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 39
+      },
+      {
+        "method": "POST",
+        "routePath": "/users/nfc-bind",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 40
+      },
+      {
+        "method": "GET",
+        "routePath": "/access-logs",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 41
+      },
+      {
+        "method": "PUT",
+        "routePath": "/compliance-rules",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 42
+      },
+      {
+        "method": "GET",
+        "routePath": "/compliance/audit",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 43
+      },
+      {
+        "method": "GET",
+        "routePath": "/students",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 44
+      },
+      {
+        "method": "POST",
+        "routePath": "/students",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 45
+      },
+      {
+        "method": "PUT",
+        "routePath": "/students/:studentId",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 46
+      },
+      {
+        "method": "DELETE",
+        "routePath": "/students/:studentId",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 47
+      },
+      {
+        "method": "GET",
+        "routePath": "/faculty",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 48
+      },
+      {
+        "method": "POST",
+        "routePath": "/faculty",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 49
+      },
+      {
+        "method": "PUT",
+        "routePath": "/faculty/:facultyId",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 50
+      },
+      {
+        "method": "DELETE",
+        "routePath": "/faculty/:facultyId",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 51
+      },
+      {
+        "method": "GET",
+        "routePath": "/terminals",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 54
+      },
+      {
+        "method": "POST",
+        "routePath": "/terminals",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 55
+      },
+      {
+        "method": "PUT",
+        "routePath": "/terminals/:terminalId",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 56
+      },
+      {
+        "method": "DELETE",
+        "routePath": "/terminals/:terminalId",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 57
+      },
+      {
+        "method": "POST",
+        "routePath": "/terminals/:terminalId/reboot",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 58
+      },
+      {
+        "method": "POST",
+        "routePath": "/warnings/dispatch",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 61
+      },
+      {
+        "method": "GET",
+        "routePath": "/warnings/history",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 62
+      },
+      {
+        "method": "POST",
+        "routePath": "/export",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 65
+      },
+      {
+        "method": "POST",
+        "routePath": "/overrides",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 68
+      },
+      {
+        "method": "GET",
+        "routePath": "/overrides/history",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 69
+      },
+      {
+        "method": "GET",
+        "routePath": "/leaves",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 72
+      },
+      {
+        "method": "PUT",
+        "routePath": "/leaves/:leaveId/review",
+        "router": "adminRouter",
+        "file": "server/routes/admin.routes.ts",
+        "line": 73
+      },
+      {
+        "method": "POST",
+        "routePath": "/auth/login-admin",
+        "router": "apiRouter",
+        "file": "server/routes/api.ts",
+        "line": 39
+      },
+      {
+        "method": "POST",
+        "routePath": "/auth/login-faculty",
+        "router": "apiRouter",
+        "file": "server/routes/api.ts",
+        "line": 40
+      },
+      {
+        "method": "POST",
+        "routePath": "/auth/login-student",
+        "router": "apiRouter",
+        "file": "server/routes/api.ts",
+        "line": 41
+      },
+      {
+        "method": "POST",
+        "routePath": "/auth/logout",
+        "router": "apiRouter",
+        "file": "server/routes/api.ts",
+        "line": 42
+      },
+      {
+        "method": "POST",
+        "routePath": "/terminals/:terminalId/heartbeat",
+        "router": "deviceRouter",
+        "file": "server/routes/device.routes.ts",
+        "line": 22
+      },
+      {
+        "method": "GET",
+        "routePath": "/dashboard",
+        "router": "facultyRouter",
+        "file": "server/routes/faculty.routes.ts",
+        "line": 24
+      },
+      {
+        "method": "GET",
+        "routePath": "/lectures",
+        "router": "facultyRouter",
+        "file": "server/routes/faculty.routes.ts",
+        "line": 25
+      },
+      {
+        "method": "PUT",
+        "routePath": "/lectures/:lectureId/status",
+        "router": "facultyRouter",
+        "file": "server/routes/faculty.routes.ts",
+        "line": 28
+      },
+      {
+        "method": "GET",
+        "routePath": "/lectures/:lectureId/roster",
+        "router": "facultyRouter",
+        "file": "server/routes/faculty.routes.ts",
+        "line": 31
+      },
+      {
+        "method": "GET",
+        "routePath": "/lectures/:lectureId/attendance",
+        "router": "facultyRouter",
+        "file": "server/routes/faculty.routes.ts",
+        "line": 33
+      },
+      {
+        "method": "PUT",
+        "routePath": "/lectures/:lectureId/amendments",
+        "router": "facultyRouter",
+        "file": "server/routes/faculty.routes.ts",
+        "line": 34
+      },
+      {
+        "method": "GET",
+        "routePath": "/division-stats",
+        "router": "facultyRouter",
+        "file": "server/routes/faculty.routes.ts",
+        "line": 37
+      },
+      {
+        "method": "POST",
+        "routePath": "/overrides",
+        "router": "facultyRouter",
+        "file": "server/routes/faculty.routes.ts",
+        "line": 40
+      },
+      {
+        "method": "GET",
+        "routePath": "/overrides/history",
+        "router": "facultyRouter",
+        "file": "server/routes/faculty.routes.ts",
+        "line": 41
+      },
+      {
+        "method": "GET",
+        "routePath": "/schedule-options",
+        "router": "facultyRouter",
+        "file": "server/routes/faculty.routes.ts",
+        "line": 43
+      },
+      {
+        "method": "POST",
+        "routePath": "/schedule",
+        "router": "facultyRouter",
+        "file": "server/routes/faculty.routes.ts",
+        "line": 44
+      },
+      {
+        "method": "POST",
+        "routePath": "/newOrgRegistration",
+        "router": "orgRouter",
+        "file": "server/routes/org.route.ts",
+        "line": 7
+      },
+      {
+        "method": "GET",
+        "routePath": "/dashboard",
+        "router": "studentRouter",
+        "file": "server/routes/student.routes.ts",
+        "line": 18
+      },
+      {
+        "method": "GET",
+        "routePath": "/current-lecture",
+        "router": "studentRouter",
+        "file": "server/routes/student.routes.ts",
+        "line": 19
+      },
+      {
+        "method": "GET",
+        "routePath": "/lecture-attendance",
+        "router": "studentRouter",
+        "file": "server/routes/student.routes.ts",
+        "line": 20
+      },
+      {
+        "method": "GET",
+        "routePath": "/warnings",
+        "router": "studentRouter",
+        "file": "server/routes/student.routes.ts",
+        "line": 23
+      },
+      {
+        "method": "POST",
+        "routePath": "/leave",
+        "router": "studentRouter",
+        "file": "server/routes/student.routes.ts",
+        "line": 26
+      },
+      {
+        "method": "GET",
+        "routePath": "/leave",
+        "router": "studentRouter",
+        "file": "server/routes/student.routes.ts",
+        "line": 27
+      },
+      {
+        "method": "GET",
+        "routePath": "/health",
+        "router": "app",
+        "file": "server.ts",
+        "line": 60
+      }
+    ],
+    "tables": [
+      {
+        "table": "faculty",
+        "file": "server/chief/org.chief.ts",
+        "line": 86
+      },
+      {
+        "table": "terminals",
+        "file": "server/chief/org.chief.ts",
+        "line": 99
+      },
+      {
+        "table": "classrooms",
+        "file": "server/chief/org.chief.ts",
+        "line": 112
+      },
+      {
+        "table": "class_divisions",
+        "file": "server/chief/org.chief.ts",
+        "line": 122
+      },
+      {
+        "table": "students",
+        "file": "server/chief/org.chief.ts",
+        "line": 129
+      },
+      {
+        "table": "lectures",
+        "file": "server/chief/org.chief.ts",
+        "line": 150
+      },
+      {
+        "table": "attendance",
+        "file": "server/chief/org.chief.ts",
+        "line": 167
+      },
+      {
+        "table": "log_amendments",
+        "file": "server/chief/org.chief.ts",
+        "line": 180
+      },
+      {
+        "table": "academic_records",
+        "file": "server/chief/org.chief.ts",
+        "line": 191
+      },
+      {
+        "table": "settings",
+        "file": "server/chief/org.chief.ts",
+        "line": 206
+      },
+      {
+        "table": "IF",
+        "file": "server/db/migrations.ts",
+        "line": 7
+      },
+      {
+        "table": "IF",
+        "file": "server/db/migrations.ts",
+        "line": 9
+      },
+      {
+        "table": "attendance_audit_logs",
+        "file": "server/db/migrations.ts",
+        "line": 75
+      },
+      {
+        "table": "leave_applications",
+        "file": "server/db/migrations.ts",
+        "line": 107
+      },
+      {
+        "table": "notification_dispatches",
+        "file": "server/db/migrations.ts",
+        "line": 134
+      },
+      {
+        "table": "notification_dispatches",
+        "file": "server/services/notification.service.ts",
+        "line": 264
+      },
+      {
+        "table": "faculty",
+        "file": "server/services/organization.service.ts",
+        "line": 65
+      },
+      {
+        "table": "terminals",
+        "file": "server/services/organization.service.ts",
+        "line": 78
+      },
+      {
+        "table": "classrooms",
+        "file": "server/services/organization.service.ts",
+        "line": 91
+      },
+      {
+        "table": "class_divisions",
+        "file": "server/services/organization.service.ts",
+        "line": 101
+      },
+      {
+        "table": "students",
+        "file": "server/services/organization.service.ts",
+        "line": 108
+      },
+      {
+        "table": "lectures",
+        "file": "server/services/organization.service.ts",
+        "line": 125
+      },
+      {
+        "table": "attendance",
+        "file": "server/services/organization.service.ts",
+        "line": 142
+      },
+      {
+        "table": "log_amendments",
+        "file": "server/services/organization.service.ts",
+        "line": 155
+      },
+      {
+        "table": "academic_records",
+        "file": "server/services/organization.service.ts",
+        "line": 166
+      },
+      {
+        "table": "settings",
+        "file": "server/services/organization.service.ts",
+        "line": 181
+      }
+    ],
+    "symbolCount": 214,
+    "riskFlags": [
+      {
+        "code": "ROUTES_WITHOUT_OBVIOUS_TESTS",
+        "severity": "medium",
+        "detail": "52 of 52 routes have no obviously associated test file",
+        "evidence": [
+          {
+            "file": "server/routes/admin.routes.ts",
+            "line": 35,
+            "detail": "GET /dashboard-stats"
+          },
+          {
+            "file": "server/routes/admin.routes.ts",
+            "line": 36,
+            "detail": "GET /dashboard-graph"
+          },
+          {
+            "file": "server/routes/admin.routes.ts",
+            "line": 37,
+            "detail": "GET /todays-lectures"
+          },
+          {
+            "file": "server/routes/admin.routes.ts",
+            "line": 39,
+            "detail": "GET /users"
+          },
+          {
+            "file": "server/routes/admin.routes.ts",
+            "line": 40,
+            "detail": "POST /users/nfc-bind"
+          },
+          {
+            "file": "server/routes/admin.routes.ts",
+            "line": 41,
+            "detail": "GET /access-logs"
+          },
+          {
+            "file": "server/routes/admin.routes.ts",
+            "line": 42,
+            "detail": "PUT /compliance-rules"
+          },
+          {
+            "file": "server/routes/admin.routes.ts",
+            "line": 43,
+            "detail": "GET /compliance/audit"
+          },
+          {
+            "file": "server/routes/admin.routes.ts",
+            "line": 44,
+            "detail": "GET /students"
+          },
+          {
+            "file": "server/routes/admin.routes.ts",
+            "line": 45,
+            "detail": "POST /students"
+          }
+        ]
+      }
+    ]
+  }
+}

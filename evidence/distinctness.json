@@ -1,0 +1,82 @@
+[
+  {
+    "a": "ZOD-467-001-number-clamp",
+    "b": "ZOD-467-002-string-truncate",
+    "patch_lexical_similarity": 0.359,
+    "test_lexical_similarity": 0.312,
+    "patch_token_jaccard": 0.326,
+    "shared_source_files": 1
+  },
+  {
+    "a": "ZOD-467-001-number-clamp",
+    "b": "ZOD-467-003-array-unique",
+    "patch_lexical_similarity": 0.312,
+    "test_lexical_similarity": 0.209,
+    "patch_token_jaccard": 0.273,
+    "shared_source_files": 1
+  },
+  {
+    "a": "ZOD-467-001-number-clamp",
+    "b": "ZOD-467-004-date-add-days",
+    "patch_lexical_similarity": 0.469,
+    "test_lexical_similarity": 0.119,
+    "patch_token_jaccard": 0.339,
+    "shared_source_files": 1
+  },
+  {
+    "a": "ZOD-467-001-number-clamp",
+    "b": "ZOD-467-005-map-invert",
+    "patch_lexical_similarity": 0.316,
+    "test_lexical_similarity": 0.266,
+    "patch_token_jaccard": 0.226,
+    "shared_source_files": 1
+  },
+  {
+    "a": "ZOD-467-002-string-truncate",
+    "b": "ZOD-467-003-array-unique",
+    "patch_lexical_similarity": 0.372,
+    "test_lexical_similarity": 0.254,
+    "patch_token_jaccard": 0.263,
+    "shared_source_files": 1
+  },
+  {
+    "a": "ZOD-467-002-string-truncate",
+    "b": "ZOD-467-004-date-add-days",
+    "patch_lexical_similarity": 0.275,
+    "test_lexical_similarity": 0.304,
+    "patch_token_jaccard": 0.25,
+    "shared_source_files": 1
+  },
+  {
+    "a": "ZOD-467-002-string-truncate",
+    "b": "ZOD-467-005-map-invert",
+    "patch_lexical_similarity": 0.239,
+    "test_lexical_similarity": 0.233,
+    "patch_token_jaccard": 0.204,
+    "shared_source_files": 1
+  },
+  {
+    "a": "ZOD-467-003-array-unique",
+    "b": "ZOD-467-004-date-add-days",
+    "patch_lexical_similarity": 0.25,
+    "test_lexical_similarity": 0.14,
+    "patch_token_jaccard": 0.227,
+    "shared_source_files": 1
+  },
+  {
+    "a": "ZOD-467-003-array-unique",
+    "b": "ZOD-467-005-map-invert",
+    "patch_lexical_similarity": 0.225,
+    "test_lexical_similarity": 0.234,
+    "patch_token_jaccard": 0.255,
+    "shared_source_files": 1
+  },
+  {
+    "a": "ZOD-467-004-date-add-days",
+    "b": "ZOD-467-005-map-invert",
+    "patch_lexical_similarity": 0.438,
+    "test_lexical_similarity": 0.215,
+    "patch_token_jaccard": 0.269,
+    "shared_source_files": 1
+  }
+]

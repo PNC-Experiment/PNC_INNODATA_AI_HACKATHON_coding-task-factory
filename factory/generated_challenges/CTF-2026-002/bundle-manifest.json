@@ -1,0 +1,178 @@
+{
+  "taskId": "CTF-2026-002",
+  "schemaVersion": "1.0",
+  "createdAt": "2026-12-06T16:54:50.762Z",
+  "files": [
+    {
+      "path": "challenge/requirements.md",
+      "sha256": "026d42a3acc0ea479911dd3577613b3a15508642b8e5eecea189d41526a9a675",
+      "bytes": 2123
+    },
+    {
+      "path": "challenge/task.json",
+      "sha256": "80059e0a4f190e745e87f5355c70a297e971285514a79705f7da3f9b44293f9f",
+      "bytes": 7656
+    },
+    {
+      "path": "challenge/TASK.md",
+      "sha256": "0106270742998df37eb1324bc1fd9d96600de30a99fd95625eac2ddd16a65c92",
+      "bytes": 5145
+    },
+    {
+      "path": "provenance/repository-intelligence.json",
+      "sha256": "95f18418ceafcc29a08d6ec98ad6c0591030d324d9eea7e97ce19cf5f204dafc",
+      "bytes": 1301
+    },
+    {
+      "path": "provenance/seed.json",
+      "sha256": "f8c9e30bfca3be1ccf44de70a497553128feaf46b7515b66d289765c8e736dc1",
+      "bytes": 4848
+    },
+    {
+      "path": "reference/README.md",
+      "sha256": "30a123936de2cb4e011200a5673655791de7abd0e68da0a556c639f2eefd4106",
+      "bytes": 407
+    },
+    {
+      "path": "reference/solution-manifest.json",
+      "sha256": "7ef4b3d860e035b3ab0d8aa9398efeee402acf619e7c09015c7c1aadd7099924",
+      "bytes": 542
+    },
+    {
+      "path": "reference/solution.patch",
+      "sha256": "19e29eba24ea759f9c3833ea4ba39740da5aada9c5e2279aaee67eb6250fa910",
+      "bytes": 1830
+    },
+    {
+      "path": "tester/checks.mjs",
+      "sha256": "dc183ceec36d8fa1388198b8bf6411d6b777d43e94c266251e09d98696ff8b45",
+      "bytes": 6983
+    },
+    {
+      "path": "tester/engine.mjs",
+      "sha256": "3669ab9ee470646ea7ce76080b6a3594605941e1fa678da5e875748bada8a338",
+      "bytes": 19336
+    },
+    {
+      "path": "tester/README.md",
+      "sha256": "2bd0aeebe6025512f228dca796bf95fc726fd7c1a4f1f34a173a7f6bf7a4826a",
+      "bytes": 4328
+    },
+    {
+      "path": "tester/verification-manifest.json",
+      "sha256": "3e13b6518477251f9016bb198d512afff61876a2abeec954bcdf2e21c273db55",
+      "bytes": 4566
+    },
+    {
+      "path": "tester/verify.mjs",
+      "sha256": "ccf5fad0ef036c41d643244e739afacf12ed41c332842b8270f77baa8d40d36a",
+      "bytes": 594
+    },
+    {
+      "path": "tests/acceptance/README.md",
+      "sha256": "4d2dc2521a7aff46d40a707d3f7141235e78cb781f56ac8e299bba5314401eca",
+      "bytes": 366
+    },
+    {
+      "path": "tests/run-tests.mjs",
+      "sha256": "4781a407b412fc02171c40ee7232ff76a766d310954675bcf3e9a65f8ce5aad3",
+      "bytes": 1620
+    },
+    {
+      "path": "tests/test-manifest.json",
+      "sha256": "939140466a8ab0ac43375e388bb6bf4696fcfa0093d2a43a37ee6cd56bc7fc1e",
+      "bytes": 1231
+    },
+    {
+      "path": "validation/baseline-report.json",
+      "sha256": "bc72ceec09d1a3617ed1b46b9d8288bd691282ab27ce514bf1096d45597da8fc",
+      "bytes": 1052
+    },
+    {
+      "path": "validation/final-validation-report.json",
+      "sha256": "d7f87b84d48ab14bc7ae98e7fe8d49767e74a16814bbe98a08198f3905fc8abf",
+      "bytes": 689
+    },
+    {
+      "path": "validation/mutation-report.json",
+      "sha256": "7b4fb41d18a2d4aeb8474d0eca9e48aeeafcadbf008b53d4c601d219d4933746",
+      "bytes": 906
+    },
+    {
+      "path": "validation/README.md",
+      "sha256": "2a781c4f97fe3e93f0916474a4e8037d17950afa5e078349a8658efa876856d9",
+      "bytes": 123
+    },
+    {
+      "path": "validation/reference-report.json",
+      "sha256": "4f0368d5a6c59ad6ee571116ed086d0e16c9ad82ab096ae33b8e6826b37df0ab",
+      "bytes": 1057
+    },
+    {
+      "path": "validation/regression-report.json",
+      "sha256": "f04e3480a4acf104cb7d0cae8c5e6f6fa2482e2c157a999363c5f0cc7099604e",
+      "bytes": 40
+    },
+    {
+      "path": "validation/REPEATABILITY_REPORT.md",
+      "sha256": "f30f13e20428adc0035ededfd2c36da906f4a4f0d27f4a2036fa535d7612c2ba",
+      "bytes": 522
+    },
+    {
+      "path": "validation/repeatability-report.json",
+      "sha256": "98294f70cf4611d4ed556e38ea329a231167e84325ff41909317fe3fba7d8ce8",
+      "bytes": 996
+    },
+    {
+      "path": "validation/runs/absent-2026-12-06T16-55-35-198Z/absent-2026-12-06T16-55-35-273Z.json",
+      "sha256": "3458b87e3ab2fc22abf891d1b95d0edf3c8367e01d3bb02c5f382e4569120da5",
+      "bytes": 5453
+    },
+    {
+      "path": "validation/runs/absent-2026-12-06T16-55-35-198Z/latest-absent.json",
+      "sha256": "3458b87e3ab2fc22abf891d1b95d0edf3c8367e01d3bb02c5f382e4569120da5",
+      "bytes": 5453
+    },
+    {
+      "path": "validation/runs/absent-2026-12-06T16-55-35-198Z/server-absent-2026-12-06T16-55-35-273Z.log",
+      "sha256": "bac15765cc028d8ab097bc151cc05992f2f937a757d79a2164d7fc726a915bf1",
+      "bytes": 500
+    },
+    {
+      "path": "validation/runs/mutation-2026-12-06T16-55-35-198Z/latest-present.json",
+      "sha256": "10a0835637462e591239b3412e5029e4fcf46a07c26a208f8fd20996d3588531",
+      "bytes": 5160
+    },
+    {
+      "path": "validation/runs/mutation-2026-12-06T16-55-35-198Z/present-2026-12-06T16-55-39-102Z.json",
+      "sha256": "10a0835637462e591239b3412e5029e4fcf46a07c26a208f8fd20996d3588531",
+      "bytes": 5160
+    },
+    {
+      "path": "validation/runs/mutation-2026-12-06T16-55-35-198Z/server-present-2026-12-06T16-55-39-102Z.log",
+      "sha256": "e38b92afcdcd94a2439b60a0042abaef0b0d050ecf6dc9764348d17999e76677",
+      "bytes": 500
+    },
+    {
+      "path": "validation/runs/present-2026-12-06T16-55-35-198Z/latest-present.json",
+      "sha256": "11971c4db39d95114a21739b1020966137698ef197ddf1649a7b26b40a00acd4",
+      "bytes": 5065
+    },
+    {
+      "path": "validation/runs/present-2026-12-06T16-55-35-198Z/present-2026-12-06T16-55-37-157Z.json",
+      "sha256": "11971c4db39d95114a21739b1020966137698ef197ddf1649a7b26b40a00acd4",
+      "bytes": 5065
+    },
+    {
+      "path": "validation/runs/present-2026-12-06T16-55-35-198Z/server-present-2026-12-06T16-55-37-157Z.log",
+      "sha256": "f8d05f25dadcdb7080ec18569be03546f8beddd0146ecafeaad1953562527e48",
+      "bytes": 500
+    },
+    {
+      "path": "validation/VALIDATION_SUMMARY.md",
+      "sha256": "21aa8159b7d090304bab9c347392b6a1d6acc37c2099878ff72e88d71ffd897a",
+      "bytes": 841
+    }
+  ],
+  "refreshedAt": "2026-12-06T16:57:14.421Z"
+}

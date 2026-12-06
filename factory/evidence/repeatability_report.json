@@ -1,0 +1,212 @@
+{
+  "generatedAt": "2026-12-06",
+  "challenges": [
+    {
+      "taskId": "CTF-2026-001",
+      "consistent": true,
+      "notes": [],
+      "runs": [
+        {
+          "run": 1,
+          "absentStatus": "BASELINE_CONFIRMED_ABSENT",
+          "absentExit": 0,
+          "presentStatus": "UPDATED_FEATURE_VERIFIED",
+          "presentExit": 0,
+          "checkOutcomes": {
+            "A1": true,
+            "A2": true,
+            "A3": true,
+            "A4": true,
+            "A5": true,
+            "A6": true,
+            "A7": true,
+            "E1": true,
+            "E2": true,
+            "S1": true,
+            "S2": true,
+            "R1": true,
+            "R2": true,
+            "R3": true
+          },
+          "durationMs": 3717
+        },
+        {
+          "run": 2,
+          "absentStatus": "BASELINE_CONFIRMED_ABSENT",
+          "absentExit": 0,
+          "presentStatus": "UPDATED_FEATURE_VERIFIED",
+          "presentExit": 0,
+          "checkOutcomes": {
+            "A1": true,
+            "A2": true,
+            "A3": true,
+            "A4": true,
+            "A5": true,
+            "A6": true,
+            "A7": true,
+            "E1": true,
+            "E2": true,
+            "S1": true,
+            "S2": true,
+            "R1": true,
+            "R2": true,
+            "R3": true
+          },
+          "durationMs": 3687
+        }
+      ]
+    },
+    {
+      "taskId": "CTF-2026-002",
+      "consistent": true,
+      "notes": [],
+      "runs": [
+        {
+          "run": 1,
+          "absentStatus": "BASELINE_CONFIRMED_ABSENT",
+          "absentExit": 0,
+          "presentStatus": "UPDATED_FEATURE_VERIFIED",
+          "presentExit": 0,
+          "checkOutcomes": {
+            "A1": true,
+            "A2": true,
+            "A3": true,
+            "E1": true,
+            "R2": true,
+            "R3": true,
+            "R4": true,
+            "R5": true,
+            "S1": true,
+            "S2": true,
+            "R1": true
+          },
+          "durationMs": 3775
+        },
+        {
+          "run": 2,
+          "absentStatus": "BASELINE_CONFIRMED_ABSENT",
+          "absentExit": 0,
+          "presentStatus": "UPDATED_FEATURE_VERIFIED",
+          "presentExit": 0,
+          "checkOutcomes": {
+            "A1": true,
+            "A2": true,
+            "A3": true,
+            "E1": true,
+            "R2": true,
+            "R3": true,
+            "R4": true,
+            "R5": true,
+            "S1": true,
+            "S2": true,
+            "R1": true
+          },
+          "durationMs": 3711
+        }
+      ]
+    },
+    {
+      "taskId": "CTF-2026-003",
+      "consistent": true,
+      "notes": [],
+      "runs": [
+        {
+          "run": 1,
+          "absentStatus": "BASELINE_CONFIRMED_ABSENT",
+          "absentExit": 0,
+          "presentStatus": "UPDATED_FEATURE_VERIFIED",
+          "presentExit": 0,
+          "checkOutcomes": {
+            "A1": true,
+            "A2": true,
+            "A3": true,
+            "A4": true,
+            "A5": true,
+            "R2": true,
+            "R3": true,
+            "R4": true,
+            "R5": true,
+            "S1": true,
+            "S2": true,
+            "R1": true
+          },
+          "durationMs": 4941
+        },
+        {
+          "run": 2,
+          "absentStatus": "BASELINE_CONFIRMED_ABSENT",
+          "absentExit": 0,
+          "presentStatus": "UPDATED_FEATURE_VERIFIED",
+          "presentExit": 0,
+          "checkOutcomes": {
+            "A1": true,
+            "A2": true,
+            "A3": true,
+            "A4": true,
+            "A5": true,
+            "R2": true,
+            "R3": true,
+            "R4": true,
+            "R5": true,
+            "S1": true,
+            "S2": true,
+            "R1": true
+          },
+          "durationMs": 4939
+        }
+      ]
+    },
+    {
+      "taskId": "CTF-2026-004",
+      "consistent": true,
+      "notes": [],
+      "runs": [
+        {
+          "run": 1,
+          "absentStatus": "BASELINE_CONFIRMED_ABSENT",
+          "absentExit": 0,
+          "presentStatus": "UPDATED_FEATURE_VERIFIED",
+          "presentExit": 0,
+          "checkOutcomes": {
+            "A1": true,
+            "A2": true,
+            "A3": true,
+            "A4": true,
+            "A5": true,
+            "A6": true,
+            "E1": true,
+            "R1": true,
+            "R2": true,
+            "S1": true,
+            "S2": true,
+            "R3": true
+          },
+          "durationMs": 4245
+        },
+        {
+          "run": 2,
+          "absentStatus": "BASELINE_CONFIRMED_ABSENT",
+          "absentExit": 0,
+          "presentStatus": "UPDATED_FEATURE_VERIFIED",
+          "presentExit": 0,
+          "checkOutcomes": {
+            "A1": true,
+            "A2": true,
+            "A3": true,
+            "A4": true,
+            "A5": true,
+            "A6": true,
+            "E1": true,
+            "R1": true,
+            "R2": true,
+            "S1": true,
+            "S2": true,
+            "R3": true
+          },
+          "durationMs": 4274
+        }
+      ]
+    }
+  ],
+  "method": "Two full tester runs (absent + present) per challenge against fresh baseline/reference copies; statuses and per-check outcomes compared."
+}

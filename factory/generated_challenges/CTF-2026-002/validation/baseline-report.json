@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-06T16:55:40.881Z",
+    "mode": "absent"
+  },
+  "run": {
+    "mode": "absent",
+    "exitCode": 0,
+    "status": "BASELINE_CONFIRMED_ABSENT",
+    "summary": {
+      "acceptance": {
+        "passed": 0,
+        "total": 3
+      },
+      "edge": {
+        "passed": 1,
+        "total": 1
+      },
+      "regression": {
+        "passed": 5,
+        "total": 5
+      },
+      "security": {
+        "passed": 2,
+        "total": 2
+      }
+    },
+    "reportPath": "/home/aidev/iboxed/Innodata/coding-task-factory/generated_challenges/CTF-2026-002/validation/runs/absent-2026-12-06T16-55-35-198Z/latest-absent.json",
+    "timedOut": false,
+    "durationMs": 1781,
+    "stdoutTail": "Report: /home/aidev/iboxed/Innodata/coding-task-factory/generated_challenges/CTF-2026-002/validation/runs/absent-2026-12-06T16-55-35-198Z/absent-2026-12-06T16-55-35-273Z.json\n\nfatal: not a git repository (or any parent up to mount point /home/aidev)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set)."
+  }
+}

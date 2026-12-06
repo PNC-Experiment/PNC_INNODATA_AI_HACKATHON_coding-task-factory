@@ -1,0 +1,12 @@
+[
+  "type inference",
+  "array min/max",
+  "array length",
+  "array.nonempty()",
+  "array.nonempty().max()",
+  "parse empty array in nonempty",
+  "get element",
+  "continue parsing despite array size error",
+  "an upper size bound fails before any element is parsed",
+  "parse should fail given sparse array"
+]

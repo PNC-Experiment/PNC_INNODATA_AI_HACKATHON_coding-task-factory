@@ -1,0 +1,25 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 34aca44..0ecfe32 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -2027,6 +2027,7 @@ export interface ZodMap<Key extends core.SomeType = core.$ZodType, Value extends
+   nonempty(params?: string | core.$ZodCheckMinSizeParams): this;
+   max(maxSize: number, params?: string | core.$ZodCheckMaxSizeParams): this;
+   size(size: number, params?: string | core.$ZodCheckSizeEqualsParams): this;
++  invert(): ZodType<Map<core.output<Value>, core.output<Key>>>;
+ }
+ export const ZodMap: core.$constructor<ZodMap> = /*@__PURE__*/ core.$constructor("ZodMap", (inst, def) => {
+   _ensureDefaultMemoizer();
+@@ -2039,6 +2040,12 @@ export const ZodMap: core.$constructor<ZodMap> = /*@__PURE__*/ core.$constructor
+   inst.nonempty = (params) => inst.check(core._minSize(1, params));
+   inst.max = (...args) => inst.check(core._maxSize(...args));
+   inst.size = (...args) => inst.check(core._size(...args));
++  inst.invert = () =>
++    inst.transform((input) => {
++      const output = new Map();
++      for (const [key, value] of input) output.set(value, key);
++      return output;
++    });
+ });
+ 
+ export function map<Key extends core.SomeType, Value extends core.SomeType>(

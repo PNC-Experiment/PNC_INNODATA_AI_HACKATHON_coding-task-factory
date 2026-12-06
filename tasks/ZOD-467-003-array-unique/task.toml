@@ -1,0 +1,34 @@
+schema_version = "1.4"
+
+[task]
+name = "innodata/zod-467-003-array-unique"
+version = "1.0.0"
+description = "Add Stable Array Deduplication with Custom Key Selector"
+authors = [{ name = "PNC G-Colab", email = "pncgcolab@gmail.com" }]
+keywords = ["zod", "typescript", "feature-development", "harbor"]
+
+[metadata]
+repo_url = "https://github.com/colinhacks/zod"
+repo_tag = "v4.6.7"
+base_commit = "b500a2ee95134f81d74da7911d7378dd2853d042"
+repo_version = "4.6.7"
+license = "MIT"
+task_kind = "feature-development"
+source_module = "packages/zod/src/v4/classic/schemas.ts"
+baseline_archive_sha256 = "458f0334064e952270939b5fb6248214e5bc099af634f8c43134aa3a2cd0ab83"
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 2
+memory_mb = 4096
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+timeout_sec = 900.0
+network_mode = "no-network"
+
+[solution]
+env = {}

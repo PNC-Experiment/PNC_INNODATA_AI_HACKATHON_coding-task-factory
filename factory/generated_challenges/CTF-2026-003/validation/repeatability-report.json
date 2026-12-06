@@ -1,0 +1,51 @@
+{
+  "taskId": "CTF-2026-003",
+  "consistent": true,
+  "notes": [],
+  "runs": [
+    {
+      "run": 1,
+      "absentStatus": "BASELINE_CONFIRMED_ABSENT",
+      "absentExit": 0,
+      "presentStatus": "UPDATED_FEATURE_VERIFIED",
+      "presentExit": 0,
+      "checkOutcomes": {
+        "A1": true,
+        "A2": true,
+        "A3": true,
+        "A4": true,
+        "A5": true,
+        "R2": true,
+        "R3": true,
+        "R4": true,
+        "R5": true,
+        "S1": true,
+        "S2": true,
+        "R1": true
+      },
+      "durationMs": 4941
+    },
+    {
+      "run": 2,
+      "absentStatus": "BASELINE_CONFIRMED_ABSENT",
+      "absentExit": 0,
+      "presentStatus": "UPDATED_FEATURE_VERIFIED",
+      "presentExit": 0,
+      "checkOutcomes": {
+        "A1": true,
+        "A2": true,
+        "A3": true,
+        "A4": true,
+        "A5": true,
+        "R2": true,
+        "R3": true,
+        "R4": true,
+        "R5": true,
+        "S1": true,
+        "S2": true,
+        "R1": true
+      },
+      "durationMs": 4939
+    }
+  ]
+}

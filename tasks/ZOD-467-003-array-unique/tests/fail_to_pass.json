@@ -1,0 +1,6 @@
+[
+  "array unique feature removes duplicates while preserving first-occurrence order",
+  "array unique feature supports a key selector",
+  "array unique feature handles empty arrays and leaves the input untouched",
+  "array unique feature validates items before deduplicating"
+]

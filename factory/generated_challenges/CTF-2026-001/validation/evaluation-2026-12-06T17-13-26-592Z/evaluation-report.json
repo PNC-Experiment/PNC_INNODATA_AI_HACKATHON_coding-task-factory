@@ -1,0 +1,75 @@
+{
+  "taskId": "CTF-2026-001",
+  "candidate": "/home/aidev/iboxed/Innodata/Sample_RUN_1/baseline_worktree",
+  "evaluatedAt": "2026-12-06T17:13:28.070Z",
+  "exitCode": 1,
+  "status": "UPDATED_FEATURE_FAILED",
+  "summary": {
+    "acceptance": {
+      "passed": 0,
+      "total": 7
+    },
+    "edge": {
+      "passed": 0,
+      "total": 2
+    },
+    "security": {
+      "passed": 2,
+      "total": 2
+    },
+    "regression": {
+      "passed": 3,
+      "total": 3
+    }
+  },
+  "failedChecks": [
+    {
+      "id": "A1",
+      "name": "Terminal rows expose derived liveness fields and preserve stored status",
+      "actual": "[\"terminalId\",\"classroomId\",\"classroomName\",\"status\",\"ipAddress\",\"macAddress\",\"firmwareVersion\",\"lastHeartbeat\",\"pingMs\",\"rssiDbm\",\"sdBackupCount\",\"createdAt\"]"
+    },
+    {
+      "id": "A2",
+      "name": "Fresh heartbeat is ONLINE and not stale",
+      "actual": "{\"terminalId\":\"T_FRESH_1796577207838_13ac\",\"classroomId\":null,\"classroomName\":null,\"status\":\"ONLINE\",\"ipAddress\":null,\"macAddress\":null,\"firmwareVersion\":null,\"lastHeartbeat\":\"2026-12-06T17:12:27.838Z\",\"pingMs\":15,\"rssiDbm\":-58,\"sdBackupCount\":0,\"createdAt\":\"2025-01-01T00:00:00.000Z\"}"
+    },
+    {
+      "id": "A3",
+      "name": "Two-hour-old heartbeat is OFFLINE and stale",
+      "actual": "{\"terminalId\":\"T_OLD_1796577207838_13ac\",\"classroomId\":null,\"classroomName\":null,\"status\":\"ONLINE\",\"ipAddress\":null,\"macAddress\":null,\"firmwareVersion\":null,\"lastHeartbeat\":\"2026-12-06T15:13:27.838Z\",\"pingMs\":15,\"rssiDbm\":-58,\"sdBackupCount\":0,\"createdAt\":\"2025-01-01T00:00:00.000Z\"}"
+    },
+    {
+      "id": "A4",
+      "name": "Thirty-minute-old heartbeat is STALE, never ONLINE",
+      "actual": "{\"terminalId\":\"T_MID_1796577207838_13ac\",\"classroomId\":null,\"classroomName\":null,\"status\":\"ONLINE\",\"ipAddress\":null,\"macAddress\":null,\"firmwareVersion\":null,\"lastHeartbeat\":\"2026-12-06T16:43:27.838Z\",\"pingMs\":15,\"rssiDbm\":-58,\"sdBackupCount\":0,\"createdAt\":\"2025-01-01T00:00:00.000Z\"}"
+    },
+    {
+      "id": "A5",
+      "name": "Never-seen terminal is UNKNOWN with null age",
+      "actual": "{\"terminalId\":\"T_NONE_1796577207838_13ac\",\"classroomId\":null,\"classroomName\":null,\"status\":\"ONLINE\",\"ipAddress\":null,\"macAddress\":null,\"firmwareVersion\":null,\"lastHeartbeat\":null,\"pingMs\":15,\"rssiDbm\":-58,\"sdBackupCount\":0,\"createdAt\":\"2025-01-01T00:00:00.000Z\"}"
+    },
+    {
+      "id": "A6",
+      "name": "Future heartbeat is clamped to age 0 and ONLINE",
+      "actual": "{\"terminalId\":\"T_FUTURE_1796577207838_13ac\",\"classroomId\":null,\"classroomName\":null,\"status\":\"OFFLINE\",\"ipAddress\":null,\"macAddress\":null,\"firmwareVersion\":null,\"lastHeartbeat\":\"2026-12-06T18:13:27.838Z\",\"pingMs\":15,\"rssiDbm\":-58,\"sdBackupCount\":0,\"createdAt\":\"2025-01-01T00:00:00.000Z\"}"
+    },
+    {
+      "id": "A7",
+      "name": "staleAfterMinutes query narrows the freshness window",
+      "actual": "{\"defaultRow\":{\"terminalId\":\"T_FIVE_1796577207838_13ac\",\"classroomId\":null,\"classroomName\":null,\"status\":\"ONLINE\",\"ipAddress\":null,\"macAddress\":null,\"firmwareVersion\":null,\"lastHeartbeat\":\"2026-12-06T17:08:27.838Z\",\"pingMs\":15,\"rssiDbm\":-58,\"sdBackupCount\":0,\"createdAt\":\"2025-01-01T00:00:00.000Z\"},\"narrowedRow\":{\"terminalId\":\"T_FIVE_1796577207838_13ac\",\"classroomId\":null,\"classroomName\":null,\"status\":\"ONLINE\",\"ipAddress\":null,\"macAddress\":null,\"firmwareVersion\":null,\"lastHeartbeat\":\"2026-12-06T17:08:27.838Z\",\"pingMs\":15,\"rssiDbm\":-58,\"sdBackupCount\":0,\"createdAt\":\"2025-01-01T00:00:00.000Z\"}}"
+    },
+    {
+      "id": "E1",
+      "name": "Non-numeric staleAfterMinutes is rejected",
+      "actual": "{\"success\":true,\"data\":[{\"terminalId\":\"T_FIVE_1796577207838_13ac\",\"classroomId\":null,\"classroomName\":null,\"status\":\"ONLI"
+    },
+    {
+      "id": "E2",
+      "name": "Out-of-range staleAfterMinutes is rejected",
+      "actual": "expected 400/400, got 200/200"
+    }
+  ],
+  "limitations": [
+    "The candidate is evaluated by the challenge-specific tester only; no human review is implied."
+  ]
+}

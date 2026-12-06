@@ -1,0 +1,53 @@
+diff --git a/server/services/admin.service.ts b/server/services/admin.service.ts
+index 11ba453..02022e4 100644
+--- a/server/services/admin.service.ts
++++ b/server/services/admin.service.ts
+@@ -1041,9 +1041,29 @@ export async function getComplianceAtRiskStudents(
+   });
+ }
+ 
++/**
++ * WHAT IT DOES: Neutralises spreadsheet formula injection in exported cells.
++ * HOW IT DOES IT: Numbers pass through unchanged. For text, a leading
++ *                  =, +, -, @, tab or CR (after optional whitespace) is prefixed
++ *                  with an apostrophe so Excel/Sheets treat it as text, and
++ *                  control characters that can break downstream parsers are
++ *                  stripped. Ordinary text is unchanged.
++ * WHY IT IS NEEDED: Exported values include user-controlled names, roll numbers
++ *                  and e-mails; without this, a crafted value such as
++ *                  `=HYPERLINK(...)` executes when a registrar opens the file.
++ * RELIES ON: Standard JavaScript string manipulation
++ */
++export function sanitizeExportCell(value: unknown): string | number {
++  if (typeof value === 'number' && Number.isFinite(value)) return value;
++  if (value === null || value === undefined) return '';
++  const text = String(value).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
++  return /^\s*[=+\-@\t\r]/.test(text) ? `'${text}` : text;
++}
++
+ /**
+  * WHAT IT DOES: Exports attendance data to CSV format
+- * HOW IT DOES IT: Converts data array to CSV string with headers
++ * HOW IT DOES IT: Converts data array to CSV string with headers; every cell is
++ *                  formula-sanitised and RFC 4180 quoted.
+  * WHY IT IS NEEDED: Provides machine-readable export for audit reports
+  * RELIES ON: Standard JavaScript string manipulation
+  */
+@@ -1052,7 +1072,7 @@ export function exportToCSV(data: any[], columns: Array<{ key: string; header: s
+   const rows = data.map(row => 
+     columns.map(c => {
+       const value = c.accessor ? c.accessor(row) : row[c.key];
+-      const str = value === null || value === undefined ? '' : String(value);
++      const str = value === null || value === undefined ? '' : String(sanitizeExportCell(value));
+       return `"${str.replace(/"/g, '""')}"`;
+     }).join(',')
+   );
+@@ -1077,7 +1097,7 @@ export async function exportToExcel(
+     columns.map(c => c.header),
+     ...data.map(row => columns.map(c => {
+       const value = c.accessor ? c.accessor(row) : row[c.key];
+-      return value === null || value === undefined ? '' : value;
++      return sanitizeExportCell(value);
+     }))
+   ];
+   

@@ -1,0 +1,33 @@
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+ RUN  v4.1.12 /home/aidev/iboxed/Innodata/HACKATHON_FINAL/upstream/zod
+
+x·
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |@zod/resolution| attw.test.ts > Are The Types Wrong (attw) tests > should run attw --pack node_modules/zod and check output
+Error: Unexpected console.warn call: attw not available, skipping test
+ ❯ Console.warn ../../scripts/fail-on-console.ts:7:11
+      5| function thrower(method: string) {
+      6|   return (...args: any[]) => {
+      7|     throw new Error(`Unexpected console.${method} call: ${args.join(" …
+       |           ^
+      8|   };
+      9| }
+ ❯ attw.test.ts:26:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+Type Errors  no errors
+   Start at  18:04:19
+   Duration  333ms (transform 52ms, setup 40ms, import 104ms, tests 27ms, environment 0ms)
+

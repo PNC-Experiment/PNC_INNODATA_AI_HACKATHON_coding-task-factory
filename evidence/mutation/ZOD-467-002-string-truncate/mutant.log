@@ -1,0 +1,8 @@
+
+ RUN  v4.1.12 /home/aidev/iboxed/Innodata/HACKATHON_FINAL/upstream/zod
+
+No test files found, exiting with code 1
+
+include: .local-tests/string-truncate.test.ts
+exclude:  **/node_modules/**, **/.git/**
+

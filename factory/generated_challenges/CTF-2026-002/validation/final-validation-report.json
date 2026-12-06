@@ -1,0 +1,34 @@
+{
+  "taskId": "CTF-2026-002",
+  "verdict": "VALIDATED",
+  "reasons": [],
+  "baseline": {
+    "status": "BASELINE_CONFIRMED_ABSENT",
+    "exitCode": 0
+  },
+  "reference": {
+    "status": "UPDATED_FEATURE_VERIFIED",
+    "exitCode": 0
+  },
+  "mutation": {
+    "status": "UPDATED_FEATURE_FAILED",
+    "exitCode": 1
+  },
+  "regression": {
+    "passed": true,
+    "detail": "5/5"
+  },
+  "testIntegrity": {
+    "passed": true,
+    "detail": "verified 4 tester file hashes"
+  },
+  "meaningfulChange": {
+    "passed": true,
+    "detail": "baseline 0/3; reference 3/3"
+  },
+  "patchPolicy": {
+    "passed": true,
+    "detail": "1 file(s) in scope"
+  },
+  "generatedAt": "2026-12-06T16:55:40.881Z"
+}

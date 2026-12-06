@@ -1,0 +1,56 @@
+{
+  "generatedAt": "2026-12-06",
+  "commands": {
+    "default": "node bin/ctf.js selftest",
+    "integrationGated": "CTF_TARGET_REPO=<baseline repo> CTF_DB_URL=<disposable db> node --test --test-concurrency=1 tests/integration/validation.test.ts tests/integration/repeatability.test.ts"
+  },
+  "categories": [
+    {
+      "category": "Unit tests",
+      "total": 25,
+      "passed": 25,
+      "failed": 0,
+      "skipped": 0,
+      "status": "PASS"
+    },
+    {
+      "category": "Security tests",
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "status": "PASS"
+    },
+    {
+      "category": "Integration tests (CLI)",
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "status": "PASS"
+    },
+    {
+      "category": "Integration tests (gated: validation + repeatability)",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "status": "PASS (requires CTF_TARGET_REPO and CTF_DB_URL)"
+    }
+  ],
+  "totals": {
+    "distinctTests": 34,
+    "passedWhenExecuted": 34,
+    "failed": 0,
+    "skippedWithoutEnvironment": 2
+  },
+  "notes": [
+    "The default selftest run executes 32 tests and skips the 2 environment-gated integration tests.",
+    "Both gated tests were executed with a disposable PostgreSQL database and the baseline repository and passed.",
+    "Test files must run with --test-concurrency=1 when they share one disposable database; concurrent runs interfered in one observed run."
+  ],
+  "logs": [
+    "evidence/execution_logs/selftest-default.log",
+    "evidence/execution_logs/integration-gated.log"
+  ]
+}

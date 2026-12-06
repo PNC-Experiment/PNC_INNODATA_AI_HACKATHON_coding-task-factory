@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coding-task-factory.local/schemas/factory-run.schema.json",
+  "title": "Factory challenge validation result",
+  "description": "Machine-readable final-validation-report.json written by `ctf validate` into a bundle's validation/ directory.",
+  "type": "object",
+  "required": ["taskId", "verdict", "reasons", "baseline", "reference", "regression", "testIntegrity", "meaningfulChange", "patchPolicy", "generatedAt"],
+  "properties": {
+    "taskId": { "type": "string", "pattern": "^CTF-[0-9]{4}-[0-9]{3,}$" },
+    "verdict": { "enum": ["VALIDATED", "FAILED", "INCONCLUSIVE"] },
+    "reasons": { "type": "array", "items": { "type": "string" } },
+    "baseline": {
+      "type": "object",
+      "required": ["status", "exitCode"],
+      "properties": { "status": { "type": "string" }, "exitCode": { "type": ["integer", "null"] } }
+    },
+    "reference": {
+      "type": "object",
+      "required": ["status", "exitCode"],
+      "properties": { "status": { "type": "string" }, "exitCode": { "type": ["integer", "null"] } }
+    },
+    "mutation": {
+      "type": ["object", "null"],
+      "properties": { "status": { "type": "string" }, "exitCode": { "type": ["integer", "null"] } }
+    },
+    "regression": {
+      "type": "object",
+      "required": ["passed", "detail"],
+      "properties": { "passed": { "type": "boolean" }, "detail": { "type": "string" } }
+    },
+    "testIntegrity": {
+      "type": "object",
+      "required": ["passed", "detail"],
+      "properties": { "passed": { "type": "boolean" }, "detail": { "type": "string" } }
+    },
+    "meaningfulChange": {
+      "type": "object",
+      "required": ["passed", "detail"],
+      "properties": { "passed": { "type": "boolean" }, "detail": { "type": "string" } }
+    },
+    "patchPolicy": {
+      "type": "object",
+      "required": ["passed", "detail"],
+      "properties": { "passed": { "type": "boolean" }, "detail": { "type": "string" } }
+    },
+    "generatedAt": { "type": "string" }
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "taskId": "CTF-2026-003",
+  "schemaVersion": "1.0",
+  "title": "Neutralise spreadsheet formula injection in exports",
+  "description": "Exported cells include user-controlled values (names, roll numbers, e-mails). Spreadsheet applications execute text beginning with =, +, -, @ (or tab/CR) as formulas, so a crafted student name becomes a formula in the registrar's downloaded report. Required: Both CSV and Excel exports neutralise formula-leading text (prefix an apostrophe) while leaving ordinary text unchanged and preserving genuine numbers as numbers.",
+  "category": "security",
+  "difficulty": "medium",
+  "tags": [
+    "export",
+    "csv",
+    "xlsx",
+    "security",
+    "injection"
+  ],
+  "createdAt": "2026-12-06T16:54:50.762Z",
+  "repository": {
+    "name": "smartnfc-attendance-suite",
+    "baselineRevision": "45eda35c5a68ee3d33917479d6da7f30c3b6c28f",
+    "snapshotHash": "530c517e9768a4449bf9d06bbe2d147e7b2f6789fa90f33ff0743982931f07e0",
+    "language": "TypeScript (React)",
+    "framework": [
+      "react",
+      "express",
+      "vite",
+      "socket.io",
+      "postgres.js"
+    ]
+  },
+  "requirements": {
+    "functional": [
+      {
+        "id": "FR-1",
+        "statement": "FR1: String cells whose first non-whitespace character is =, +, -, @, tab or CR are prefixed with an apostrophe in CSV and XLSX."
+      },
+      {
+        "id": "FR-2",
+        "statement": "FR2: Ordinary text and finite numbers are unchanged (numbers stay numeric in XLSX)."
+      },
+      {
+        "id": "FR-3",
+        "statement": "FR3: Existing CSV quoting (commas, quotes, newlines) remains correct."
+      },
+      {
+        "id": "FR-4",
+        "statement": "FR4: Control characters that can corrupt downstream parsers are removed."
+      }
+    ],
+    "nonFunctional": [
+      {
+        "id": "NFR-1",
+        "statement": "NFR1: Sanitisation applies to every column, including accessor-derived values."
+      },
+      {
+        "id": "NFR-2",
+        "statement": "NFR2: The export endpoint remains Admin-only."
+      },
+      {
+        "id": "NFR-3",
+        "statement": "NFR3: PDF export is not regressed."
+      }
+    ],
+    "constraints": [
+      "Do not change the export API request/response contract.",
+      "Do not introduce new dependencies."
+    ],
+    "exclusions": [
+      "PDF content sanitisation.",
+      "Browser-side rendering of the export toolbar.",
+      "Changing the export column set."
+    ]
+  },
+  "acceptanceCriteria": [
+    {
+      "id": "AC1",
+      "description": "CSV cells with dangerous prefixes are neutralised.",
+      "expectedBehaviour": "=, +, -, @ prefixed cells start with an apostrophe.",
+      "verificationMethod": "POST /api/admin/export format=csv with seeded malicious values",
+      "checkIds": [
+        "A1",
+        "A2",
+        "A3"
+      ]
+    },
+    {
+      "id": "AC2",
+      "description": "Leading whitespace cannot hide a formula.",
+      "expectedBehaviour": "A value like ' =cmd' is still prefixed.",
+      "verificationMethod": "CSV export",
+      "checkIds": [
+        "A4"
+      ]
+    },
+    {
+      "id": "AC3",
+      "description": "XLSX is sanitised without destroying numeric cells.",
+      "expectedBehaviour": "Malicious name prefixed; integer year remains a number.",
+      "verificationMethod": "POST /api/admin/export format=excel parsed with SheetJS",
+      "checkIds": [
+        "A5"
+      ]
+    },
+    {
+      "id": "AC4",
+      "description": "Export behaviour is preserved.",
+      "expectedBehaviour": "CSV round-trips commas/quotes/newlines; ordinary values unchanged; PDF and format validation still work.",
+      "verificationMethod": "CSV/XLSX/PDF export requests",
+      "checkIds": [
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ]
+    },
+    {
+      "id": "AC5",
+      "description": "Authorization is preserved.",
+      "expectedBehaviour": "Student 403, anonymous 401.",
+      "verificationMethod": "Export with student/no token",
+      "checkIds": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "scope": {
+    "affectedModules": [
+      "server/services/admin.service.ts"
+    ],
+    "allowedPaths": [
+      "server/services/",
+      "server/chief/"
+    ],
+    "protectedPaths": [
+      "tests/",
+      "verification/",
+      "tester/"
+    ]
+  },
+  "edgeCases": [
+    "Leading spaces before a formula character.",
+    "Values containing commas, quotes and newlines.",
+    "Negative numeric values versus strings beginning with '-'.",
+    "Empty string / null cells."
+  ],
+  "environment": {
+    "language": "TypeScript (React)",
+    "runtime": "Node.js v22.23.5",
+    "dependencyInstall": "npm ci in the target repository",
+    "database": "PostgreSQL through DATABASE_URL"
+  },
+  "setupInstructions": "Install dependencies with `npm ci` in the target repository, provide `DATABASE_URL` and `JWT_SECRET`, then start the server with `npm run dev:server` (Express on PORT, default 3001).",
+  "executionInstructions": "Run the standalone tester: `node tester/verify.mjs --target <repo> --expect present --db-url <disposable-db>` (or `node tests/run-tests.mjs --target <repo> --db-url <db>`). Baseline absence uses `--expect absent` against the recorded baseline revision.",
+  "referenceSolution": {
+    "patchPath": "reference/solution.patch",
+    "patchHash": "2f89d4d4c9f093be5c8cdb8dc85d5eab55e9e8bfaca528af8f7107f146eef31d",
+    "implementationStatus": "provided"
+  },
+  "tests": {
+    "testPaths": [
+      "tester/verify.mjs",
+      "tests/run-tests.mjs",
+      "tests/test-manifest.json"
+    ],
+    "testManifest": "tests/test-manifest.json",
+    "testHashes": {
+      "tester/checks.mjs": "0160b38afef49d0c951f5a8176c0c9cfb1e75a2641baf159c7c071e47d3d4d43",
+      "tester/engine.mjs": "3669ab9ee470646ea7ce76080b6a3594605941e1fa678da5e875748bada8a338",
+      "tester/verify.mjs": "9eefd7cd7c887e427f715eb2d09e77478e6d379e298cc0881394dfedde68ff14",
+      "tester/verification-manifest.json": "340626afe7e4ccdf02332f29d800588dce7d145f4ee9f1e21aa29deb09c61875"
+    }
+  },
+  "changeSpecificTester": {
+    "path": "tester/verify.mjs",
+    "testerVersion": "1.0.0",
+    "manifestPath": "tester/verification-manifest.json"
+  },
+  "validation": {
+    "baselineResult": "BASELINE_CONFIRMED_ABSENT",
+    "referenceResult": "UPDATED_FEATURE_VERIFIED",
+    "regressionResult": "5/5",
+    "testIntegrityResult": "PASS",
+    "meaningfulChangeResult": "PASS",
+    "mutationResult": "FEATURE_NOT_PRESENT (exit 1)"
+  },
+  "distinctness": {
+    "affectedFiles": [
+      "server/services/admin.service.ts"
+    ],
+    "requirementTokens": 56,
+    "comparedTo": []
+  },
+  "repeatability": {
+    "runs": 2,
+    "consistent": true,
+    "notes": "All runs produced identical statuses and per-check outcomes."
+  },
+  "provenance": {
+    "generatedBy": "coding-task-factory v1.0.0",
+    "provider": "deterministic-catalog",
+    "model": null,
+    "generationMode": "deterministic-catalog",
+    "sourceEvidence": [
+      {
+        "file": "server/services/admin.service.ts",
+        "detail": "exportToCSV quotes cells but does not neutralise formula prefixes"
+      },
+      {
+        "file": "server/services/admin.service.ts",
+        "detail": "exportToExcel writes raw values into the worksheet"
+      },
+      {
+        "file": "server/chief/admin.chief.ts",
+        "detail": "handleExportReport feeds user-controlled student/faculty rows into both exporters"
+      }
+    ]
+  },
+  "limitations": [
+    "Only the admin export endpoint is exercised; other export surfaces are out of scope.",
+    "Excel itself is not opened; the CSV/XLSX content is inspected programmatically.",
+    "Challenge generation in this environment uses a curated, repository-grounded catalog; the LLM provider path is implemented but not exercised."
+  ]
+}

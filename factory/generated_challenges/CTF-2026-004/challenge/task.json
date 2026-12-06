@@ -1,0 +1,220 @@
+{
+  "taskId": "CTF-2026-004",
+  "schemaVersion": "1.0",
+  "title": "Student roster search and bounded pagination",
+  "description": "The roster endpoint always returns the whole student table. Institutions with thousands of students cannot search by name/roll/e-mail and the UI must paginate client-side, so every request transfers everything. Required: Optional search (case-insensitive, literal, over name/roll/email), optional limit (1..100) and page (>= 1, requires limit), with pagination metadata. When no parameter is supplied the legacy array response is unchanged.",
+  "category": "api-feature",
+  "difficulty": "medium",
+  "tags": [
+    "students",
+    "search",
+    "pagination",
+    "sql",
+    "admin-api"
+  ],
+  "createdAt": "2026-12-06T16:54:50.762Z",
+  "repository": {
+    "name": "smartnfc-attendance-suite",
+    "baselineRevision": "45eda35c5a68ee3d33917479d6da7f30c3b6c28f",
+    "snapshotHash": "530c517e9768a4449bf9d06bbe2d147e7b2f6789fa90f33ff0743982931f07e0",
+    "language": "TypeScript (React)",
+    "framework": [
+      "react",
+      "express",
+      "vite",
+      "socket.io",
+      "postgres.js"
+    ]
+  },
+  "requirements": {
+    "functional": [
+      {
+        "id": "FR-1",
+        "statement": "FR1: search filters on name, roll_no or email using a case-insensitive literal match (LIKE wildcards in input are escaped)."
+      },
+      {
+        "id": "FR-2",
+        "statement": "FR2: limit must be an integer 1..100; page must be a positive integer and requires limit; invalid values return HTTP 400."
+      },
+      {
+        "id": "FR-3",
+        "statement": "FR3: When search and/or limit are supplied, respond with data plus pagination {search, page, limit, total, totalPages}."
+      },
+      {
+        "id": "FR-4",
+        "statement": "FR4: With no parameters, respond exactly as before ({ success, data: array })."
+      }
+    ],
+    "nonFunctional": [
+      {
+        "id": "NFR-1",
+        "statement": "NFR1: All user input is bound as SQL parameters, never interpolated."
+      },
+      {
+        "id": "NFR-2",
+        "statement": "NFR2: The endpoint remains Admin-only and tenant-scoped."
+      },
+      {
+        "id": "NFR-3",
+        "statement": "NFR3: The count query must use the same filter as the data query."
+      }
+    ],
+    "constraints": [
+      "Do not change the students table schema.",
+      "Preserve the legacy response shape when no parameters are used."
+    ],
+    "exclusions": [
+      "Sorting options.",
+      "Changes to the students UI components.",
+      "Search over other entities."
+    ]
+  },
+  "acceptanceCriteria": [
+    {
+      "id": "AC1",
+      "description": "Search matches name, roll number and e-mail.",
+      "expectedBehaviour": "A partial term returns only matching students, case-insensitively.",
+      "verificationMethod": "GET /api/admin/students?search=...",
+      "checkIds": [
+        "A1",
+        "A2",
+        "A3"
+      ]
+    },
+    {
+      "id": "AC2",
+      "description": "Pagination is bounded and validated.",
+      "expectedBehaviour": "limit=2&page=2 returns two rows with correct metadata; page without limit, limit 0/101/non-numeric and page 0 return HTTP 400.",
+      "verificationMethod": "GET /api/admin/students?limit=&page=",
+      "checkIds": [
+        "A4",
+        "A6",
+        "E1"
+      ]
+    },
+    {
+      "id": "AC3",
+      "description": "LIKE wildcards are treated literally.",
+      "expectedBehaviour": "search=% matches only names containing a literal percent sign.",
+      "verificationMethod": "GET /api/admin/students?search=%25",
+      "checkIds": [
+        "A5"
+      ]
+    },
+    {
+      "id": "AC4",
+      "description": "Legacy behaviour and admin flows are preserved.",
+      "expectedBehaviour": "No parameters returns all rows without a pagination field; dashboard still works.",
+      "verificationMethod": "GET /api/admin/students and /api/admin/dashboard-stats",
+      "checkIds": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "id": "AC5",
+      "description": "Authorization is preserved.",
+      "expectedBehaviour": "Student 403, anonymous 401.",
+      "verificationMethod": "Roster request with student/no token",
+      "checkIds": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "scope": {
+    "affectedModules": [
+      "server/services/admin.service.ts",
+      "server/chief/admin.chief.ts"
+    ],
+    "allowedPaths": [
+      "server/services/",
+      "server/chief/"
+    ],
+    "protectedPaths": [
+      "tests/",
+      "verification/",
+      "tester/"
+    ]
+  },
+  "edgeCases": [
+    "search='%' and search='_'.",
+    "page beyond the last page (empty data, metadata still correct).",
+    "limit=100 boundary.",
+    "search with a quote character."
+  ],
+  "environment": {
+    "language": "TypeScript (React)",
+    "runtime": "Node.js v22.23.5",
+    "dependencyInstall": "npm ci in the target repository",
+    "database": "PostgreSQL through DATABASE_URL"
+  },
+  "setupInstructions": "Install dependencies with `npm ci` in the target repository, provide `DATABASE_URL` and `JWT_SECRET`, then start the server with `npm run dev:server` (Express on PORT, default 3001).",
+  "executionInstructions": "Run the standalone tester: `node tester/verify.mjs --target <repo> --expect present --db-url <disposable-db>` (or `node tests/run-tests.mjs --target <repo> --db-url <db>`). Baseline absence uses `--expect absent` against the recorded baseline revision.",
+  "referenceSolution": {
+    "patchPath": "reference/solution.patch",
+    "patchHash": "52ca16582073ed1bcf578c17c34296a9d8c7b070b3f59931e989df6f74494e89",
+    "implementationStatus": "provided"
+  },
+  "tests": {
+    "testPaths": [
+      "tester/verify.mjs",
+      "tests/run-tests.mjs",
+      "tests/test-manifest.json"
+    ],
+    "testManifest": "tests/test-manifest.json",
+    "testHashes": {
+      "tester/checks.mjs": "fdc335983811422a864df977c3a16dd6a9fd72e15d0f056e8623098458899c84",
+      "tester/engine.mjs": "3669ab9ee470646ea7ce76080b6a3594605941e1fa678da5e875748bada8a338",
+      "tester/verify.mjs": "75882ecbb841638d0af498c8f2ca8761f0cfcd4e0270181b048d386c60941bca",
+      "tester/verification-manifest.json": "6570bbe08b26c449487f5f2a4c4076a79532193884d1f3c428313f0aa0277b2e"
+    }
+  },
+  "changeSpecificTester": {
+    "path": "tester/verify.mjs",
+    "testerVersion": "1.0.0",
+    "manifestPath": "tester/verification-manifest.json"
+  },
+  "validation": {
+    "baselineResult": "BASELINE_CONFIRMED_ABSENT",
+    "referenceResult": "UPDATED_FEATURE_VERIFIED",
+    "regressionResult": "3/3",
+    "testIntegrityResult": "PASS",
+    "meaningfulChangeResult": "PASS",
+    "mutationResult": "UPDATED_FEATURE_FAILED (exit 1)"
+  },
+  "distinctness": {
+    "affectedFiles": [
+      "server/chief/admin.chief.ts",
+      "server/services/admin.service.ts"
+    ],
+    "requirementTokens": 70,
+    "comparedTo": []
+  },
+  "repeatability": {
+    "runs": 2,
+    "consistent": true,
+    "notes": "All runs produced identical statuses and per-check outcomes."
+  },
+  "provenance": {
+    "generatedBy": "coding-task-factory v1.0.0",
+    "provider": "deterministic-catalog",
+    "model": null,
+    "generationMode": "deterministic-catalog",
+    "sourceEvidence": [
+      {
+        "file": "server/services/admin.service.ts",
+        "detail": "getAllStudents selects every student with no filter or limit"
+      },
+      {
+        "file": "server/chief/admin.chief.ts",
+        "detail": "handleGetAllStudents ignores query parameters"
+      }
+    ]
+  },
+  "limitations": [
+    "Filtering is exercised over the admin roster endpoint only.",
+    "Sort order is the repository default (name ASC); the checks do not impose a new order.",
+    "Challenge generation in this environment uses a curated, repository-grounded catalog; the LLM provider path is implemented but not exercised."
+  ]
+}

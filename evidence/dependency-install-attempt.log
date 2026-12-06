@@ -1,0 +1,69 @@
+ WARN  This project is configured to use nub
+Scope: all 9 workspace projects
+Lockfile is up to date, resolution step is skipped
+ WARN  Broken lockfile: no entry for 'zod@4.6.7' in pnpm-lock.yaml
+ ERR_PNPM_LOCKFILE_MISSING_DEPENDENCY  The lockfile is broken! Resolution step will be performed to fix it.
+Progress: resolved 0, reused 1, downloaded 0, added 0
+ WARN  Package name mismatch found while reading {"integrity":"sha512-ytENFjIJFl2UwYglde2jchW2Hwm4GJFLDiSXWdTrJQBIN9Fcyp7n4DhxJEiWNAJMV1/BqWfW/kkg71UDcHJyTQ==","tarball":"https://registry.npmjs.org/zod/-/zod-4.4.3.tgz"} from the store.
+ ERR_PNPM_UNEXPECTED_PKG_CONTENT_IN_STORE  The lockfile is broken! A full installation will be performed in an attempt to fix it.
+Progress: resolved 87, reused 79, downloaded 1, added 0
+Progress: resolved 104, reused 79, downloaded 9, added 0
+Progress: resolved 114, reused 79, downloaded 13, added 0
+Progress: resolved 130, reused 79, downloaded 23, added 0
+Progress: resolved 161, reused 79, downloaded 42, added 0
+Progress: resolved 182, reused 79, downloaded 58, added 0
+Progress: resolved 198, reused 79, downloaded 70, added 0
+Progress: resolved 206, reused 79, downloaded 77, added 0
+Progress: resolved 220, reused 79, downloaded 93, added 0
+Progress: resolved 234, reused 79, downloaded 106, added 0
+Progress: resolved 240, reused 79, downloaded 109, added 0
+Progress: resolved 248, reused 79, downloaded 113, added 0
+Progress: resolved 259, reused 79, downloaded 126, added 0
+Progress: resolved 280, reused 79, downloaded 138, added 0
+Progress: resolved 296, reused 79, downloaded 158, added 0
+Progress: resolved 308, reused 79, downloaded 161, added 0
+Progress: resolved 338, reused 79, downloaded 174, added 0
+Progress: resolved 344, reused 79, downloaded 180, added 0
+Progress: resolved 359, reused 79, downloaded 183, added 0
+Progress: resolved 370, reused 79, downloaded 193, added 0
+Progress: resolved 397, reused 79, downloaded 201, added 0
+Progress: resolved 418, reused 79, downloaded 216, added 0
+Progress: resolved 433, reused 79, downloaded 220, added 0
+Progress: resolved 448, reused 79, downloaded 232, added 0
+Progress: resolved 461, reused 79, downloaded 249, added 0
+Progress: resolved 489, reused 79, downloaded 276, added 0
+Progress: resolved 503, reused 79, downloaded 283, added 0
+Progress: resolved 531, reused 79, downloaded 306, added 0
+Progress: resolved 570, reused 79, downloaded 346, added 0
+Progress: resolved 587, reused 79, downloaded 355, added 0
+Progress: resolved 614, reused 79, downloaded 388, added 0
+Progress: resolved 636, reused 79, downloaded 391, added 0
+Progress: resolved 681, reused 79, downloaded 422, added 0
+Progress: resolved 712, reused 79, downloaded 454, added 0
+Progress: resolved 747, reused 79, downloaded 487, added 0
+Progress: resolved 808, reused 79, downloaded 506, added 0
+Progress: resolved 843, reused 79, downloaded 533, added 0
+Progress: resolved 865, reused 79, downloaded 552, added 0
+Progress: resolved 882, reused 79, downloaded 569, added 0
+Progress: resolved 905, reused 79, downloaded 594, added 0
+Progress: resolved 944, reused 79, downloaded 632, added 0
+Progress: resolved 984, reused 79, downloaded 665, added 0
+Progress: resolved 1024, reused 79, downloaded 703, added 0
+Progress: resolved 1066, reused 79, downloaded 734, added 0
+Progress: resolved 1077, reused 79, downloaded 750, added 0
+Progress: resolved 1104, reused 79, downloaded 778, added 0
+Progress: resolved 1154, reused 79, downloaded 829, added 0
+Progress: resolved 1194, reused 79, downloaded 867, added 0
+Progress: resolved 1232, reused 79, downloaded 899, added 0
+Progress: resolved 1269, reused 79, downloaded 933, added 0
+Progress: resolved 1305, reused 79, downloaded 1010, added 0
+ WARN  12 deprecated subdependencies found: @npmcli/move-file@2.0.1, are-we-there-yet@3.0.1, gauge@4.0.4, glob@10.5.0, glob@7.2.3, glob@8.1.0, inflight@1.0.6, node-domexception@1.0.0, npmlog@6.0.2, read-package-json@6.0.4, rimraf@3.0.2, tar@6.2.1
+Packages: +1068
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 1311, reused 79, downloaded 1038, added 0
+Progress: resolved 1311, reused 79, downloaded 1039, added 8
+Progress: resolved 1311, reused 79, downloaded 1040, added 535
+Progress: resolved 1311, reused 79, downloaded 1040, added 1068, done
+packages/docs postinstall$ nub exec --node fumadocs-mdx
+packages/docs postinstall: sh: 1: nub: not found
+ ELIFECYCLE  Command failed.

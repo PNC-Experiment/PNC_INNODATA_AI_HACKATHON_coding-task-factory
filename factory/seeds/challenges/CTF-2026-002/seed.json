@@ -1,0 +1,98 @@
+{
+  "taskId": "CTF-2026-002",
+  "slug": "leave-review-integrity",
+  "title": "Harden leave review decisions",
+  "category": "api-validation",
+  "difficulty": "easy",
+  "tags": ["leave", "validation", "admin-api", "audit"],
+  "area": "Leave application review workflow",
+  "anchor": {
+    "file": "server/chief/leave.chief.ts",
+    "mustContain": ["export async function handleReviewLeave"],
+    "mustNotContain": ["NOTE_REQUIRED_FOR_REJECTION"]
+  },
+  "evidence": [
+    { "file": "server/chief/leave.chief.ts", "detail": "handleReviewLeave validates status only; leaveId is passed unchecked to SQL" },
+    { "file": "server/services/leave.service.ts", "detail": "reviewLeave runs an UPDATE ... WHERE leave_id = $5 with the raw string" }
+  ],
+  "problem": "A rejected leave can be recorded with no rationale, a malformed leave id produces an opaque 500 from a UUID cast, and arbitrarily long notes are stored. A rejection is a decision a student can contest, so it needs a reason and clean input handling.",
+  "currentBehaviour": "PUT /api/admin/leaves/:leaveId/review accepts a rejection without a note, accepts notes of any length, and returns 500 for a non-UUID id.",
+  "requiredBehaviour": "Rejections require a trimmed note of at least 5 characters; notes are limited to 500 characters; malformed leave ids return 400 with a machine-readable code; valid decisions keep working exactly as before.",
+  "functionalRequirements": [
+    "FR1: A REJECTED decision without a note of >= 5 trimmed characters returns HTTP 400 with code NOTE_REQUIRED_FOR_REJECTION and does not change the row.",
+    "FR2: A non-UUID leaveId returns HTTP 400 with code INVALID_LEAVE_ID instead of a database error.",
+    "FR3: A note longer than 500 characters returns HTTP 400 with code NOTE_TOO_LONG.",
+    "FR4: APPROVED decisions remain possible without a note, and valid rejections store the trimmed note."
+  ],
+  "nonFunctionalRequirements": [
+    "NFR1: Failed validation must not partially update the leave row.",
+    "NFR2: Error responses must not expose SQL details.",
+    "NFR3: The endpoint remains Admin-only."
+  ],
+  "constraints": [
+    "Do not change the leave table schema.",
+    "The existing first-reviewer-wins guard must be preserved."
+  ],
+  "exclusions": [
+    "Audit-ledger writes for leave decisions.",
+    "Notifications to students when a decision is made.",
+    "UI changes in the leave review screen."
+  ],
+  "acceptance": [
+    {
+      "id": "AC1",
+      "description": "A rejection without a rationale is refused atomically.",
+      "expectedBehaviour": "HTTP 400 NOTE_REQUIRED_FOR_REJECTION and the leave remains PENDING.",
+      "verificationMethod": "HTTP PUT review of a seeded pending leave",
+      "checkIds": ["A1"]
+    },
+    {
+      "id": "AC2",
+      "description": "Malformed identifiers are client errors.",
+      "expectedBehaviour": "HTTP 400 for leaveId 'not-a-uuid'.",
+      "verificationMethod": "HTTP PUT /api/admin/leaves/not-a-uuid/review",
+      "checkIds": ["A2"]
+    },
+    {
+      "id": "AC3",
+      "description": "Review notes are bounded.",
+      "expectedBehaviour": "501 characters → HTTP 400 NOTE_TOO_LONG; exactly 500 → accepted.",
+      "verificationMethod": "HTTP PUT review with long notes",
+      "checkIds": ["A3", "E1"]
+    },
+    {
+      "id": "AC4",
+      "description": "Existing review behaviour is preserved.",
+      "expectedBehaviour": "Reasoned rejection and note-less approval still record decisions; a second review returns 404; the queue still lists.",
+      "verificationMethod": "HTTP review and list requests",
+      "checkIds": ["R2", "R3", "R4", "R5"]
+    },
+    {
+      "id": "AC5",
+      "description": "Authorization is preserved.",
+      "expectedBehaviour": "Student reviewer gets 403; anonymous gets 401.",
+      "verificationMethod": "HTTP review with student/no token",
+      "checkIds": ["S1", "S2"]
+    }
+  ],
+  "edgeCases": [
+    "Note consisting only of whitespace.",
+    "Exactly 500 characters.",
+    "Already-reviewed leave.",
+    "Non-existent but well-formed UUID."
+  ],
+  "scope": {
+    "affectedModules": ["server/chief/leave.chief.ts"],
+    "allowedPaths": ["server/chief/", "server/services/"],
+    "protectedPaths": ["tests/", "verification/", "tester/"]
+  },
+  "mutation": {
+    "file": "server/chief/leave.chief.ts",
+    "find": "if (status === 'REJECTED' && noteText.length < 5) {",
+    "replace": "if (false) {"
+  },
+  "limitations": [
+    "Checks exercise the HTTP review workflow; browser rendering is not covered.",
+    "The note-length limit is a policy choice (500), not a database constraint."
+  ]
+}

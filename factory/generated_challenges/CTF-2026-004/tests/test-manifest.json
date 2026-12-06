@@ -1,0 +1,68 @@
+{
+  "taskId": "CTF-2026-004",
+  "tester": "tester/verify.mjs",
+  "howToRun": "node tests/run-tests.mjs --target <repo> --db-url <disposable-db>",
+  "criteria": [
+    {
+      "criterion": "AC1",
+      "checkIds": [
+        "A1",
+        "A2",
+        "A3"
+      ]
+    },
+    {
+      "criterion": "AC2",
+      "checkIds": [
+        "A4",
+        "A6",
+        "E1"
+      ]
+    },
+    {
+      "criterion": "AC3",
+      "checkIds": [
+        "A5"
+      ]
+    },
+    {
+      "criterion": "AC4",
+      "checkIds": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "criterion": "AC5",
+      "checkIds": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "expectedChecks": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A6",
+    "E1",
+    "A5",
+    "R1",
+    "R2",
+    "S1",
+    "S2"
+  ],
+  "categories": [
+    "acceptance",
+    "edge",
+    "security",
+    "regression"
+  ],
+  "integrity": {
+    "checksHash": "fdc335983811422a864df977c3a16dd6a9fd72e15d0f056e8623098458899c84",
+    "engineHash": "3669ab9ee470646ea7ce76080b6a3594605941e1fa678da5e875748bada8a338",
+    "verifyHash": "75882ecbb841638d0af498c8f2ca8761f0cfcd4e0270181b048d386c60941bca",
+    "note": "The validation pipeline recomputes these hashes and fails test integrity if they drift."
+  }
+}

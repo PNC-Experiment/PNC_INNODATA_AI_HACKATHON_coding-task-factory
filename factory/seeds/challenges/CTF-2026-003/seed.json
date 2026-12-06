@@ -1,0 +1,99 @@
+{
+  "taskId": "CTF-2026-003",
+  "slug": "export-formula-injection",
+  "title": "Neutralise spreadsheet formula injection in exports",
+  "category": "security",
+  "difficulty": "medium",
+  "tags": ["export", "csv", "xlsx", "security", "injection"],
+  "area": "Admin report export (CSV / Excel)",
+  "anchor": {
+    "file": "server/services/admin.service.ts",
+    "mustContain": ["exportToCSV", "exportToExcel"],
+    "mustNotContain": ["sanitizeExportCell"]
+  },
+  "evidence": [
+    { "file": "server/services/admin.service.ts", "detail": "exportToCSV quotes cells but does not neutralise formula prefixes" },
+    { "file": "server/services/admin.service.ts", "detail": "exportToExcel writes raw values into the worksheet" },
+    { "file": "server/chief/admin.chief.ts", "detail": "handleExportReport feeds user-controlled student/faculty rows into both exporters" }
+  ],
+  "problem": "Exported cells include user-controlled values (names, roll numbers, e-mails). Spreadsheet applications execute text beginning with =, +, -, @ (or tab/CR) as formulas, so a crafted student name becomes a formula in the registrar's downloaded report.",
+  "currentBehaviour": "CSV values are quoted and quotes doubled, but formula prefixes survive. XLSX cells receive raw values.",
+  "requiredBehaviour": "Both CSV and Excel exports neutralise formula-leading text (prefix an apostrophe) while leaving ordinary text unchanged and preserving genuine numbers as numbers.",
+  "functionalRequirements": [
+    "FR1: String cells whose first non-whitespace character is =, +, -, @, tab or CR are prefixed with an apostrophe in CSV and XLSX.",
+    "FR2: Ordinary text and finite numbers are unchanged (numbers stay numeric in XLSX).",
+    "FR3: Existing CSV quoting (commas, quotes, newlines) remains correct.",
+    "FR4: Control characters that can corrupt downstream parsers are removed."
+  ],
+  "nonFunctionalRequirements": [
+    "NFR1: Sanitisation applies to every column, including accessor-derived values.",
+    "NFR2: The export endpoint remains Admin-only.",
+    "NFR3: PDF export is not regressed."
+  ],
+  "constraints": [
+    "Do not change the export API request/response contract.",
+    "Do not introduce new dependencies."
+  ],
+  "exclusions": [
+    "PDF content sanitisation.",
+    "Browser-side rendering of the export toolbar.",
+    "Changing the export column set."
+  ],
+  "acceptance": [
+    {
+      "id": "AC1",
+      "description": "CSV cells with dangerous prefixes are neutralised.",
+      "expectedBehaviour": "=, +, -, @ prefixed cells start with an apostrophe.",
+      "verificationMethod": "POST /api/admin/export format=csv with seeded malicious values",
+      "checkIds": ["A1", "A2", "A3"]
+    },
+    {
+      "id": "AC2",
+      "description": "Leading whitespace cannot hide a formula.",
+      "expectedBehaviour": "A value like ' =cmd' is still prefixed.",
+      "verificationMethod": "CSV export",
+      "checkIds": ["A4"]
+    },
+    {
+      "id": "AC3",
+      "description": "XLSX is sanitised without destroying numeric cells.",
+      "expectedBehaviour": "Malicious name prefixed; integer year remains a number.",
+      "verificationMethod": "POST /api/admin/export format=excel parsed with SheetJS",
+      "checkIds": ["A5"]
+    },
+    {
+      "id": "AC4",
+      "description": "Export behaviour is preserved.",
+      "expectedBehaviour": "CSV round-trips commas/quotes/newlines; ordinary values unchanged; PDF and format validation still work.",
+      "verificationMethod": "CSV/XLSX/PDF export requests",
+      "checkIds": ["R2", "R3", "R4", "R5"]
+    },
+    {
+      "id": "AC5",
+      "description": "Authorization is preserved.",
+      "expectedBehaviour": "Student 403, anonymous 401.",
+      "verificationMethod": "Export with student/no token",
+      "checkIds": ["S1", "S2"]
+    }
+  ],
+  "edgeCases": [
+    "Leading spaces before a formula character.",
+    "Values containing commas, quotes and newlines.",
+    "Negative numeric values versus strings beginning with '-'.",
+    "Empty string / null cells."
+  ],
+  "scope": {
+    "affectedModules": ["server/services/admin.service.ts"],
+    "allowedPaths": ["server/services/", "server/chief/"],
+    "protectedPaths": ["tests/", "verification/", "tester/"]
+  },
+  "mutation": {
+    "file": "server/services/admin.service.ts",
+    "find": "return /^\\s*[=+\\-@\\t\\r]/.test(text) ? `'${text}` : text;",
+    "replace": "return text;"
+  },
+  "limitations": [
+    "Only the admin export endpoint is exercised; other export surfaces are out of scope.",
+    "Excel itself is not opened; the CSV/XLSX content is inspected programmatically."
+  ]
+}

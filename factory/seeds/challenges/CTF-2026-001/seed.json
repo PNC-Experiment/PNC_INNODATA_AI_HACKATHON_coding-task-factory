@@ -1,0 +1,116 @@
+{
+  "taskId": "CTF-2026-001",
+  "slug": "terminal-liveness",
+  "title": "Derive terminal liveness from heartbeat freshness",
+  "category": "observability",
+  "difficulty": "medium",
+  "tags": ["terminals", "heartbeat", "admin-api", "staleness"],
+  "area": "Admin terminal fleet monitoring",
+  "anchor": {
+    "file": "server/services/admin.service.ts",
+    "mustContain": ["export async function getTerminals"],
+    "mustNotContain": ["effectiveStatus"]
+  },
+  "evidence": [
+    { "file": "server/services/admin.service.ts", "detail": "getTerminals selects t.status and t.last_heartbeat but never compares heartbeat age to now" },
+    { "file": "server/chief/admin.chief.ts", "detail": "handleGetTerminals forwards the service result without any liveness options" },
+    { "file": "server/chief/device.chief.ts", "detail": "heartbeat ingest updates terminals.last_heartbeat/status" }
+  ],
+  "problem": "The terminal fleet screen trusts the stored status column. A terminal that stops sending heartbeats keeps its last status (often ONLINE) forever, so operators cannot distinguish a live reader from a dead one.",
+  "currentBehaviour": "GET /api/admin/terminals returns the stored status and last_heartbeat. No age, staleness or derived liveness is computed.",
+  "requiredBehaviour": "Each terminal row must expose heartbeat-derived liveness (ONLINE/STALE/OFFLINE/UNKNOWN), the heartbeat age, a stale flag and the freshness window used, while preserving every existing field. The window must be adjustable per request within safe bounds.",
+  "functionalRequirements": [
+    "FR1: Return effectiveStatus derived from last_heartbeat age: ONLINE within the freshness window, STALE after the window up to 60 minutes, OFFLINE beyond 60 minutes, UNKNOWN when no heartbeat exists.",
+    "FR2: Return heartbeatAgeSeconds as an integer (0 for future timestamps, null when no heartbeat).",
+    "FR3: Return isStale (true when the age exceeds the window or no heartbeat exists) and staleAfterMinutes.",
+    "FR4: Preserve reportedStatus with the stored status value and keep every pre-existing field.",
+    "FR5: Accept an optional staleAfterMinutes query parameter (integer 1..1440); reject anything else with HTTP 400."
+  ],
+  "nonFunctionalRequirements": [
+    "NFR1: A stale heartbeat must never be reported as ONLINE.",
+    "NFR2: The endpoint remains Admin-only and tenant-scoped.",
+    "NFR3: No client-supplied value may disable staleness detection."
+  ],
+  "constraints": [
+    "Change only the admin terminal listing path; do not alter heartbeat ingest.",
+    "Keep existing response field names for the current UI."
+  ],
+  "exclusions": [
+    "Push notifications or automatic incident creation for stale terminals.",
+    "UI changes in the React terminal manager.",
+    "Historical uptime calculation (a separate feature)."
+  ],
+  "acceptance": [
+    {
+      "id": "AC1",
+      "description": "Every terminal row exposes derived liveness fields and a fresh heartbeat is ONLINE.",
+      "expectedBehaviour": "effectiveStatus, heartbeatAgeSeconds, isStale, reportedStatus and staleAfterMinutes are present; a 1-minute-old heartbeat is ONLINE and not stale.",
+      "verificationMethod": "HTTP GET /api/admin/terminals with seeded terminals",
+      "checkIds": ["A1", "A2"]
+    },
+    {
+      "id": "AC2",
+      "description": "Old heartbeats are classified by age, never as ONLINE.",
+      "expectedBehaviour": "A 2-hour-old heartbeat is OFFLINE and stale; a 30-minute-old heartbeat is STALE.",
+      "verificationMethod": "HTTP GET /api/admin/terminals",
+      "checkIds": ["A3", "A4"]
+    },
+    {
+      "id": "AC3",
+      "description": "A terminal that never sent a heartbeat is UNKNOWN.",
+      "expectedBehaviour": "effectiveStatus UNKNOWN, heartbeatAgeSeconds null, isStale true.",
+      "verificationMethod": "HTTP GET /api/admin/terminals",
+      "checkIds": ["A5"]
+    },
+    {
+      "id": "AC4",
+      "description": "Clock skew cannot produce a negative age.",
+      "expectedBehaviour": "A future heartbeat yields heartbeatAgeSeconds 0 and ONLINE.",
+      "verificationMethod": "HTTP GET /api/admin/terminals",
+      "checkIds": ["A6"]
+    },
+    {
+      "id": "AC5",
+      "description": "The freshness window is bounded and validated.",
+      "expectedBehaviour": "staleAfterMinutes=1 reclassifies a 5-minute-old heartbeat; non-numeric or out-of-range values return HTTP 400.",
+      "verificationMethod": "HTTP GET /api/admin/terminals?staleAfterMinutes=...",
+      "checkIds": ["A7", "E1", "E2"]
+    },
+    {
+      "id": "AC6",
+      "description": "Authorization and tenant scoping are preserved.",
+      "expectedBehaviour": "401 without a token, 403 for a student.",
+      "verificationMethod": "HTTP requests with no/other-role tokens",
+      "checkIds": ["S1", "S2"]
+    },
+    {
+      "id": "AC7",
+      "description": "Existing behaviour is preserved.",
+      "expectedBehaviour": "Health, admin dashboard and student list endpoints still respond successfully.",
+      "verificationMethod": "HTTP smoke checks",
+      "checkIds": ["R1", "R2", "R3"]
+    }
+  ],
+  "edgeCases": [
+    "No heartbeat at all (null).",
+    "Heartbeat exactly at the freshness boundary.",
+    "Heartbeat timestamp in the future.",
+    "staleAfterMinutes = 0, 1441, 'abc', or a negative number.",
+    "Terminal stored status disagrees with heartbeat age."
+  ],
+  "scope": {
+    "affectedModules": ["server/services/admin.service.ts", "server/chief/admin.chief.ts"],
+    "allowedPaths": ["server/services/", "server/chief/"],
+    "protectedPaths": ["tests/", "verification/", "tester/"]
+  },
+  "mutation": {
+    "file": "server/services/admin.service.ts",
+    "find": "effectiveStatus = 'ONLINE';",
+    "replace": "effectiveStatus = 'STALE';"
+  },
+  "limitations": [
+    "Liveness is inferred from heartbeat age; it cannot prove the device is reachable right now.",
+    "The freshness window is a policy constant, not a measured device property.",
+    "The verifier does not exercise browser rendering of the terminal manager."
+  ]
+}

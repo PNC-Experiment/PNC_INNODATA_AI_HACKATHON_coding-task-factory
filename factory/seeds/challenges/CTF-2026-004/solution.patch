@@ -1,0 +1,140 @@
+diff --git a/server/chief/admin.chief.ts b/server/chief/admin.chief.ts
+index 0ffee41..8eaa112 100644
+--- a/server/chief/admin.chief.ts
++++ b/server/chief/admin.chief.ts
+@@ -299,8 +299,60 @@ export async function handleGetAllStudents( req: Request, res: Response): Promis
+       return;
+     }
+ 
+-    const students = await getAllStudents(schemaName);
+-    res.status(200).json({ success: true, data: students });
++    const { search, limit, page } = req.query;
++
++    const parseBoundedInt = (raw: unknown, min: number, max: number, field: string): number | null | undefined => {
++      if (raw === undefined) return undefined;
++      const text = String(raw).trim();
++      if (!/^\d+$/.test(text)) return null;
++      const value = Number(text);
++      if (value < min || value > max) return null;
++      return value;
++    };
++
++    const parsedLimit = parseBoundedInt(limit, 1, 100, 'limit');
++    if (parsedLimit === null) {
++      res.status(400).json({ success: false, error: 'limit must be an integer between 1 and 100' });
++      return;
++    }
++    const parsedPage = parseBoundedInt(page, 1, 1_000_000, 'page');
++    if (parsedPage === null) {
++      res.status(400).json({ success: false, error: 'page must be a positive integer' });
++      return;
++    }
++    if (parsedPage !== undefined && parsedLimit === undefined) {
++      res.status(400).json({ success: false, error: 'page requires limit' });
++      return;
++    }
++
++    const searchText = search === undefined ? undefined : String(search);
++
++    // Preserve the original shape when the caller does not opt into filtering
++    // or pagination, so existing UI code keeps receiving a plain array.
++    if (searchText === undefined && parsedLimit === undefined) {
++      const result = await getAllStudents(schemaName);
++      res.status(200).json({ success: true, data: result.rows });
++      return;
++    }
++
++    const result = await getAllStudents(schemaName, {
++      search: searchText,
++      limit: parsedLimit,
++      page: parsedPage,
++    });
++    const effectiveLimit = parsedLimit ?? result.total;
++    const effectivePage = parsedPage ?? 1;
++    res.status(200).json({
++      success: true,
++      data: result.rows,
++      pagination: {
++        search: searchText ?? null,
++        page: effectivePage,
++        limit: effectiveLimit,
++        total: result.total,
++        totalPages: effectiveLimit > 0 ? Math.ceil(result.total / effectiveLimit) : 0,
++      },
++    });
+   } catch (error: any) {
+     res.status(500).json({
+       success: false,
+diff --git a/server/services/admin.service.ts b/server/services/admin.service.ts
+index 11ba453..275a97b 100644
+--- a/server/services/admin.service.ts
++++ b/server/services/admin.service.ts
+@@ -355,11 +355,46 @@ export async function updateComplianceRules(
+  * WHY IT IS NEEDED: Lists all registered students in admin student management page.
+  * RELIES ON: `getDb()`, `${schema}.students`, `${schema}.class_divisions`.
+  */
+-export async function getAllStudents(schemaName: string) {
++export interface StudentListOptions {
++  search?: string;
++  limit?: number;
++  page?: number;
++}
++
++/**
++ * Escape LIKE/ILIKE wildcards so user input is matched literally.
++ * `\` must be escaped first because it is the ESCAPE character.
++ */
++function escapeLikePattern(input: string): string {
++  return input.replace(/\\/g, '\\\\').replace(/%/g, '\\%').replace(/_/g, '\\_');
++}
++
++export async function getAllStudents(schemaName: string, options: StudentListOptions = {}) {
+   const db = getDb();
+   const schema = schemaName; // Already sanitized by middleware
+ 
+-  return await db.unsafe(`
++  const params: any[] = [];
++  let whereClause = '';
++  if (options.search !== undefined && options.search !== '') {
++    params.push(`%${escapeLikePattern(options.search)}%`);
++    whereClause = `WHERE (
++      s.name ILIKE $${params.length} ESCAPE '\\'
++      OR s.roll_no ILIKE $${params.length} ESCAPE '\\'
++      OR s.email ILIKE $${params.length} ESCAPE '\\'
++    )`;
++  }
++
++  let paginationClause = '';
++  if (options.limit !== undefined) {
++    params.push(options.limit);
++    paginationClause += ` LIMIT $${params.length}`;
++    if (options.page !== undefined) {
++      params.push((options.page - 1) * options.limit);
++      paginationClause += ` OFFSET $${params.length}`;
++    }
++  }
++
++  const rows = await db.unsafe(`
+     SELECT 
+       s.student_id as "studentId",
+       s.name,
+@@ -379,8 +414,18 @@ export async function getAllStudents(schemaName: string) {
+       d.division_name as "divisionName"
+     FROM ${schema}.students s
+     LEFT JOIN ${schema}.class_divisions d ON s.division_id = d.division_id
++    ${whereClause}
+     ORDER BY s.name ASC
+-  `);
++    ${paginationClause}
++  `, params);
++
++  const countParams = whereClause ? [params[0]] : [];
++  const [{ total }] = await db.unsafe<Array<{ total: number }>>(
++    `SELECT COUNT(*)::int AS total FROM ${schema}.students s ${whereClause}`,
++    countParams
++  );
++
++  return { rows, total: Number(total) };
+ }
+ 
+ /**

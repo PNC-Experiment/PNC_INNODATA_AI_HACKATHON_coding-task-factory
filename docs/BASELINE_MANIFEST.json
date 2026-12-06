@@ -1,0 +1,18 @@
+{
+  "repository_url": "https://github.com/colinhacks/zod",
+  "selected_tag": "v4.6.7",
+  "base_commit": "b500a2ee95134f81d74da7911d7378dd2853d042",
+  "commit_date": "2026-10-12T07:57:39-07:00",
+  "repository_version": "4.6.7",
+  "license": "MIT",
+  "license_file": "LICENSES/ZOD_LICENSE",
+  "clone_command": "git clone --depth 1 --branch v4.6.7 https://github.com/colinhacks/zod.git",
+  "resolved_commit_command": "git rev-parse HEAD",
+  "baseline_archive": "baseline-zod-v4.6.7.tar.gz",
+  "baseline_archive_sha256": "458f0334064e952270939b5fb6248214e5bc099af634f8c43134aa3a2cd0ab83",
+  "package_manager_note": "Zod v4.6.7 declares packageManager nub@0.8.3. nub was unavailable, so pnpm 10.12.1 with a generated pnpm-workspace.yaml and --config.package-manager-strict=false was used for dependency installation. The upstream lockfile was restored; source files were not modified for the baseline.",
+  "build_command": "../../node_modules/.bin/zshy --project tsconfig.build.json (run in packages/zod)",
+  "test_command": "node_modules/.bin/vitest run --config vitest.config.ts --typecheck.enabled=false",
+  "initial_full_suite": "8319 passed, 2 skipped, 2 failed (treeshake stale-build and compile-generative 5s timeout); 10s later target recheck passed 5/5 after rebuild and timeout increase",
+  "known_environment_exception": "attw.test.ts fails because the test harness reports 'attw not available, skipping test' through fail-on-console; the CLI binary is present but the package's install scripts were skipped (nub unavailable)."
+}

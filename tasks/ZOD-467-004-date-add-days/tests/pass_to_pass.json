@@ -1,0 +1,7 @@
+[
+  "passing validations",
+  "date min",
+  "date max",
+  "date min/max origin with numeric bound",
+  "min max getters"
+]

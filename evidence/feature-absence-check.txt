@@ -1,0 +1,7 @@
+Baseline source: upstream/zod @ b500a2ee95134f81d74da7911d7378dd2853d042
+Command: grep -nE '\.(clamp|truncate|unique|addDays|invert)\(' packages/zod/src/v4/classic/schemas.ts
+--- matches ---
+NONE (0 matches)
+--- existing-name check ---
+384:  slugify(): this;
+445:      slugify() {

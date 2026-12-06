@@ -1,0 +1,140 @@
+{
+  "taskId": "CTF-2026-004",
+  "slug": "student-roster-search",
+  "title": "Student roster search and bounded pagination",
+  "category": "api-feature",
+  "difficulty": "medium",
+  "tags": [
+    "students",
+    "search",
+    "pagination",
+    "sql",
+    "admin-api"
+  ],
+  "area": "Admin student roster",
+  "anchor": {
+    "file": "server/services/admin.service.ts",
+    "mustContain": [
+      "export async function getAllStudents"
+    ],
+    "mustNotContain": [
+      "escapeLikePattern"
+    ]
+  },
+  "evidence": [
+    {
+      "file": "server/services/admin.service.ts",
+      "detail": "getAllStudents selects every student with no filter or limit"
+    },
+    {
+      "file": "server/chief/admin.chief.ts",
+      "detail": "handleGetAllStudents ignores query parameters"
+    }
+  ],
+  "problem": "The roster endpoint always returns the whole student table. Institutions with thousands of students cannot search by name/roll/e-mail and the UI must paginate client-side, so every request transfers everything.",
+  "currentBehaviour": "GET /api/admin/students returns { success, data: [all students] }. Query parameters are ignored.",
+  "requiredBehaviour": "Optional search (case-insensitive, literal, over name/roll/email), optional limit (1..100) and page (>= 1, requires limit), with pagination metadata. When no parameter is supplied the legacy array response is unchanged.",
+  "functionalRequirements": [
+    "FR1: search filters on name, roll_no or email using a case-insensitive literal match (LIKE wildcards in input are escaped).",
+    "FR2: limit must be an integer 1..100; page must be a positive integer and requires limit; invalid values return HTTP 400.",
+    "FR3: When search and/or limit are supplied, respond with data plus pagination {search, page, limit, total, totalPages}.",
+    "FR4: With no parameters, respond exactly as before ({ success, data: array })."
+  ],
+  "nonFunctionalRequirements": [
+    "NFR1: All user input is bound as SQL parameters, never interpolated.",
+    "NFR2: The endpoint remains Admin-only and tenant-scoped.",
+    "NFR3: The count query must use the same filter as the data query."
+  ],
+  "constraints": [
+    "Do not change the students table schema.",
+    "Preserve the legacy response shape when no parameters are used."
+  ],
+  "exclusions": [
+    "Sorting options.",
+    "Changes to the students UI components.",
+    "Search over other entities."
+  ],
+  "acceptance": [
+    {
+      "id": "AC1",
+      "description": "Search matches name, roll number and e-mail.",
+      "expectedBehaviour": "A partial term returns only matching students, case-insensitively.",
+      "verificationMethod": "GET /api/admin/students?search=...",
+      "checkIds": [
+        "A1",
+        "A2",
+        "A3"
+      ]
+    },
+    {
+      "id": "AC2",
+      "description": "Pagination is bounded and validated.",
+      "expectedBehaviour": "limit=2&page=2 returns two rows with correct metadata; page without limit, limit 0/101/non-numeric and page 0 return HTTP 400.",
+      "verificationMethod": "GET /api/admin/students?limit=&page=",
+      "checkIds": [
+        "A4",
+        "A6",
+        "E1"
+      ]
+    },
+    {
+      "id": "AC3",
+      "description": "LIKE wildcards are treated literally.",
+      "expectedBehaviour": "search=% matches only names containing a literal percent sign.",
+      "verificationMethod": "GET /api/admin/students?search=%25",
+      "checkIds": [
+        "A5"
+      ]
+    },
+    {
+      "id": "AC4",
+      "description": "Legacy behaviour and admin flows are preserved.",
+      "expectedBehaviour": "No parameters returns all rows without a pagination field; dashboard still works.",
+      "verificationMethod": "GET /api/admin/students and /api/admin/dashboard-stats",
+      "checkIds": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "id": "AC5",
+      "description": "Authorization is preserved.",
+      "expectedBehaviour": "Student 403, anonymous 401.",
+      "verificationMethod": "Roster request with student/no token",
+      "checkIds": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "edgeCases": [
+    "search='%' and search='_'.",
+    "page beyond the last page (empty data, metadata still correct).",
+    "limit=100 boundary.",
+    "search with a quote character."
+  ],
+  "scope": {
+    "affectedModules": [
+      "server/services/admin.service.ts",
+      "server/chief/admin.chief.ts"
+    ],
+    "allowedPaths": [
+      "server/services/",
+      "server/chief/"
+    ],
+    "protectedPaths": [
+      "tests/",
+      "verification/",
+      "tester/"
+    ]
+  },
+  "mutation": {
+    "file": "server/services/admin.service.ts",
+    "find": "if (options.search !== undefined && options.search !== '') {",
+    "replace": "if (false) {"
+  },
+  "limitations": [
+    "Filtering is exercised over the admin roster endpoint only.",
+    "Sort order is the repository default (name ASC); the checks do not impose a new order."
+  ]
+}

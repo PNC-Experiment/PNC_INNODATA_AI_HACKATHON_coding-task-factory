@@ -1,0 +1,121 @@
+{
+  "manifestSchemaVersion": "ctf-verification-manifest-v1",
+  "challengeId": "CTF-2026-004",
+  "challengeTitle": "Student roster search and bounded pagination",
+  "changeType": "feature-enhancement",
+  "repository": {
+    "name": "smartnfc-attendance-suite",
+    "baselineRevision": "45eda35c5a68ee3d33917479d6da7f30c3b6c28f",
+    "snapshotHash": "530c517e9768a4449bf9d06bbe2d147e7b2f6789fa90f33ff0743982931f07e0",
+    "updatedRevision": "the caller-supplied target path (working tree allowed)"
+  },
+  "intendedBehaviouralDelta": "Optional search (case-insensitive, literal, over name/roll/email), optional limit (1..100) and page (>= 1, requires limit), with pagination metadata. When no parameter is supplied the legacy array response is unchanged.",
+  "tester": {
+    "version": "1.0.0",
+    "path": "tester/verify.mjs",
+    "entryPoint": "node tester/verify.mjs",
+    "arguments": {
+      "target": "repository path to test",
+      "expect": "absent | present",
+      "db-url": "disposable PostgreSQL URL; database name must start with ctf_verify unless --allow-non-disposable-db",
+      "report-dir": "optional report directory resolved against cwd (default ./reports)"
+    },
+    "prerequisites": [
+      "Node.js 22.x",
+      "Disposable PostgreSQL database reachable by URL",
+      "Dependencies already installed in the target repository (npm ci)"
+    ],
+    "exitCodes": {
+      "0": "requested expectation verified",
+      "1": "requested expectation not met",
+      "2": "inconclusive (setup/dependency/database/server/timeout)",
+      "3": "tester misuse or invalid target"
+    },
+    "statuses": [
+      "BASELINE_CONFIRMED_ABSENT",
+      "BASELINE_PARTIAL",
+      "BASELINE_ALREADY_SATISFIES",
+      "UPDATED_FEATURE_VERIFIED",
+      "UPDATED_FEATURE_FAILED",
+      "FEATURE_NOT_PRESENT",
+      "INCONCLUSIVE",
+      "TESTER_ERROR"
+    ],
+    "hashes": {}
+  },
+  "acceptanceCriteria": [
+    {
+      "id": "AC1",
+      "description": "Search matches name, roll number and e-mail.",
+      "expectedBehaviour": "A partial term returns only matching students, case-insensitively.",
+      "verificationMethod": "GET /api/admin/students?search=...",
+      "checkIds": [
+        "A1",
+        "A2",
+        "A3"
+      ]
+    },
+    {
+      "id": "AC2",
+      "description": "Pagination is bounded and validated.",
+      "expectedBehaviour": "limit=2&page=2 returns two rows with correct metadata; page without limit, limit 0/101/non-numeric and page 0 return HTTP 400.",
+      "verificationMethod": "GET /api/admin/students?limit=&page=",
+      "checkIds": [
+        "A4",
+        "A6",
+        "E1"
+      ]
+    },
+    {
+      "id": "AC3",
+      "description": "LIKE wildcards are treated literally.",
+      "expectedBehaviour": "search=% matches only names containing a literal percent sign.",
+      "verificationMethod": "GET /api/admin/students?search=%25",
+      "checkIds": [
+        "A5"
+      ]
+    },
+    {
+      "id": "AC4",
+      "description": "Legacy behaviour and admin flows are preserved.",
+      "expectedBehaviour": "No parameters returns all rows without a pagination field; dashboard still works.",
+      "verificationMethod": "GET /api/admin/students and /api/admin/dashboard-stats",
+      "checkIds": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "id": "AC5",
+      "description": "Authorization is preserved.",
+      "expectedBehaviour": "Student 403, anonymous 401.",
+      "verificationMethod": "Roster request with student/no token",
+      "checkIds": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "regressionBehaviours": [
+    "Authentication/authorization on the touched routes",
+    "Health endpoint",
+    "Existing admin flows exercised by the checks"
+  ],
+  "fixtures": "Synthetic tenant, admin, students, terminals and leave rows created by the tester; no production data.",
+  "reports": {
+    "console": "stdout summary",
+    "json": "reports/<mode>-<timestamp>.json and reports/latest-<mode>.json",
+    "serverLogs": "reports/server-<mode>-<timestamp>.log"
+  },
+  "limitations": [
+    "Filtering is exercised over the admin roster endpoint only.",
+    "Sort order is the repository default (name ASC); the checks do not impose a new order.",
+    "Challenge generation in this environment uses a curated, repository-grounded catalog; the LLM provider path is implemented but not exercised."
+  ],
+  "assumptions": [
+    "The target repository can be started with `node --import tsx server.ts` and honours DATABASE_URL, JWT_SECRET, PORT and DEVICE_SHARED_SECRET.",
+    "The target has node_modules installed."
+  ],
+  "creationDate": "2026-12-06T16:54:50.762Z",
+  "createdAt": "2026-12-06T16:54:50.762Z"
+}

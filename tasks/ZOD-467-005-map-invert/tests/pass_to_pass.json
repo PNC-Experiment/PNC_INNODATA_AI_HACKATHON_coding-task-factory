@@ -1,0 +1,15 @@
+[
+  "type inference",
+  "valid parse",
+  "valid parse: size-related methods",
+  "failing when parsing empty map in nonempty ",
+  "failing when map is bigger than max() ",
+  "failing when map does not match size() ",
+  "valid parse async",
+  "throws when a Set is given",
+  "throws when the given map has invalid key and invalid input",
+  "throws when the given map has multiple invalid entries",
+  "dirty",
+  "map with object keys",
+  "min/max"
+]

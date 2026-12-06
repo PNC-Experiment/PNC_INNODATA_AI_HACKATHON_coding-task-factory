@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "ctf-verifier-v1",
+  "verifierVersion": "1.0.0",
+  "challengeId": "CTF-2026-004",
+  "challengeTitle": "Student roster search and bounded pagination",
+  "mode": "present",
+  "status": "UPDATED_FEATURE_VERIFIED",
+  "exitCode": 0,
+  "target": "/home/aidev/iboxed/Innodata/coding-task-factory/reports/work/CTF-2026-004-2026-12-06T16-55-48-748Z/reference",
+  "targetRevision": null,
+  "database": {
+    "disposable": true,
+    "name": "ctf_verify_1"
+  },
+  "startedAt": "2026-12-06T16:55:50.950Z",
+  "finishedAt": "2026-12-06T16:55:52.919Z",
+  "runtime": {
+    "node": "v22.23.5",
+    "platform": "linux"
+  },
+  "checks": [
+    {
+      "id": "A1",
+      "category": "acceptance",
+      "name": "Search filters by partial name case-insensitively",
+      "criteria": [
+        "AC1"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "rows=1",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 10
+    },
+    {
+      "id": "A2",
+      "category": "acceptance",
+      "name": "Search matches roll numbers",
+      "criteria": [
+        "AC1"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "roll matched",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 6
+    },
+    {
+      "id": "A3",
+      "category": "acceptance",
+      "name": "Search matches e-mail addresses",
+      "criteria": [
+        "AC1"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "email matched",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 6
+    },
+    {
+      "id": "A4",
+      "category": "acceptance",
+      "name": "Pagination returns a bounded page and metadata",
+      "criteria": [
+        "AC2"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "{\"search\":null,\"page\":2,\"limit\":2,\"total\":6,\"totalPages\":3}",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 5
+    },
+    {
+      "id": "A5",
+      "category": "acceptance",
+      "name": "LIKE wildcards in search are matched literally",
+      "criteria": [
+        "AC3"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "literal wildcard handling",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 5
+    },
+    {
+      "id": "A6",
+      "category": "acceptance",
+      "name": "page without limit is rejected",
+      "criteria": [
+        "AC2"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "400",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 2
+    },
+    {
+      "id": "E1",
+      "category": "edge",
+      "name": "Out-of-range and non-numeric paging values are rejected",
+      "criteria": [
+        "AC2"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "400,400,400,400",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 11
+    },
+    {
+      "id": "R1",
+      "category": "regression",
+      "name": "Legacy call without parameters keeps the plain array shape",
+      "criteria": [],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "rows=6, no pagination",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 4
+    },
+    {
+      "id": "R2",
+      "category": "regression",
+      "name": "Admin dashboard still works",
+      "criteria": [],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "200",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 6
+    },
+    {
+      "id": "S1",
+      "category": "security",
+      "name": "Student cannot read the admin roster",
+      "criteria": [],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "403",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 3
+    },
+    {
+      "id": "S2",
+      "category": "security",
+      "name": "Anonymous roster access is denied",
+      "criteria": [],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "401",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 2
+    },
+    {
+      "id": "R3",
+      "category": "regression",
+      "name": "Health endpoint still works",
+      "criteria": [],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "200",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 2
+    }
+  ],
+  "summary": {
+    "acceptance": {
+      "passed": 6,
+      "total": 6
+    },
+    "edge": {
+      "passed": 1,
+      "total": 1
+    },
+    "regression": {
+      "passed": 3,
+      "total": 3
+    },
+    "security": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "fatal": null,
+  "limitations": [
+    "Filtering is exercised over the admin roster endpoint only.",
+    "Sort order is the repository default (name ASC); the checks do not impose a new order.",
+    "Target is not a git repository; revision is a filesystem snapshot only."
+  ]
+}

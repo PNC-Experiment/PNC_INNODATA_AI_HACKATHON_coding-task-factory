@@ -1,0 +1,29 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 34aca44..44ef8b5 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1141,7 +1141,9 @@ export interface _ZodNumber<Internals extends core.$ZodNumberInternals = core.$Z
+   format: string | null;
+ }
+ 
+-export interface ZodNumber extends _ZodNumber<core.$ZodNumberInternals<number>> {}
++export interface ZodNumber extends _ZodNumber<core.$ZodNumberInternals<number>> {
++  clamp(minValue: number, maxValue: number): ZodType<number>;
++}
+ 
+ export const ZodNumber: core.$constructor<ZodNumber> = /*@__PURE__*/ core.$constructor<ZodNumber>(
+   "ZodNumber",
+@@ -1212,6 +1214,13 @@ export const ZodNumber: core.$constructor<ZodNumber> = /*@__PURE__*/ core.$const
+       step(value, params) {
+         return this.check(checks.multipleOf(value, params));
+       },
++      clamp(minValue, maxValue) {
++        if (typeof minValue !== "number" || typeof maxValue !== "number" || Number.isNaN(minValue) || Number.isNaN(maxValue)) {
++          throw new TypeError("clamp bounds must be numbers");
++        }
++        if (minValue > maxValue) throw new RangeError("clamp minimum must be <= maximum");
++        return this.transform((value) => Math.min(maxValue, Math.max(minValue, value)));
++      },
+       finite() {
+         return this;
+       },

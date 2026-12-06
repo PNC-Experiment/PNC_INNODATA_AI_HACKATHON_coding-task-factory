@@ -1,0 +1,113 @@
+diff --git a/server/chief/admin.chief.ts b/server/chief/admin.chief.ts
+index 0ffee41..42cbaba 100644
+--- a/server/chief/admin.chief.ts
++++ b/server/chief/admin.chief.ts
+@@ -554,7 +554,24 @@ export async function handleGetTerminals(req: Request, res: Response): Promise<v
+       return;
+     }
+ 
+-    const terminals = await getTerminals(schemaName);
++    // Optional freshness window override, bounded so a client cannot disable
++    // staleness detection (0/negative) or request an absurd window.
++    let staleAfterMinutes: number | undefined;
++    if (req.query.staleAfterMinutes !== undefined) {
++      const raw = String(req.query.staleAfterMinutes).trim();
++      if (!/^\d+$/.test(raw)) {
++        res.status(400).json({ success: false, error: 'staleAfterMinutes must be a positive integer' });
++        return;
++      }
++      const parsed = Number(raw);
++      if (parsed < 1 || parsed > 1440) {
++        res.status(400).json({ success: false, error: 'staleAfterMinutes must be between 1 and 1440' });
++        return;
++      }
++      staleAfterMinutes = parsed;
++    }
++
++    const terminals = await getTerminals(schemaName, { staleAfterMinutes });
+     res.status(200).json({ success: true, data: terminals });
+   } catch (error: any) {
+     res.status(500).json({
+diff --git a/server/services/admin.service.ts b/server/services/admin.service.ts
+index 11ba453..89fef6f 100644
+--- a/server/services/admin.service.ts
++++ b/server/services/admin.service.ts
+@@ -611,17 +611,36 @@ export async function deleteFaculty(schemaName: string, facultyId: string) {
+   return { success: true };
+ }
+ 
++/** Default freshness window before a terminal heartbeat is considered stale. */
++export const DEFAULT_TERMINAL_STALE_AFTER_MINUTES = 10;
++/** A terminal with no heartbeat for this long is reported OFFLINE, not merely STALE. */
++export const TERMINAL_OFFLINE_AFTER_MINUTES = 60;
++
++export interface TerminalLivenessOptions {
++  staleAfterMinutes?: number;
++}
++
+ /**
+  * WHAT IT DOES: Fetches all registered terminals with telemetry data for the Admin Terminal Manager.
+- * HOW IT DOES IT: Queries the terminals table joined with classrooms for classroom names.
++ * HOW IT DOES IT: Queries the terminals table joined with classrooms for classroom names, then
++ *                  derives liveness from `last_heartbeat` age instead of trusting the stored
++ *                  `status` column (which is only written when a heartbeat arrives and can
++ *                  therefore say ONLINE forever if a terminal silently dies).
+  * WHY IT IS NEEDED: Provides the admin console with a list of all hardware terminals and their real-time status.
+  * RELIES ON: `getDb()`, `${schema}.terminals`, `${schema}.classrooms`.
++ *
++ * Derived fields added to every row:
++ *   reportedStatus      - the stored `status` value (preserved for compatibility)
++ *   effectiveStatus     - ONLINE | STALE | OFFLINE | UNKNOWN, computed from heartbeat age
++ *   heartbeatAgeSeconds - integer seconds since the last heartbeat (null when never seen)
++ *   isStale             - true when the heartbeat is older than the freshness window (or absent)
++ *   staleAfterMinutes   - the freshness window used for this response
+  */
+-export async function getTerminals(schemaName: string) {
++export async function getTerminals(schemaName: string, options: TerminalLivenessOptions = {}) {
+   const db = getDb();
+   const schema = schemaName;
+ 
+-  return await db.unsafe(`
++  const rows = await db.unsafe<Array<Record<string, any>>>(`
+     SELECT 
+       t.terminal_id as "terminalId",
+       t.classroom_id as "classroomId",
+@@ -639,6 +658,38 @@ export async function getTerminals(schemaName: string) {
+     LEFT JOIN ${schema}.classrooms c ON t.classroom_id = c.classroom_id
+     ORDER BY t.terminal_id ASC
+   `);
++
++  const staleAfterMinutes = options.staleAfterMinutes ?? DEFAULT_TERMINAL_STALE_AFTER_MINUTES;
++  const staleAfterMs = staleAfterMinutes * 60_000;
++  const nowMs = Date.now();
++
++  return rows.map((row) => {
++    const lastHeartbeatMs = row.lastHeartbeat ? new Date(row.lastHeartbeat).getTime() : null;
++    const ageMs = lastHeartbeatMs === null || Number.isNaN(lastHeartbeatMs)
++      ? null
++      : Math.max(0, nowMs - lastHeartbeatMs);
++    const heartbeatAgeSeconds = ageMs === null ? null : Math.floor(ageMs / 1000);
++
++    let effectiveStatus: 'ONLINE' | 'STALE' | 'OFFLINE' | 'UNKNOWN';
++    if (ageMs === null) {
++      effectiveStatus = 'UNKNOWN';
++    } else if (ageMs <= staleAfterMs) {
++      effectiveStatus = 'ONLINE';
++    } else if (ageMs <= TERMINAL_OFFLINE_AFTER_MINUTES * 60_000) {
++      effectiveStatus = 'STALE';
++    } else {
++      effectiveStatus = 'OFFLINE';
++    }
++
++    return {
++      ...row,
++      reportedStatus: row.status,
++      effectiveStatus,
++      heartbeatAgeSeconds,
++      isStale: ageMs === null ? true : ageMs > staleAfterMs,
++      staleAfterMinutes,
++    };
++  });
+ }
+ 
+ /**

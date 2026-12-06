@@ -1,0 +1,34 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 34aca44..ff83035 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -363,6 +363,7 @@ export interface _ZodString<T extends core.$ZodStringInternals<unknown> = core.$
+   format: string | null;
+   minLength: number | null;
+   maxLength: number | null;
++  truncate(maxLength: number, suffix?: string): ZodType<string>;
+ 
+   // miscellaneous checks
+   regex(regex: RegExp, params?: string | core.$ZodCheckRegexParams): this;
+@@ -445,6 +446,21 @@ export const _ZodString: core.$constructor<_ZodString> = /*@__PURE__*/ core.$con
+       slugify() {
+         return this.check(checks.slugify());
+       },
++      truncate(maxLength, suffix = "") {
++        if (!Number.isInteger(maxLength) || maxLength < 0) {
++          throw new RangeError("truncate maxLength must be a non-negative integer");
++        }
++        if (typeof suffix !== "string") throw new TypeError("truncate suffix must be a string");
++        const suffixPoints = [...suffix];
++        if (suffixPoints.length > maxLength) {
++          throw new RangeError("truncate suffix cannot be longer than maxLength");
++        }
++        return this.transform((value) => {
++          const points = [...value];
++          if (points.length <= maxLength) return value;
++          return points.slice(0, maxLength - suffixPoints.length).join("") + suffix;
++        });
++      },
+     }
+   )
+ );

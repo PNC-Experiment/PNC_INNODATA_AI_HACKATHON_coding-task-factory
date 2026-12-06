@@ -1,0 +1,28 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 34aca44..8b147ca 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1481,7 +1481,9 @@ export interface _ZodDate<T extends core.$ZodDateInternals = core.$ZodDateIntern
+   maxDate: Date | null;
+ }
+ 
+-export interface ZodDate extends _ZodDate<core.$ZodDateInternals<Date>> {}
++export interface ZodDate extends _ZodDate<core.$ZodDateInternals<Date>> {
++  addDays(days: number): ZodType<Date>;
++}
+ export const ZodDate: core.$constructor<ZodDate> = /*@__PURE__*/ core.$constructor<ZodDate>(
+   "ZodDate",
+   (inst, def) => {
+@@ -1491,6 +1493,12 @@ export const ZodDate: core.$constructor<ZodDate> = /*@__PURE__*/ core.$construct
+ 
+     inst.min = (value, params) => inst.check(checks.gte(value, params));
+     inst.max = (value, params) => inst.check(checks.lte(value, params));
++    inst.addDays = (days) => {
++      if (typeof days !== "number" || !Number.isInteger(days) || !Number.isFinite(days)) {
++        throw new RangeError("addDays expects a finite integer number of days");
++      }
++      return inst.transform((value) => new Date(value.getTime() + days * 86_400_000));
++    };
+   },
+   /*@__PURE__*/ util.derived<ZodDate>(
+     {

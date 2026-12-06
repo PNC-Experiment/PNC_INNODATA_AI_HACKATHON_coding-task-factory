@@ -1,0 +1,97 @@
+{
+  "generatedAt": "2026-12-06T17:08:49.746Z",
+  "tasks": [
+    {
+      "taskId": "CTF-2026-001",
+      "title": "Derive terminal liveness from heartbeat freshness",
+      "files": [
+        "server/chief/admin.chief.ts",
+        "server/services/admin.service.ts"
+      ]
+    },
+    {
+      "taskId": "CTF-2026-002",
+      "title": "Harden leave review decisions",
+      "files": [
+        "server/chief/leave.chief.ts"
+      ]
+    },
+    {
+      "taskId": "CTF-2026-003",
+      "title": "Neutralise spreadsheet formula injection in exports",
+      "files": [
+        "server/services/admin.service.ts"
+      ]
+    },
+    {
+      "taskId": "CTF-2026-004",
+      "title": "Student roster search and bounded pagination",
+      "files": [
+        "server/chief/admin.chief.ts",
+        "server/services/admin.service.ts"
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "a": "CTF-2026-001",
+      "b": "CTF-2026-002",
+      "fileJaccard": 0,
+      "requirementSimilarity": 0.17,
+      "testSimilarity": 0.108,
+      "patchSimilarity": 0.112,
+      "flagged": false
+    },
+    {
+      "a": "CTF-2026-001",
+      "b": "CTF-2026-003",
+      "fileJaccard": 0.5,
+      "requirementSimilarity": 0.165,
+      "testSimilarity": 0.128,
+      "patchSimilarity": 0.112,
+      "flagged": false
+    },
+    {
+      "a": "CTF-2026-001",
+      "b": "CTF-2026-004",
+      "fileJaccard": 1,
+      "requirementSimilarity": 0.216,
+      "testSimilarity": 0.191,
+      "patchSimilarity": 0.214,
+      "flagged": false
+    },
+    {
+      "a": "CTF-2026-002",
+      "b": "CTF-2026-003",
+      "fileJaccard": 0,
+      "requirementSimilarity": 0.15,
+      "testSimilarity": 0.139,
+      "patchSimilarity": 0.096,
+      "flagged": false
+    },
+    {
+      "a": "CTF-2026-002",
+      "b": "CTF-2026-004",
+      "fileJaccard": 0,
+      "requirementSimilarity": 0.178,
+      "testSimilarity": 0.139,
+      "patchSimilarity": 0.129,
+      "flagged": false
+    },
+    {
+      "a": "CTF-2026-003",
+      "b": "CTF-2026-004",
+      "fileJaccard": 0.5,
+      "requirementSimilarity": 0.189,
+      "testSimilarity": 0.156,
+      "patchSimilarity": 0.108,
+      "flagged": false
+    }
+  ],
+  "exactDuplicates": [],
+  "summary": {
+    "tasks": 4,
+    "flaggedPairs": 0,
+    "verdict": "DISTINCT"
+  }
+}

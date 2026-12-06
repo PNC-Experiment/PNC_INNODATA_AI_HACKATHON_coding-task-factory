@@ -1,0 +1,35 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 34aca44..6905ed4 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1520,6 +1520,7 @@ export interface ZodArray<T extends core.SomeType = core.$ZodType>
+   nonempty(params?: string | core.$ZodCheckMinLengthParams): this;
+   max(maxLength: number, params?: string | core.$ZodCheckMaxLengthParams): this;
+   length(len: number, params?: string | core.$ZodCheckLengthEqualsParams): this;
++  unique(options?: { key?: (item: core.output<T>) => unknown }): ZodType<core.output<T>[]>;
+ 
+   unwrap(): T;
+   "~standard": ZodStandardSchemaWithJSON<this>;
+@@ -1547,6 +1548,22 @@ export const ZodArray: core.$constructor<ZodArray> = /*@__PURE__*/ core.$constru
+     length(n, params) {
+       return this.check(checks.length(n, params));
+     },
++    unique(options) {
++      const key = options?.key;
++      if (key !== undefined && typeof key !== "function") throw new TypeError("unique key must be a function");
++      return this.transform((items) => {
++        const seen = new Set();
++        const result = [];
++        for (const item of items) {
++          const identity = key ? key(item) : item;
++          if (!seen.has(identity)) {
++            seen.add(identity);
++            result.push(item);
++          }
++        }
++        return result;
++      });
++    },
+     unwrap() {
+       return this.element;
+     },

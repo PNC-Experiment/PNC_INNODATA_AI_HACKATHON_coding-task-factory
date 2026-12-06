@@ -1,0 +1,182 @@
+{
+  "generatedAt": "2026-12-06T17:13:10.941Z",
+  "gates": [
+    {
+      "id": "FC1",
+      "name": "Grounded, meaningful task",
+      "specification": "Task references the actual repository snapshot and existing code, describes a meaningful behavioural change, and is not invented from generic prose (FINAL_PROMPT_2_1 §7.9).",
+      "implementation": [
+        "src/task-generation/generate.ts",
+        "src/task-generation/catalog.ts",
+        "src/intelligence/extract.ts"
+      ],
+      "tests": [
+        "tests/unit/generate.test.ts"
+      ],
+      "evidence": [
+        "CTF-2026-001: 3 evidence refs, baseline 45eda35c5a68",
+        "CTF-2026-002: 2 evidence refs, baseline 45eda35c5a68",
+        "CTF-2026-003: 3 evidence refs, baseline 45eda35c5a68",
+        "CTF-2026-004: 2 evidence refs, baseline 45eda35c5a68"
+      ],
+      "status": "VERIFIED",
+      "notes": "Groundedness is checked against the anchor file at generation time (presence of pre-change markers, absence of post-change markers)."
+    },
+    {
+      "id": "FC2",
+      "name": "Meaningful baseline failure",
+      "specification": "Task-specific tests fail on the baseline for the intended behavioural reason, not because the environment is broken.",
+      "implementation": [
+        "templates/verification/engine.mjs",
+        "src/challenge-validation/pipeline.ts"
+      ],
+      "tests": [
+        "tests/integration/validation.test.ts"
+      ],
+      "evidence": [
+        "CTF-2026-001: BASELINE_CONFIRMED_ABSENT",
+        "CTF-2026-002: BASELINE_CONFIRMED_ABSENT",
+        "CTF-2026-003: BASELINE_CONFIRMED_ABSENT",
+        "CTF-2026-004: BASELINE_CONFIRMED_ABSENT"
+      ],
+      "status": "VERIFIED",
+      "notes": "The tester classifies setup errors separately from genuine absence (exit 2 vs 0)."
+    },
+    {
+      "id": "FC3",
+      "name": "Reference solution passes",
+      "specification": "The reference implementation makes all mandatory task tests pass without bypassing application behaviour or altering tests.",
+      "implementation": [
+        "templates/verification/engine.mjs",
+        "src/challenge-validation/pipeline.ts"
+      ],
+      "tests": [
+        "tests/integration/validation.test.ts"
+      ],
+      "evidence": [
+        "CTF-2026-001: UPDATED_FEATURE_VERIFIED",
+        "CTF-2026-002: UPDATED_FEATURE_VERIFIED",
+        "CTF-2026-003: UPDATED_FEATURE_VERIFIED",
+        "CTF-2026-004: UPDATED_FEATURE_VERIFIED"
+      ],
+      "status": "VERIFIED",
+      "notes": "Reference patches are applied to a disposable copy of the baseline; the target repository is never modified."
+    },
+    {
+      "id": "FC4",
+      "name": "Regression protection",
+      "specification": "Relevant pre-existing regression tests still pass against the reference implementation.",
+      "implementation": [
+        "templates/verification/engine.mjs"
+      ],
+      "tests": [
+        "tests/integration/validation.test.ts"
+      ],
+      "evidence": [
+        "CTF-2026-001: 3/3",
+        "CTF-2026-002: 5/5",
+        "CTF-2026-003: 5/5",
+        "CTF-2026-004: 3/3"
+      ],
+      "status": "VERIFIED",
+      "notes": "Regression checks are HTTP-level smoke and auth checks on the target, not a full pre-existing suite (the sample baseline has none)."
+    },
+    {
+      "id": "FC5",
+      "name": "Test/task consistency",
+      "specification": "Task requirements and tests agree; tests are not weaker than the stated acceptance criteria.",
+      "implementation": [
+        "src/task-generation/schema.ts",
+        "templates/verification/engine.mjs"
+      ],
+      "tests": [
+        "tests/unit/schema.test.ts"
+      ],
+      "evidence": [
+        "CTF-2026-001: criteria mapped=true",
+        "CTF-2026-002: criteria mapped=true",
+        "CTF-2026-003: criteria mapped=true",
+        "CTF-2026-004: criteria mapped=true"
+      ],
+      "status": "VERIFIED",
+      "notes": "Every acceptance criterion must reference at least one check that exists in the generated tester."
+    },
+    {
+      "id": "FC6",
+      "name": "Distinctness",
+      "specification": "Different challenges are meaningfully distinct under a documented comparison, not merely reworded.",
+      "implementation": [
+        "src/distinctness/compare.ts"
+      ],
+      "tests": [
+        "tests/unit/distinctness.test.ts"
+      ],
+      "evidence": [
+        "reports/challenge_variation.json verdict=DISTINCT flaggedPairs=0"
+      ],
+      "status": "VERIFIED",
+      "notes": "Lexical similarity method; semantic comparison not claimed."
+    },
+    {
+      "id": "FC7",
+      "name": "Repeatability",
+      "specification": "Repeated runs under documented conditions produce valid and reproducible validation outcomes.",
+      "implementation": [
+        "src/repeatability/repeat.ts"
+      ],
+      "tests": [
+        "tests/integration/repeatability.test.ts"
+      ],
+      "evidence": [
+        "CTF-2026-001: runs=[object Object],[object Object] consistent=true",
+        "CTF-2026-002: runs=[object Object],[object Object] consistent=true",
+        "CTF-2026-003: runs=[object Object],[object Object] consistent=true",
+        "CTF-2026-004: runs=[object Object],[object Object] consistent=true"
+      ],
+      "status": "VERIFIED",
+      "notes": "Validation repeatability is measured; LLM generation repeatability is not claimed."
+    },
+    {
+      "id": "FC8",
+      "name": "Safe execution",
+      "specification": "Generated code and tests run under a documented isolation model with timeouts and resource limits.",
+      "implementation": [
+        "src/sandbox/index.ts",
+        "docs/security-and-sandboxing.md"
+      ],
+      "tests": [
+        "tests/security/sandbox.test.ts"
+      ],
+      "evidence": [
+        "{\"generatedAt\":\"2026-12-06T00:00:00Z\",\"isolationVerified\":false,\"sandbox\":{\"backend\":\"local-restricted\",\"isolationVerified\":false,\"description\":\"No container runtime available. Commands run as the current user in a disposable directory with a hard timeout and a stripped environment. This is a proces"
+      ],
+      "status": "PARTIAL",
+      "notes": "No container runtime is available in this environment; execution is local-restricted with a timeout and stripped credentials, which is not a security boundary."
+    },
+    {
+      "id": "FC9",
+      "name": "Traceable evidence",
+      "specification": "Results, commands, revisions, environment and limitations are recorded in machine-readable and human-readable form.",
+      "implementation": [
+        "src/challenge-validation/bundle.ts",
+        "src/challenge-validation/pipeline.ts"
+      ],
+      "tests": [
+        "tests/integration/validation.test.ts"
+      ],
+      "evidence": [
+        "CTF-2026-001: final=true manifest=true",
+        "CTF-2026-002: final=true manifest=true",
+        "CTF-2026-003: final=true manifest=true",
+        "CTF-2026-004: final=true manifest=true"
+      ],
+      "status": "VERIFIED",
+      "notes": "Machine-readable JSON plus Markdown summaries per bundle."
+    }
+  ],
+  "summary": {
+    "VERIFIED": 8,
+    "PARTIAL": 1
+  },
+  "markdown": "# Factory Gates Report (FC1–FC9)\n\nGenerated: 2026-12-06T17:13:10.939Z\nChallenges evaluated: 4\n\n| Gate | Name | Status | Evidence |\n|---|---|---|---|\n| FC1 | Grounded, meaningful task | **VERIFIED** | CTF-2026-001: 3 evidence refs, baseline 45eda35c5a68<br>CTF-2026-002: 2 evidence refs, baseline 45eda35c5a68<br>CTF-2026-003: 3 evidence refs, baseline 45eda35c5a68<br>CTF-2026-004: 2 evidence refs, baseline 45eda35c5a68 |\n| FC2 | Meaningful baseline failure | **VERIFIED** | CTF-2026-001: BASELINE_CONFIRMED_ABSENT<br>CTF-2026-002: BASELINE_CONFIRMED_ABSENT<br>CTF-2026-003: BASELINE_CONFIRMED_ABSENT<br>CTF-2026-004: BASELINE_CONFIRMED_ABSENT |\n| FC3 | Reference solution passes | **VERIFIED** | CTF-2026-001: UPDATED_FEATURE_VERIFIED<br>CTF-2026-002: UPDATED_FEATURE_VERIFIED<br>CTF-2026-003: UPDATED_FEATURE_VERIFIED<br>CTF-2026-004: UPDATED_FEATURE_VERIFIED |\n| FC4 | Regression protection | **VERIFIED** | CTF-2026-001: 3/3<br>CTF-2026-002: 5/5<br>CTF-2026-003: 5/5<br>CTF-2026-004: 3/3 |\n| FC5 | Test/task consistency | **VERIFIED** | CTF-2026-001: criteria mapped=true<br>CTF-2026-002: criteria mapped=true<br>CTF-2026-003: criteria mapped=true<br>CTF-2026-004: criteria mapped=true |\n| FC6 | Distinctness | **VERIFIED** | reports/challenge_variation.json verdict=DISTINCT flaggedPairs=0 |\n| FC7 | Repeatability | **VERIFIED** | CTF-2026-001: runs=[object Object],[object Object] consistent=true<br>CTF-2026-002: runs=[object Object],[object Object] consistent=true<br>CTF-2026-003: runs=[object Object],[object Object] consistent=true<br>CTF-2026-004: runs=[object Object],[object Object] consistent=true |\n| FC8 | Safe execution | **PARTIAL** | {\"generatedAt\":\"2026-12-06T00:00:00Z\",\"isolationVerified\":false,\"sandbox\":{\"backend\":\"local-restricted\",\"isolationVerified\":false,\"description\":\"No container runtime available. Commands run as the current user in a disposable directory with a hard timeout and a stripped environment. This is a proces |\n| FC9 | Traceable evidence | **VERIFIED** | CTF-2026-001: final=true manifest=true<br>CTF-2026-002: final=true manifest=true<br>CTF-2026-003: final=true manifest=true<br>CTF-2026-004: final=true manifest=true |\n\n## Gate details\n\n### FC1 — Grounded, meaningful task\n\n- **Specification:** Task references the actual repository snapshot and existing code, describes a meaningful behavioural change, and is not invented from generic prose (FINAL_PROMPT_2_1 §7.9).\n- **Status:** VERIFIED\n- **Implementation:** src/task-generation/generate.ts, src/task-generation/catalog.ts, src/intelligence/extract.ts\n- **Tests:** tests/unit/generate.test.ts\n- **Evidence:** CTF-2026-001: 3 evidence refs, baseline 45eda35c5a68; CTF-2026-002: 2 evidence refs, baseline 45eda35c5a68; CTF-2026-003: 3 evidence refs, baseline 45eda35c5a68; CTF-2026-004: 2 evidence refs, baseline 45eda35c5a68\n- **Notes:** Groundedness is checked against the anchor file at generation time (presence of pre-change markers, absence of post-change markers).\n\n### FC2 — Meaningful baseline failure\n\n- **Specification:** Task-specific tests fail on the baseline for the intended behavioural reason, not because the environment is broken.\n- **Status:** VERIFIED\n- **Implementation:** templates/verification/engine.mjs, src/challenge-validation/pipeline.ts\n- **Tests:** tests/integration/validation.test.ts\n- **Evidence:** CTF-2026-001: BASELINE_CONFIRMED_ABSENT; CTF-2026-002: BASELINE_CONFIRMED_ABSENT; CTF-2026-003: BASELINE_CONFIRMED_ABSENT; CTF-2026-004: BASELINE_CONFIRMED_ABSENT\n- **Notes:** The tester classifies setup errors separately from genuine absence (exit 2 vs 0).\n\n### FC3 — Reference solution passes\n\n- **Specification:** The reference implementation makes all mandatory task tests pass without bypassing application behaviour or altering tests.\n- **Status:** VERIFIED\n- **Implementation:** templates/verification/engine.mjs, src/challenge-validation/pipeline.ts\n- **Tests:** tests/integration/validation.test.ts\n- **Evidence:** CTF-2026-001: UPDATED_FEATURE_VERIFIED; CTF-2026-002: UPDATED_FEATURE_VERIFIED; CTF-2026-003: UPDATED_FEATURE_VERIFIED; CTF-2026-004: UPDATED_FEATURE_VERIFIED\n- **Notes:** Reference patches are applied to a disposable copy of the baseline; the target repository is never modified.\n\n### FC4 — Regression protection\n\n- **Specification:** Relevant pre-existing regression tests still pass against the reference implementation.\n- **Status:** VERIFIED\n- **Implementation:** templates/verification/engine.mjs\n- **Tests:** tests/integration/validation.test.ts\n- **Evidence:** CTF-2026-001: 3/3; CTF-2026-002: 5/5; CTF-2026-003: 5/5; CTF-2026-004: 3/3\n- **Notes:** Regression checks are HTTP-level smoke and auth checks on the target, not a full pre-existing suite (the sample baseline has none).\n\n### FC5 — Test/task consistency\n\n- **Specification:** Task requirements and tests agree; tests are not weaker than the stated acceptance criteria.\n- **Status:** VERIFIED\n- **Implementation:** src/task-generation/schema.ts, templates/verification/engine.mjs\n- **Tests:** tests/unit/schema.test.ts\n- **Evidence:** CTF-2026-001: criteria mapped=true; CTF-2026-002: criteria mapped=true; CTF-2026-003: criteria mapped=true; CTF-2026-004: criteria mapped=true\n- **Notes:** Every acceptance criterion must reference at least one check that exists in the generated tester.\n\n### FC6 — Distinctness\n\n- **Specification:** Different challenges are meaningfully distinct under a documented comparison, not merely reworded.\n- **Status:** VERIFIED\n- **Implementation:** src/distinctness/compare.ts\n- **Tests:** tests/unit/distinctness.test.ts\n- **Evidence:** reports/challenge_variation.json verdict=DISTINCT flaggedPairs=0\n- **Notes:** Lexical similarity method; semantic comparison not claimed.\n\n### FC7 — Repeatability\n\n- **Specification:** Repeated runs under documented conditions produce valid and reproducible validation outcomes.\n- **Status:** VERIFIED\n- **Implementation:** src/repeatability/repeat.ts\n- **Tests:** tests/integration/repeatability.test.ts\n- **Evidence:** CTF-2026-001: runs=[object Object],[object Object] consistent=true; CTF-2026-002: runs=[object Object],[object Object] consistent=true; CTF-2026-003: runs=[object Object],[object Object] consistent=true; CTF-2026-004: runs=[object Object],[object Object] consistent=true\n- **Notes:** Validation repeatability is measured; LLM generation repeatability is not claimed.\n\n### FC8 — Safe execution\n\n- **Specification:** Generated code and tests run under a documented isolation model with timeouts and resource limits.\n- **Status:** PARTIAL\n- **Implementation:** src/sandbox/index.ts, docs/security-and-sandboxing.md\n- **Tests:** tests/security/sandbox.test.ts\n- **Evidence:** {\"generatedAt\":\"2026-12-06T00:00:00Z\",\"isolationVerified\":false,\"sandbox\":{\"backend\":\"local-restricted\",\"isolationVerified\":false,\"description\":\"No container runtime available. Commands run as the current user in a disposable directory with a hard timeout and a stripped environment. This is a proces\n- **Notes:** No container runtime is available in this environment; execution is local-restricted with a timeout and stripped credentials, which is not a security boundary.\n\n### FC9 — Traceable evidence\n\n- **Specification:** Results, commands, revisions, environment and limitations are recorded in machine-readable and human-readable form.\n- **Status:** VERIFIED\n- **Implementation:** src/challenge-validation/bundle.ts, src/challenge-validation/pipeline.ts\n- **Tests:** tests/integration/validation.test.ts\n- **Evidence:** CTF-2026-001: final=true manifest=true; CTF-2026-002: final=true manifest=true; CTF-2026-003: final=true manifest=true; CTF-2026-004: final=true manifest=true\n- **Notes:** Machine-readable JSON plus Markdown summaries per bundle.\n"
+}

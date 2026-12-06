@@ -1,0 +1,43 @@
+diff --git a/server/chief/leave.chief.ts b/server/chief/leave.chief.ts
+index 80ba571..a56dab7 100644
+--- a/server/chief/leave.chief.ts
++++ b/server/chief/leave.chief.ts
+@@ -157,16 +157,37 @@ export async function handleReviewLeave(req: AuthenticatedRequest, res: Response
+       res.status(400).json({ success: false, error: 'leaveId is required' });
+       return;
+     }
++    // Validate the identifier before it reaches PostgreSQL. Without this a
++    // malformed id raises a UUID cast error that surfaces as an opaque 500.
++    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(leaveId)) {
++      res.status(400).json({ success: false, error: 'leaveId must be a UUID', code: 'INVALID_LEAVE_ID' });
++      return;
++    }
+     if (status !== 'APPROVED' && status !== 'REJECTED') {
+       res.status(400).json({ success: false, error: "status must be 'APPROVED' or 'REJECTED'" });
+       return;
+     }
+ 
++    const noteText = note === undefined || note === null ? '' : String(note).trim();
++    if (noteText.length > 500) {
++      res.status(400).json({ success: false, error: 'note must be at most 500 characters', code: 'NOTE_TOO_LONG' });
++      return;
++    }
++    // A rejection is a decision a student can contest; it must carry a reason.
++    if (status === 'REJECTED' && noteText.length < 5) {
++      res.status(400).json({
++        success: false,
++        error: 'A note of at least 5 characters is required when rejecting a leave application',
++        code: 'NOTE_REQUIRED_FOR_REJECTION',
++      });
++      return;
++    }
++
+     const result = await reviewLeave(schemaName, leaveId, {
+       status,
+       reviewerId: req.user.id,
+       reviewerRole: req.user.role,
+-      note: note ? String(note) : undefined,
++      note: noteText || undefined,
+     });
+ 
+     if (!result.updated) {

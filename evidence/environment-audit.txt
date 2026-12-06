@@ -1,0 +1,46 @@
+# Environment audit (2026-12-06T18:05:15Z)
+
+## Commands and results
+$ id
+uid=1001(aidev) gid=1001(aidev) groups=1001(aidev)
+
+$ grep -E 'Cap(Eff|Bnd)' /proc/self/status
+CapEff:	0000000000000000
+CapBnd:	00000000a80425fb
+
+$ which docker
+
+$ ls /var/run/docker.sock
+ls: cannot access '/var/run/docker.sock': No such file or directory
+
+$ docker info
+/usr/bin/bash: line 1: docker: command not found
+
+$ systemctl status docker
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to bus: Host is down
+
+$ unshare -Ur true
+unshare: unshare failed: Operation not permitted
+
+$ which harbor
+
+$ pip show harbor
+WARNING: Package(s) not found: harbor
+
+$ python3 --version
+Python 3.11.2
+
+$ node --version
+v22.23.5
+
+$ pnpm --version
+10.12.1
+
+$ nproc
+8
+
+$ df -h /home/aidev/iboxed
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   17G  940G   2% /home/aidev/iboxed
+

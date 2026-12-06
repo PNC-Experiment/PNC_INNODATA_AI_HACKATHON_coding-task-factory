@@ -1,0 +1,20 @@
+{
+  "name": "coding-task-factory",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reusable system that creates, tests and validates repository-grounded coding challenges with reference implementations and change-specific testers.",
+  "bin": {
+    "ctf": "./bin/ctf.js"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "ctf": "node bin/ctf.js",
+    "test": "node --test tests/unit/*.test.ts tests/integration/*.test.ts",
+    "test:unit": "node --test tests/unit/*.test.ts",
+    "test:integration": "node --test tests/integration/*.test.ts",
+    "typecheck": "node --experimental-strip-types scripts/typecheck-placeholder.mjs 2>/dev/null || node -e \"console.log('No TypeScript compiler dependency installed; source runs via Node native type stripping.')\""
+  }
+}

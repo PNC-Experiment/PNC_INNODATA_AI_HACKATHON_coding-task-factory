@@ -1,0 +1,209 @@
+{
+  "schemaVersion": "ctf-verifier-v1",
+  "verifierVersion": "1.0.0",
+  "challengeId": "CTF-2026-003",
+  "challengeTitle": "Neutralise spreadsheet formula injection in exports",
+  "mode": "present",
+  "status": "UPDATED_FEATURE_VERIFIED",
+  "exitCode": 0,
+  "target": "/home/aidev/iboxed/Innodata/coding-task-factory/reports/work/CTF-2026-003-2026-12-06T16-55-41-038Z/reference",
+  "targetRevision": null,
+  "database": {
+    "disposable": true,
+    "name": "ctf_verify_1"
+  },
+  "startedAt": "2026-12-06T16:55:43.745Z",
+  "finishedAt": "2026-12-06T16:55:46.069Z",
+  "runtime": {
+    "node": "v22.23.5",
+    "platform": "linux"
+  },
+  "checks": [
+    {
+      "id": "A1",
+      "category": "acceptance",
+      "name": "CSV neutralises an equals-prefixed formula cell",
+      "criteria": [
+        "AC1"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "'=HYPERLINK(\"http://evil.examp",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 24
+    },
+    {
+      "id": "A2",
+      "category": "acceptance",
+      "name": "CSV neutralises plus and minus prefixed cells",
+      "criteria": [
+        "AC1"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "'+SUM(1,2)-1 / '-1+1-179657",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 5
+    },
+    {
+      "id": "A3",
+      "category": "acceptance",
+      "name": "CSV neutralises an at-prefixed cell",
+      "criteria": [
+        "AC1"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "'@evil_1796576145257",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 5
+    },
+    {
+      "id": "A4",
+      "category": "acceptance",
+      "name": "Leading whitespace does not hide a formula",
+      "criteria": [
+        "AC2"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "' =cmd|' /C calc'!A0",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 4
+    },
+    {
+      "id": "A5",
+      "category": "acceptance",
+      "name": "XLSX cells are neutralised while numeric cells stay numeric",
+      "criteria": [
+        "AC3"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "name='=HYPERLINK( yearType=number",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 331
+    },
+    {
+      "id": "R2",
+      "category": "regression",
+      "name": "CSV quoting round-trips commas, quotes and newlines",
+      "criteria": [],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "round-trip preserved",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 6
+    },
+    {
+      "id": "R3",
+      "category": "regression",
+      "name": "Ordinary text is unchanged",
+      "criteria": [],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "unchanged",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 3
+    },
+    {
+      "id": "R4",
+      "category": "regression",
+      "name": "PDF export still produces a PDF",
+      "criteria": [],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "%PDF",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 153
+    },
+    {
+      "id": "R5",
+      "category": "regression",
+      "name": "Unsupported export format is rejected",
+      "criteria": [],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "400",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 4
+    },
+    {
+      "id": "S1",
+      "category": "security",
+      "name": "Student cannot use the admin export",
+      "criteria": [],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "403",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 2
+    },
+    {
+      "id": "S2",
+      "category": "security",
+      "name": "Anonymous export is denied",
+      "criteria": [],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "401",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 2
+    },
+    {
+      "id": "R1",
+      "category": "regression",
+      "name": "Health endpoint still works",
+      "criteria": [],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "200",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 2
+    }
+  ],
+  "summary": {
+    "acceptance": {
+      "passed": 5,
+      "total": 5
+    },
+    "regression": {
+      "passed": 5,
+      "total": 5
+    },
+    "security": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "fatal": null,
+  "limitations": [
+    "Only the admin export endpoint is exercised; other export surfaces are out of scope.",
+    "Excel itself is not opened; the CSV/XLSX content is inspected programmatically.",
+    "Target is not a git repository; revision is a filesystem snapshot only."
+  ]
+}

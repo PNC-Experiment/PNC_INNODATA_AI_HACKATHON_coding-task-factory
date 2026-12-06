@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coding-task-factory.local/schemas/verification.schema.json",
+  "title": "Change-specific tester report",
+  "description": "Machine-readable JSON report written by a generated tester (tester/engine.mjs).",
+  "type": "object",
+  "required": ["schemaVersion", "verifierVersion", "challengeId", "mode", "status", "exitCode", "target", "startedAt", "finishedAt", "checks", "summary", "limitations"],
+  "properties": {
+    "schemaVersion": { "const": "ctf-verifier-v1" },
+    "verifierVersion": { "type": "string" },
+    "challengeId": { "type": "string", "pattern": "^CTF-[0-9]{4}-[0-9]{3,}$" },
+    "challengeTitle": { "type": "string" },
+    "mode": { "enum": ["absent", "present"] },
+    "status": {
+      "enum": [
+        "BASELINE_CONFIRMED_ABSENT", "BASELINE_PARTIAL", "BASELINE_ALREADY_SATISFIES",
+        "UPDATED_FEATURE_VERIFIED", "UPDATED_FEATURE_FAILED", "FEATURE_NOT_PRESENT",
+        "INCONCLUSIVE", "TESTER_ERROR"
+      ]
+    },
+    "exitCode": { "enum": [0, 1, 2, 3] },
+    "target": { "type": "string" },
+    "targetRevision": { "type": ["string", "null"] },
+    "database": {
+      "type": "object",
+      "properties": { "disposable": { "type": "boolean" }, "name": { "type": ["string", "null"] } }
+    },
+    "startedAt": { "type": "string" },
+    "finishedAt": { "type": "string" },
+    "runtime": { "type": "object" },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "name", "passed"],
+        "properties": {
+          "id": { "type": "string" },
+          "category": { "enum": ["acceptance", "regression", "security", "edge"] },
+          "name": { "type": "string" },
+          "criteria": { "type": "array", "items": { "type": "string" } },
+          "mandatory": { "type": "boolean" },
+          "passed": { "type": "boolean" },
+          "expected": { "type": "string" },
+          "actual": { "type": "string" },
+          "detail": { "type": "string" },
+          "classification": { "enum": ["assertion", "feature_absent", "setup_error"] },
+          "durationMs": { "type": "number" }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": { "passed": { "type": "number" }, "total": { "type": "number" } }
+      }
+    },
+    "fatal": { "type": ["string", "null"] },
+    "limitations": { "type": "array", "items": { "type": "string" } }
+  }
+}

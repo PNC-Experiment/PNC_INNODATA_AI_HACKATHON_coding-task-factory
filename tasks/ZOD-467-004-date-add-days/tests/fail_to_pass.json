@@ -1,0 +1,6 @@
+[
+  "date addDays feature shifts dates forward and backward by exact days",
+  "date addDays feature handles leap days and year rollover",
+  "date addDays feature does not mutate the input date",
+  "date addDays feature rejects fractional and non-finite day counts"
+]

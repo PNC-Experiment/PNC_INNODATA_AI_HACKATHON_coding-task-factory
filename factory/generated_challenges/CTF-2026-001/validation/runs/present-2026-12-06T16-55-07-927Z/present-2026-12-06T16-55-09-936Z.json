@@ -1,0 +1,251 @@
+{
+  "schemaVersion": "ctf-verifier-v1",
+  "verifierVersion": "1.0.0",
+  "challengeId": "CTF-2026-001",
+  "challengeTitle": "Derive terminal liveness from heartbeat freshness",
+  "mode": "present",
+  "status": "UPDATED_FEATURE_VERIFIED",
+  "exitCode": 0,
+  "target": "/home/aidev/iboxed/Innodata/coding-task-factory/reports/work/CTF-2026-001-2026-12-06T16-55-07-927Z/reference",
+  "targetRevision": null,
+  "database": {
+    "disposable": true,
+    "name": "ctf_verify_1"
+  },
+  "startedAt": "2026-12-06T16:55:09.934Z",
+  "finishedAt": "2026-12-06T16:55:11.628Z",
+  "runtime": {
+    "node": "v22.23.5",
+    "platform": "linux"
+  },
+  "checks": [
+    {
+      "id": "A1",
+      "category": "acceptance",
+      "name": "Terminal rows expose derived liveness fields and preserve stored status",
+      "criteria": [
+        "AC1"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "fields=effectiveStatus,heartbeatAgeSeconds,isStale,reportedStatus,staleAfterMinutes",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 8
+    },
+    {
+      "id": "A2",
+      "category": "acceptance",
+      "name": "Fresh heartbeat is ONLINE and not stale",
+      "criteria": [
+        "AC1"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "status=ONLINE age=60",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 6
+    },
+    {
+      "id": "A3",
+      "category": "acceptance",
+      "name": "Two-hour-old heartbeat is OFFLINE and stale",
+      "criteria": [
+        "AC2"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "status=OFFLINE age=7200",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 5
+    },
+    {
+      "id": "A4",
+      "category": "acceptance",
+      "name": "Thirty-minute-old heartbeat is STALE, never ONLINE",
+      "criteria": [
+        "AC2"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "status=STALE",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 4
+    },
+    {
+      "id": "A5",
+      "category": "acceptance",
+      "name": "Never-seen terminal is UNKNOWN with null age",
+      "criteria": [
+        "AC3"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "UNKNOWN/null/true",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 3
+    },
+    {
+      "id": "A6",
+      "category": "acceptance",
+      "name": "Future heartbeat is clamped to age 0 and ONLINE",
+      "criteria": [
+        "AC4"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "age=0 ONLINE",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 4
+    },
+    {
+      "id": "A7",
+      "category": "acceptance",
+      "name": "staleAfterMinutes query narrows the freshness window",
+      "criteria": [
+        "AC5"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "default=ONLINE narrowed=STALE",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 6
+    },
+    {
+      "id": "E1",
+      "category": "edge",
+      "name": "Non-numeric staleAfterMinutes is rejected",
+      "criteria": [
+        "AC5"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "400",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 3
+    },
+    {
+      "id": "E2",
+      "category": "edge",
+      "name": "Out-of-range staleAfterMinutes is rejected",
+      "criteria": [
+        "AC5"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "400/400",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 5
+    },
+    {
+      "id": "S1",
+      "category": "security",
+      "name": "Unauthenticated request is denied",
+      "criteria": [
+        "AC6"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "401",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 4
+    },
+    {
+      "id": "S2",
+      "category": "security",
+      "name": "Non-admin principal is denied",
+      "criteria": [
+        "AC6"
+      ],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "403",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 2
+    },
+    {
+      "id": "R1",
+      "category": "regression",
+      "name": "Health endpoint still works",
+      "criteria": [],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "200",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 2
+    },
+    {
+      "id": "R2",
+      "category": "regression",
+      "name": "Admin dashboard still works",
+      "criteria": [],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "200",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 5
+    },
+    {
+      "id": "R3",
+      "category": "regression",
+      "name": "Student list endpoint still returns an array",
+      "criteria": [],
+      "mandatory": true,
+      "passed": true,
+      "expected": "behaviour required by the task",
+      "actual": "200 array",
+      "detail": "",
+      "classification": "assertion",
+      "durationMs": 3
+    }
+  ],
+  "summary": {
+    "acceptance": {
+      "passed": 7,
+      "total": 7
+    },
+    "edge": {
+      "passed": 2,
+      "total": 2
+    },
+    "security": {
+      "passed": 2,
+      "total": 2
+    },
+    "regression": {
+      "passed": 3,
+      "total": 3
+    }
+  },
+  "fatal": null,
+  "limitations": [
+    "Liveness is inferred from heartbeat age; it cannot prove the device is reachable right now.",
+    "The freshness window is a policy constant, not a measured device property.",
+    "Target is not a git repository; revision is a filesystem snapshot only."
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  "string truncate feature truncates long values to the limit",
+  "string truncate feature leaves short values untouched",
+  "string truncate feature counts the suffix inside the length limit",
+  "string truncate feature does not split unicode code points",
+  "string truncate feature rejects invalid configuration and input"
+]

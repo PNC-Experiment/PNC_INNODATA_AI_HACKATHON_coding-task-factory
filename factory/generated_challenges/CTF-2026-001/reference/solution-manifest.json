@@ -1,0 +1,21 @@
+{
+  "taskId": "CTF-2026-001",
+  "patchPath": "reference/solution.patch",
+  "patchHash": "139bd17665cb6909ce473e813a0e513e931b56f98fddf9b5723c8df9f493e712",
+  "implementationStatus": "provided",
+  "filesTouched": [
+    "server/services/admin.service.ts",
+    "server/chief/admin.chief.ts"
+  ],
+  "allowedPaths": [
+    "server/services/",
+    "server/chief/"
+  ],
+  "protectedPaths": [
+    "tests/",
+    "verification/",
+    "tester/"
+  ],
+  "howToApply": "From a copy of the baseline repository: `git apply reference/solution.patch`",
+  "generatedBy": "coding-task-factory v1.0.0"
+}

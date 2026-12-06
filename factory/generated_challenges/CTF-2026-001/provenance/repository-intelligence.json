@@ -1,0 +1,51 @@
+{
+  "taskId": "CTF-2026-001",
+  "repository": {
+    "name": "smartnfc-attendance-suite",
+    "baselineRevision": "45eda35c5a68ee3d33917479d6da7f30c3b6c28f",
+    "snapshotHash": "530c517e9768a4449bf9d06bbe2d147e7b2f6789fa90f33ff0743982931f07e0",
+    "language": "TypeScript (React)",
+    "framework": [
+      "react",
+      "express",
+      "vite",
+      "socket.io",
+      "postgres.js"
+    ]
+  },
+  "sourceEvidence": [
+    {
+      "file": "server/services/admin.service.ts",
+      "detail": "getTerminals selects t.status and t.last_heartbeat but never compares heartbeat age to now"
+    },
+    {
+      "file": "server/chief/admin.chief.ts",
+      "detail": "handleGetTerminals forwards the service result without any liveness options"
+    },
+    {
+      "file": "server/chief/device.chief.ts",
+      "detail": "heartbeat ingest updates terminals.last_heartbeat/status"
+    }
+  ],
+  "generatedAt": "2026-12-06T16:54:50.762Z",
+  "generator": {
+    "generatedBy": "coding-task-factory v1.0.0",
+    "provider": "deterministic-catalog",
+    "model": null,
+    "generationMode": "deterministic-catalog",
+    "sourceEvidence": [
+      {
+        "file": "server/services/admin.service.ts",
+        "detail": "getTerminals selects t.status and t.last_heartbeat but never compares heartbeat age to now"
+      },
+      {
+        "file": "server/chief/admin.chief.ts",
+        "detail": "handleGetTerminals forwards the service result without any liveness options"
+      },
+      {
+        "file": "server/chief/device.chief.ts",
+        "detail": "heartbeat ingest updates terminals.last_heartbeat/status"
+      }
+    ]
+  }
+}

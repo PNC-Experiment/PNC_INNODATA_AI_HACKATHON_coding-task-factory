@@ -1,0 +1,6 @@
+[
+  "number clamp feature clamps values into the inclusive range",
+  "number clamp feature runs existing validation before clamping",
+  "number clamp feature rejects invalid bounds eagerly",
+  "number clamp feature is immutable across repeated parses"
+]
