@@ -15,8 +15,6 @@ Add a `clamp(min, max)` method to Zod number schemas that constrains parsed nume
 
 ## Required behavior and API
 
-Calling `z.number().clamp(min, max)` returns a schema whose parsed output is `Math.min(max, Math.max(min, value))`. Existing checks such as `.int()`, `.min()` and `.max()` still run against the input before clamping. Bounds must be numbers and `min <= max`; invalid bounds fail eagerly when the schema is built.
-
 `clamp(minValue: number, maxValue: number)` is available on `z.number()` schemas and returns a schema that parses to a number.
 
 ## Acceptance criteria
@@ -41,3 +39,7 @@ Calling `z.number().clamp(min, max)` returns a schema whose parsed output is `Ma
 - Do not edit tests or add dependencies.
 - Do not use network access at runtime.
 - The solution must build and the existing Vitest suite must continue to pass.
+
+## Validation
+
+The verifier runs a hidden feature suite for this API and an existing regression suite from the repository. Both must pass. Existing validation must run against the raw input before any transform introduced by this feature.

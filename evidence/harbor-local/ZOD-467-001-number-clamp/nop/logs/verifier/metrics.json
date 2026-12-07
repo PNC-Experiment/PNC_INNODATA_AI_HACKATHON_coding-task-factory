@@ -1,0 +1,159 @@
+{
+  "reward": 0,
+  "f2p_passed": 0,
+  "f2p_total": 4,
+  "p2p_passed": 33,
+  "p2p_total": 33,
+  "f2p": [
+    {
+      "name": "number clamp feature clamps values into the inclusive range",
+      "status": "failed"
+    },
+    {
+      "name": "number clamp feature runs existing validation before clamping",
+      "status": "failed"
+    },
+    {
+      "name": "number clamp feature rejects invalid bounds eagerly",
+      "status": "failed"
+    },
+    {
+      "name": "number clamp feature is immutable across repeated parses",
+      "status": "failed"
+    }
+  ],
+  "p2p": [
+    {
+      "name": "number factory checks",
+      "status": "passed"
+    },
+    {
+      "name": "number factory checks snapshot caller arrays",
+      "status": "passed"
+    },
+    {
+      "name": "z.number() basic validation",
+      "status": "passed"
+    },
+    {
+      "name": "NaN validation",
+      "status": "passed"
+    },
+    {
+      "name": "Infinity validation",
+      "status": "passed"
+    },
+    {
+      "name": ".gt() validation",
+      "status": "passed"
+    },
+    {
+      "name": ".gte() validation",
+      "status": "passed"
+    },
+    {
+      "name": ".min() validation",
+      "status": "passed"
+    },
+    {
+      "name": ".lt() validation",
+      "status": "passed"
+    },
+    {
+      "name": ".lte() validation",
+      "status": "passed"
+    },
+    {
+      "name": ".max() validation",
+      "status": "passed"
+    },
+    {
+      "name": ".int() validation",
+      "status": "passed"
+    },
+    {
+      "name": ".positive() validation",
+      "status": "passed"
+    },
+    {
+      "name": ".negative() validation",
+      "status": "passed"
+    },
+    {
+      "name": ".nonpositive() validation",
+      "status": "passed"
+    },
+    {
+      "name": ".nonnegative() validation",
+      "status": "passed"
+    },
+    {
+      "name": "multipleOf",
+      "status": "passed"
+    },
+    {
+      "name": ".multipleOf() accepts exact decimal multiples",
+      "status": "passed"
+    },
+    {
+      "name": ".multipleOf() with positive divisor",
+      "status": "passed"
+    },
+    {
+      "name": ".multipleOf() with negative divisor",
+      "status": "passed"
+    },
+    {
+      "name": ".multipleOf() with scientific notation (multi-digit exponents)",
+      "status": "passed"
+    },
+    {
+      "name": ".multipleOf() with small floats / scientific notation (#5792)",
+      "status": "passed"
+    },
+    {
+      "name": ".step() validation",
+      "status": "passed"
+    },
+    {
+      "name": ".finite() validation",
+      "status": "passed"
+    },
+    {
+      "name": ".safe() validation",
+      "status": "passed"
+    },
+    {
+      "name": "min value getters",
+      "status": "passed"
+    },
+    {
+      "name": "max value getters",
+      "status": "passed"
+    },
+    {
+      "name": "int getter",
+      "status": "passed"
+    },
+    {
+      "name": "finite getter",
+      "status": "passed"
+    },
+    {
+      "name": "string format methods",
+      "status": "passed"
+    },
+    {
+      "name": "negative zero edge case",
+      "status": "passed"
+    },
+    {
+      "name": "error customization",
+      "status": "passed"
+    },
+    {
+      "name": "number formats are distinct at the type level",
+      "status": "passed"
+    }
+  ]
+}

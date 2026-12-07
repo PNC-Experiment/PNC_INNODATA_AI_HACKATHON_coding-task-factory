@@ -1,8 +1,7 @@
 diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
-index 34aca44..ff83035 100644
 --- a/packages/zod/src/v4/classic/schemas.ts
 +++ b/packages/zod/src/v4/classic/schemas.ts
-@@ -363,6 +363,7 @@ export interface _ZodString<T extends core.$ZodStringInternals<unknown> = core.$
+@@ -363,6 +363,7 @@
    format: string | null;
    minLength: number | null;
    maxLength: number | null;
@@ -10,10 +9,11 @@ index 34aca44..ff83035 100644
  
    // miscellaneous checks
    regex(regex: RegExp, params?: string | core.$ZodCheckRegexParams): this;
-@@ -445,6 +446,21 @@ export const _ZodString: core.$constructor<_ZodString> = /*@__PURE__*/ core.$con
+@@ -444,6 +445,21 @@
+       },
        slugify() {
          return this.check(checks.slugify());
-       },
++      },
 +      truncate(maxLength, suffix = "") {
 +        if (!Number.isInteger(maxLength) || maxLength < 0) {
 +          throw new RangeError("truncate maxLength must be a non-negative integer");
@@ -28,7 +28,6 @@ index 34aca44..ff83035 100644
 +          if (points.length <= maxLength) return value;
 +          return points.slice(0, maxLength - suffixPoints.length).join("") + suffix;
 +        });
-+      },
+       },
      }
    )
- );

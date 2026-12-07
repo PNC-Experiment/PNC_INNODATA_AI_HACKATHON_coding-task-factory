@@ -1,0 +1,5 @@
+array unique feature removes duplicates while preserving first-seen order: failed
+array unique feature supports a custom identity key: failed
+array unique feature handles NaN identities consistently: failed
+array unique feature validates elements before deduplicating: failed
+array unique feature rejects a non-function key eagerly: failed

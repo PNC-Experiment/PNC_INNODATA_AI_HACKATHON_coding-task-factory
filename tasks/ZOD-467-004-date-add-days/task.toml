@@ -3,9 +3,9 @@ schema_version = "1.4"
 [task]
 name = "innodata/zod-467-004-date-add-days"
 version = "1.0.0"
-description = "Add Immutable Day Arithmetic to Zod Date Schemas"
+description = "Add Day Offsets to Zod Date Schemas (z.date().addDays(days))"
 authors = [{ name = "PNC G-Colab", email = "pncgcolab@gmail.com" }]
-keywords = ["zod", "typescript", "feature-development", "harbor"]
+keywords = ["zod", "typescript", "feature-development", "harbor", "date", "time", "transform"]
 
 [metadata]
 repo_url = "https://github.com/colinhacks/zod"
@@ -15,7 +15,20 @@ repo_version = "4.6.7"
 license = "MIT"
 task_kind = "feature-development"
 source_module = "packages/zod/src/v4/classic/schemas.ts"
+feature_api = "z.date().addDays(days)"
+feature_family = "date"
+difficulty = "medium"
+pipeline = "pipeline/taskfactory"
+pipeline_version = "1.1.0"
+variant_seed = "pnc-innodata-2026"
+probe = "completed"
+f2p_count = 5
+p2p_count = 5
 baseline_archive_sha256 = "458f0334064e952270939b5fb6248214e5bc099af634f8c43134aa3a2cd0ab83"
+baseline_source_sha256 = "95b134b255f29fe5ac4dda3f64f85eaabd73a6476910abb175e59de1440fc16e"
+
+[metadata.harbor.lint]
+ignore = ["shared-verifier"]
 
 [environment]
 build_timeout_sec = 1800.0

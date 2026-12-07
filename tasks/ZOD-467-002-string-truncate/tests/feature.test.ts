@@ -2,28 +2,34 @@ import { describe, expect, test } from "vitest";
 import * as z from "zod/v4";
 
 describe("string truncate feature", () => {
-  test("truncates long values to the limit", () => {
-    expect(z.string().truncate(5).parse("abcdefgh")).toBe("abcde");
+  test("truncates to the requested length", () => {
+    const schema = z.string().truncate(5);
+    expect(schema.parse("abcdefgh")).toBe("abcde");
+    expect(schema.parse("abc")).toBe("abc");
+    expect(schema.parse("abcde")).toBe("abcde");
   });
 
-  test("leaves short values untouched", () => {
-    expect(z.string().truncate(5).parse("abc")).toBe("abc");
-    expect(z.string().truncate(3).parse("abc")).toBe("abc");
+  test("reserves space for the suffix", () => {
+    const schema = z.string().truncate(6, "...");
+    expect(schema.parse("abcdefghij")).toBe("abc...");
+    expect(schema.parse("abc")).toBe("abc");
   });
 
-  test("counts the suffix inside the length limit", () => {
-    expect(z.string().truncate(10, "...").parse("hello world")).toBe("hello w...");
-    expect(z.string().truncate(3, "...").parse("abcdef")).toBe("...");
-  });
-
-  test("does not split unicode code points", () => {
+  test("counts Unicode code points rather than UTF-16 units", () => {
+    expect(z.string().truncate(2).parse("😀😀😀")).toBe("😀😀");
     expect(z.string().truncate(3, "…").parse("😀😀😀😀")).toBe("😀😀…");
   });
 
-  test("rejects invalid configuration and input", () => {
+  test("rejects invalid lengths and suffixes eagerly", () => {
+    expect(z.string().truncate(2).parse("abc")).toBe("ab");
     expect(() => z.string().truncate(-1)).toThrow(RangeError);
     expect(() => z.string().truncate(1.5)).toThrow(RangeError);
-    expect(() => z.string().truncate(2, "abc")).toThrow(RangeError);
-    expect(z.string().truncate(2).safeParse(123).success).toBe(false);
+    expect(() => z.string().truncate(2, "...")).toThrow(RangeError);
+  });
+
+  test("runs existing validation before truncating", () => {
+    const schema = z.string().min(2).truncate(4);
+    expect(schema.parse("abcdef")).toBe("abcd");
+    expect(schema.safeParse("a").success).toBe(false);
   });
 });

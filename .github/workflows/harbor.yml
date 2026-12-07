@@ -1,0 +1,220 @@
+name: harbor
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'evidence/**'
+      - '*.md'
+      - 'TASK_INDEX.json'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  discover:
+    name: Discover tasks
+    runs-on: ubuntu-latest
+    outputs:
+      tasks: ${{ steps.list.outputs.tasks }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          import pathlib
+          tasks = sorted(
+              path.name
+              for path in pathlib.Path("tasks").iterdir()
+              if path.is_dir() and (path / "task.toml").is_file()
+          )
+          print("tasks=" + json.dumps(tasks))
+          PY
+
+  harbor:
+    name: Harbor ${{ matrix.task }}
+    needs: discover
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        task: ${{ fromJSON(needs.discover.outputs.tasks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Harbor 0.25
+        run: pip install "harbor==0.25.0"
+      - name: Show Harbor version
+        run: harbor --version
+      - name: NOP (expect 0.0)
+        run: |
+          harbor run -p "tasks/${{ matrix.task }}" -a nop -k 1 \
+            -o "out/${{ matrix.task }}-nop" --no-delete -y
+      - name: Oracle (expect 1.0)
+        if: always()
+        run: |
+          harbor run -p "tasks/${{ matrix.task }}" -a oracle -k 1 \
+            -o "out/${{ matrix.task }}-oracle" --no-delete -y
+      - name: Assert rewards
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import pathlib
+          import sys
+
+          task = os.environ["TASK_NAME"]
+          expected = {"nop": 0.0, "oracle": 1.0}
+          failed = False
+          for kind in ("nop", "oracle"):
+              root = pathlib.Path("out") / f"{task}-{kind}"
+              job_files = []
+              for path in root.rglob("result.json"):
+                  try:
+                      data = json.loads(path.read_text())
+                  except Exception:
+                      continue
+                  if "trial_results" in data:
+                      job_files.append(path)
+              if not job_files:
+                  print(f"::error::No job result.json for {kind} under {root}")
+                  failed = True
+                  continue
+              rewards = []
+              for path in job_files:
+                  data = json.loads(path.read_text())
+                  for trial in data.get("trial_results", []):
+                      verifier = trial.get("verifier_result") or {}
+                      values = verifier.get("rewards") or {}
+                      rewards.append(values.get("reward"))
+              print(f"{kind}: {rewards}")
+              if not rewards or any(value != expected[kind] for value in rewards):
+                  print(f"::error::{kind} reward mismatch: expected {expected[kind]}, got {rewards}")
+                  failed = True
+          sys.exit(1 if failed else 0)
+        env:
+          TASK_NAME: ${{ matrix.task }}
+      - name: Show results and verifier logs
+        if: always()
+        run: |
+          find out -name result.json -print -exec cat {} \; || true
+          find out -name 'reward.txt' -print -exec cat {} \; || true
+          find out -name 'f2p.log' -print -exec tail -n 60 {} \; || true
+          find out -name 'p2p.log' -print -exec tail -n 60 {} \; || true
+          find out -name 'integrity.log' -print -exec cat {} \; || true
+      - name: Upload Harbor evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: harbor-${{ matrix.task }}
+          path: out/
+          if-no-files-found: warn
+          retention-days: 14
+
+  record:
+    name: Record real Harbor evidence
+    needs: [discover, harbor]
+    if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: harbor-*
+          merge-multiple: true
+          path: out
+      - name: Build Harbor CI summary
+        run: |
+          python3 - <<'PY'
+          import datetime as dt
+          import json
+          import pathlib
+          import shutil
+
+          out = pathlib.Path("out")
+          evidence = pathlib.Path("evidence/harbor-ci")
+          shutil.rmtree(evidence, ignore_errors=True)
+          evidence.mkdir(parents=True, exist_ok=True)
+          tasks = sorted({path.name.rsplit("-", 1)[0] for path in out.glob("*-nop") if path.is_dir()})
+          summary = {
+              "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+              "source": "GitHub Actions real Harbor 0.25 run",
+              "workflow_run": f"{__import__('os').environ.get('GITHUB_SERVER_URL', 'https://github.com')}/"
+                              f"{__import__('os').environ.get('GITHUB_REPOSITORY', '')}/actions/runs/"
+                              f"{__import__('os').environ.get('GITHUB_RUN_ID', '')}",
+              "tasks": [],
+          }
+          failures = []
+          for task in tasks:
+              item = {"task_id": task, "nop": None, "oracle": None, "status": "fail"}
+              for kind in ("nop", "oracle"):
+                  case_root = out / f"{task}-{kind}"
+                  job_files = []
+                  for path in case_root.rglob("result.json"):
+                      try:
+                          data = json.loads(path.read_text())
+                      except Exception:
+                          continue
+                      if "trial_results" in data:
+                          job_files.append((path, data))
+                  rewards = []
+                  for path, data in job_files:
+                      for trial in data.get("trial_results", []):
+                          verifier = trial.get("verifier_result") or {}
+                          values = verifier.get("rewards") or {}
+                          rewards.append(values.get("reward"))
+                      target = evidence / task / kind / path.parent.name
+                      target.mkdir(parents=True, exist_ok=True)
+                      shutil.copy2(path, target / "result.json")
+                  verifier_dirs = sorted(case_root.rglob("verifier"))
+                  for index, verifier_dir in enumerate(verifier_dirs):
+                      target = evidence / task / kind / f"verifier-{index}"
+                      target.mkdir(parents=True, exist_ok=True)
+                      for name in ("reward.txt", "metrics.json", "f2p.log", "p2p.log", "integrity.log", "failures.log"):
+                          source = verifier_dir / name
+                          if source.is_file():
+                              shutil.copy2(source, target / name)
+                  item[kind] = rewards[0] if len(rewards) == 1 else rewards
+                  expected = 0.0 if kind == "nop" else 1.0
+                  if not rewards or any(value != expected for value in rewards):
+                      failures.append(f"{task} {kind}: {rewards}")
+              item["status"] = "pass" if item["nop"] == 0.0 and item["oracle"] == 1.0 else "fail"
+              summary["tasks"].append(item)
+          summary["overall"] = "pass" if summary["tasks"] and not failures else "fail"
+          summary["failures"] = failures
+          (evidence / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+          print(json.dumps(summary, indent=2))
+          PY
+      - name: Refresh compliance documents
+        if: always()
+        run: |
+          python pipeline/factory.py report --repo . --tasks tasks --evidence evidence \
+            --count 5 --seed pnc-innodata-2026 \
+            --templates number-clamp,string-truncate,array-unique,date-add-days,map-invert
+      - name: Commit evidence
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evidence/harbor-ci evidence/structure.json evidence/distinctness.json evidence/repeatability.json \
+            COMPLIANCE_MATRIX.md TASK_INDEX.md TASK_INDEX.json FINAL_VALIDATION_REPORT.md \
+            DISTINCTNESS_REPORT.md REPEATABILITY_REPORT.md EVIDENCE_INDEX.md
+          if git diff --cached --quiet; then
+            echo "No evidence changes to commit."
+            exit 0
+          fi
+          git commit -m "Record real Harbor NOP/Oracle evidence [skip ci]"
+          git push

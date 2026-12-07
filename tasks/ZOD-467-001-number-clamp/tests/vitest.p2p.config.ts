@@ -1,5 +1,7 @@
 import { defineConfig } from "vitest/config";
 
+const repoRoot = process.env.HARBOR_REPO_ROOT ?? "/repo";
+
 export default defineConfig({
   resolve: {
     conditions: ["@zod/source", "default"],
@@ -12,7 +14,7 @@ export default defineConfig({
     },
   },
   test: {
-    root: "/repo",
+    root: repoRoot,
     include: ["packages/zod/src/v4/classic/tests/number.test.ts"],
     watch: false,
     isolate: true,

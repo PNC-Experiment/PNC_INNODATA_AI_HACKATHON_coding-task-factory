@@ -1,7 +1,7 @@
 [
-  "string truncate feature truncates long values to the limit",
-  "string truncate feature leaves short values untouched",
-  "string truncate feature counts the suffix inside the length limit",
-  "string truncate feature does not split unicode code points",
-  "string truncate feature rejects invalid configuration and input"
+  "string truncate feature truncates to the requested length",
+  "string truncate feature reserves space for the suffix",
+  "string truncate feature counts Unicode code points rather than UTF-16 units",
+  "string truncate feature rejects invalid lengths and suffixes eagerly",
+  "string truncate feature runs existing validation before truncating"
 ]

@@ -1,82 +1,203 @@
-[
-  {
-    "a": "ZOD-467-001-number-clamp",
-    "b": "ZOD-467-002-string-truncate",
-    "patch_lexical_similarity": 0.359,
-    "test_lexical_similarity": 0.312,
-    "patch_token_jaccard": 0.326,
-    "shared_source_files": 1
+{
+  "summary": {
+    "task_count": 5,
+    "families": [
+      "array",
+      "date",
+      "map",
+      "number",
+      "string"
+    ],
+    "family_count": 5,
+    "unique_apis": 5,
+    "all_api_unique": true,
+    "all_pairs_distinct": true,
+    "max_patch_overlap": 0.4667,
+    "max_test_overlap": 0.3684,
+    "status": "pass"
   },
-  {
-    "a": "ZOD-467-001-number-clamp",
-    "b": "ZOD-467-003-array-unique",
-    "patch_lexical_similarity": 0.312,
-    "test_lexical_similarity": 0.209,
-    "patch_token_jaccard": 0.273,
-    "shared_source_files": 1
-  },
-  {
-    "a": "ZOD-467-001-number-clamp",
-    "b": "ZOD-467-004-date-add-days",
-    "patch_lexical_similarity": 0.469,
-    "test_lexical_similarity": 0.119,
-    "patch_token_jaccard": 0.339,
-    "shared_source_files": 1
-  },
-  {
-    "a": "ZOD-467-001-number-clamp",
-    "b": "ZOD-467-005-map-invert",
-    "patch_lexical_similarity": 0.316,
-    "test_lexical_similarity": 0.266,
-    "patch_token_jaccard": 0.226,
-    "shared_source_files": 1
-  },
-  {
-    "a": "ZOD-467-002-string-truncate",
-    "b": "ZOD-467-003-array-unique",
-    "patch_lexical_similarity": 0.372,
-    "test_lexical_similarity": 0.254,
-    "patch_token_jaccard": 0.263,
-    "shared_source_files": 1
-  },
-  {
-    "a": "ZOD-467-002-string-truncate",
-    "b": "ZOD-467-004-date-add-days",
-    "patch_lexical_similarity": 0.275,
-    "test_lexical_similarity": 0.304,
-    "patch_token_jaccard": 0.25,
-    "shared_source_files": 1
-  },
-  {
-    "a": "ZOD-467-002-string-truncate",
-    "b": "ZOD-467-005-map-invert",
-    "patch_lexical_similarity": 0.239,
-    "test_lexical_similarity": 0.233,
-    "patch_token_jaccard": 0.204,
-    "shared_source_files": 1
-  },
-  {
-    "a": "ZOD-467-003-array-unique",
-    "b": "ZOD-467-004-date-add-days",
-    "patch_lexical_similarity": 0.25,
-    "test_lexical_similarity": 0.14,
-    "patch_token_jaccard": 0.227,
-    "shared_source_files": 1
-  },
-  {
-    "a": "ZOD-467-003-array-unique",
-    "b": "ZOD-467-005-map-invert",
-    "patch_lexical_similarity": 0.225,
-    "test_lexical_similarity": 0.234,
-    "patch_token_jaccard": 0.255,
-    "shared_source_files": 1
-  },
-  {
-    "a": "ZOD-467-004-date-add-days",
-    "b": "ZOD-467-005-map-invert",
-    "patch_lexical_similarity": 0.438,
-    "test_lexical_similarity": 0.215,
-    "patch_token_jaccard": 0.269,
-    "shared_source_files": 1
-  }
-]
+  "tasks": [
+    {
+      "task_id": "ZOD-467-001-number-clamp",
+      "template": "number-clamp",
+      "family": "number",
+      "api": "z.number().clamp(min, max)",
+      "f2p_count": 4,
+      "p2p_count": 33
+    },
+    {
+      "task_id": "ZOD-467-002-string-truncate",
+      "template": "string-truncate",
+      "family": "string",
+      "api": "z.string().truncate(maxLength, suffix?)",
+      "f2p_count": 5,
+      "p2p_count": 56
+    },
+    {
+      "task_id": "ZOD-467-003-array-unique",
+      "template": "array-unique",
+      "family": "array",
+      "api": "z.array(...).unique({ key? })",
+      "f2p_count": 5,
+      "p2p_count": 10
+    },
+    {
+      "task_id": "ZOD-467-004-date-add-days",
+      "template": "date-add-days",
+      "family": "date",
+      "api": "z.date().addDays(days)",
+      "f2p_count": 5,
+      "p2p_count": 5
+    },
+    {
+      "task_id": "ZOD-467-005-map-invert",
+      "template": "map-invert",
+      "family": "map",
+      "api": "z.map(...).invert()",
+      "f2p_count": 4,
+      "p2p_count": 13
+    }
+  ],
+  "pairs": [
+    {
+      "left": "ZOD-467-001-number-clamp",
+      "right": "ZOD-467-002-string-truncate",
+      "families": [
+        "number",
+        "string"
+      ],
+      "same_family": false,
+      "api_overlap": 0.1111,
+      "patch_overlap": 0.4342,
+      "test_overlap": 0.3684,
+      "instruction_overlap": 0.6347,
+      "distinct": true
+    },
+    {
+      "left": "ZOD-467-001-number-clamp",
+      "right": "ZOD-467-003-array-unique",
+      "families": [
+        "number",
+        "array"
+      ],
+      "same_family": false,
+      "api_overlap": 0.125,
+      "patch_overlap": 0.3488,
+      "test_overlap": 0.3247,
+      "instruction_overlap": 0.614,
+      "distinct": true
+    },
+    {
+      "left": "ZOD-467-001-number-clamp",
+      "right": "ZOD-467-004-date-add-days",
+      "families": [
+        "number",
+        "date"
+      ],
+      "same_family": false,
+      "api_overlap": 0.125,
+      "patch_overlap": 0.4667,
+      "test_overlap": 0.3625,
+      "instruction_overlap": 0.6562,
+      "distinct": true
+    },
+    {
+      "left": "ZOD-467-001-number-clamp",
+      "right": "ZOD-467-005-map-invert",
+      "families": [
+        "number",
+        "map"
+      ],
+      "same_family": false,
+      "api_overlap": 0.1429,
+      "patch_overlap": 0.3544,
+      "test_overlap": 0.3056,
+      "instruction_overlap": 0.6415,
+      "distinct": true
+    },
+    {
+      "left": "ZOD-467-002-string-truncate",
+      "right": "ZOD-467-003-array-unique",
+      "families": [
+        "string",
+        "array"
+      ],
+      "same_family": false,
+      "api_overlap": 0.125,
+      "patch_overlap": 0.369,
+      "test_overlap": 0.2609,
+      "instruction_overlap": 0.5622,
+      "distinct": true
+    },
+    {
+      "left": "ZOD-467-002-string-truncate",
+      "right": "ZOD-467-004-date-add-days",
+      "families": [
+        "string",
+        "date"
+      ],
+      "same_family": false,
+      "api_overlap": 0.125,
+      "patch_overlap": 0.3625,
+      "test_overlap": 0.3226,
+      "instruction_overlap": 0.5886,
+      "distinct": true
+    },
+    {
+      "left": "ZOD-467-002-string-truncate",
+      "right": "ZOD-467-005-map-invert",
+      "families": [
+        "string",
+        "map"
+      ],
+      "same_family": false,
+      "api_overlap": 0.1429,
+      "patch_overlap": 0.2771,
+      "test_overlap": 0.2857,
+      "instruction_overlap": 0.593,
+      "distinct": true
+    },
+    {
+      "left": "ZOD-467-003-array-unique",
+      "right": "ZOD-467-004-date-add-days",
+      "families": [
+        "array",
+        "date"
+      ],
+      "same_family": false,
+      "api_overlap": 0.1429,
+      "patch_overlap": 0.2889,
+      "test_overlap": 0.2737,
+      "instruction_overlap": 0.5787,
+      "distinct": true
+    },
+    {
+      "left": "ZOD-467-003-array-unique",
+      "right": "ZOD-467-005-map-invert",
+      "families": [
+        "array",
+        "map"
+      ],
+      "same_family": false,
+      "api_overlap": 0.1667,
+      "patch_overlap": 0.3614,
+      "test_overlap": 0.3418,
+      "instruction_overlap": 0.6012,
+      "distinct": true
+    },
+    {
+      "left": "ZOD-467-004-date-add-days",
+      "right": "ZOD-467-005-map-invert",
+      "families": [
+        "date",
+        "map"
+      ],
+      "same_family": false,
+      "api_overlap": 0.1667,
+      "patch_overlap": 0.3718,
+      "test_overlap": 0.2841,
+      "instruction_overlap": 0.622,
+      "distinct": true
+    }
+  ]
+}

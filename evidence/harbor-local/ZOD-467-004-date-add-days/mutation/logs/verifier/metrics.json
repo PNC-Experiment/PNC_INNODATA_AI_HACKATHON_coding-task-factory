@@ -1,0 +1,51 @@
+{
+  "reward": 0,
+  "f2p_passed": 0,
+  "f2p_total": 5,
+  "p2p_passed": 5,
+  "p2p_total": 5,
+  "f2p": [
+    {
+      "name": "date addDays feature adds positive and negative day offsets",
+      "status": "failed"
+    },
+    {
+      "name": "date addDays feature handles month and leap-year boundaries",
+      "status": "failed"
+    },
+    {
+      "name": "date addDays feature preserves the time of day and does not mutate the input",
+      "status": "failed"
+    },
+    {
+      "name": "date addDays feature runs existing date validation before shifting",
+      "status": "failed"
+    },
+    {
+      "name": "date addDays feature rejects non-integer or non-finite day counts eagerly",
+      "status": "failed"
+    }
+  ],
+  "p2p": [
+    {
+      "name": "passing validations",
+      "status": "passed"
+    },
+    {
+      "name": "date min",
+      "status": "passed"
+    },
+    {
+      "name": "date max",
+      "status": "passed"
+    },
+    {
+      "name": "date min/max origin with numeric bound",
+      "status": "passed"
+    },
+    {
+      "name": "min max getters",
+      "status": "passed"
+    }
+  ]
+}

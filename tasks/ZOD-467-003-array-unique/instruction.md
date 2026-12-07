@@ -1,4 +1,4 @@
-# Add Stable Array Deduplication with Custom Key Selector
+# Add Stable Deduplication to Zod Array Schemas
 
 ## Repository and baseline
 
@@ -11,28 +11,27 @@ The repository is checked out at the pinned baseline inside the container at `/r
 
 ## Objective
 
-Add a `unique(options?)` method to Zod array schemas that removes duplicate parsed items while preserving first-occurrence order.
+Add a `unique(options?)` method to Zod array schemas that removes duplicate parsed elements while preserving first-seen order, with optional custom identity extraction.
 
 ## Required behavior and API
 
-By default items are compared with `Set` SameValueZero semantics. An optional `key` function maps each parsed item to an identity value. The first item for each identity is retained. The input array is never mutated. Item validation runs before deduplication.
-
-`unique(options?: { key?: (item) => unknown })` is available on `z.array(...)` schemas and returns a schema with the same element type.
+`unique(options?: { key?: (item) => unknown })` is available on `z.array(...)` schemas and returns a schema that parses to an array.
 
 ## Acceptance criteria
 
-- Duplicates are removed and first-occurrence order is preserved.
-- A custom key selector controls identity.
-- Empty arrays parse to empty arrays.
-- Parsed input is not mutated.
-- Invalid items still fail validation.
-- A non-function key throws TypeError.
+- Duplicate elements are removed.
+- First-seen order is preserved.
+- An optional key function controls identity.
+- NaN values are deduplicated consistently.
+- Existing array element validation runs before deduplication.
+- A non-function key throws TypeError at schema construction.
 
 ## Edge cases
 
-- Duplicate object items with distinct identities.
 - Empty arrays.
-- Mixed primitive arrays.
+- All elements equal.
+- Objects with equal content but distinct references.
+- NaN and mixed primitive types.
 
 ## Constraints
 
@@ -41,3 +40,7 @@ By default items are compared with `Set` SameValueZero semantics. An optional `k
 - Do not edit tests or add dependencies.
 - Do not use network access at runtime.
 - The solution must build and the existing Vitest suite must continue to pass.
+
+## Validation
+
+The verifier runs a hidden feature suite for this API and an existing regression suite from the repository. Both must pass. Existing validation must run against the raw input before any transform introduced by this feature.

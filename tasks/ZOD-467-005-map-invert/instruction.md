@@ -1,4 +1,4 @@
-# Add Map Key-Value Inversion to Zod Map Schemas
+# Add Key/Value Inversion to Zod Map Schemas
 
 ## Repository and baseline
 
@@ -11,27 +11,27 @@ The repository is checked out at the pinned baseline inside the container at `/r
 
 ## Objective
 
-Add an `invert()` method to Zod map schemas that swaps parsed map keys and values.
+Add an `invert()` method to Zod map schemas that swaps keys and values after validation, keeping the last key for duplicate values.
 
 ## Required behavior and API
 
-The returned schema parses a Map into a new Map whose keys are the original values and whose values are the original keys. If several entries share a value, the last entry wins, matching normal Map insertion semantics. Source keys and values are validated before inversion.
-
-`invert()` is available on `z.map(keySchema, valueSchema)` schemas and returns a schema that parses to a Map with swapped key and value types.
+`invert()` is available on `z.map(keySchema, valueSchema)` schemas and returns a schema that parses to `Map<value, key>`.
 
 ## Acceptance criteria
 
-- Keys and values are swapped.
-- Duplicate values keep the last key.
-- Empty maps invert to empty maps.
-- Non-string key and value types are supported.
-- Invalid source maps still fail validation.
+- Every key/value pair is swapped.
+- The output is a Map instance.
+- For duplicate values, the last source key wins.
+- Empty maps produce empty maps.
+- Existing key and value validation runs before inversion.
+- Invalid input fails validation instead of throwing during inversion.
 
 ## Edge cases
 
+- Boolean and numeric keys after inversion.
 - Duplicate values.
-- Boolean and numeric keys.
-- Empty map.
+- Empty maps.
+- Non-Map input.
 
 ## Constraints
 
@@ -40,3 +40,7 @@ The returned schema parses a Map into a new Map whose keys are the original valu
 - Do not edit tests or add dependencies.
 - Do not use network access at runtime.
 - The solution must build and the existing Vitest suite must continue to pass.
+
+## Validation
+
+The verifier runs a hidden feature suite for this API and an existing regression suite from the repository. Both must pass. Existing validation must run against the raw input before any transform introduced by this feature.

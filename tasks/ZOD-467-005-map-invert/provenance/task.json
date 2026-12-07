@@ -1,0 +1,46 @@
+{
+  "task_id": "ZOD-467-005-map-invert",
+  "template": "map-invert",
+  "title": "Add Key/Value Inversion to Zod Map Schemas",
+  "family": "map",
+  "difficulty": "medium",
+  "feature_api": "z.map(...).invert()",
+  "source_module": "packages/zod/src/v4/classic/schemas.ts",
+  "base_commit": "b500a2ee95134f81d74da7911d7378dd2853d042",
+  "repo_tag": "v4.6.7",
+  "repo_url": "https://github.com/colinhacks/zod",
+  "baseline_archive_sha256": "458f0334064e952270939b5fb6248214e5bc099af634f8c43134aa3a2cd0ab83",
+  "baseline_source_sha256": "95b134b255f29fe5ac4dda3f64f85eaabd73a6476910abb175e59de1440fc16e",
+  "patched_source_sha256": "4ae52a6cf89805ead8138530252601a4bec8574eab1b039b493b0998ea870b99",
+  "patch_sha256": "3b6f5ac6df07cf87e29efcedb2ab01abbc70cfa43834115c20f962100ec5825a",
+  "feature_test_sha256": "d3d622c012fd8684cedf358e81fff7478850cf0df79c81115c60dbef45dc248f",
+  "p2p_test": "packages/zod/src/v4/classic/tests/map.test.ts",
+  "p2p_test_sha256": "3a91e56ac44c21ab87dcebc3e54230178eb4e24eba982b90eecc87f9b848c16a",
+  "mutation": {
+    "find": "      for (const [key, value] of input) output.set(value, key);",
+    "replace": "      for (const [key, value] of input) output.set(key, value);"
+  },
+  "seed": "pnc-innodata-2026",
+  "pipeline_version": "1.1.0",
+  "f2p": [
+    "map invert feature swaps keys and values",
+    "map invert feature keeps the last key for duplicate values",
+    "map invert feature supports empty maps and non-string values",
+    "map invert feature validates the source map before inverting"
+  ],
+  "p2p": [
+    "type inference",
+    "valid parse",
+    "valid parse: size-related methods",
+    "failing when parsing empty map in nonempty ",
+    "failing when map is bigger than max() ",
+    "failing when map does not match size() ",
+    "valid parse async",
+    "throws when a Set is given",
+    "throws when the given map has invalid key and invalid input",
+    "throws when the given map has multiple invalid entries",
+    "dirty",
+    "map with object keys",
+    "min/max"
+  ]
+}

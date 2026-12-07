@@ -1,0 +1,57 @@
+[
+  {
+    "task_id": "ZOD-467-001-number-clamp",
+    "title": "Add Range Clamping to Zod Number Schemas",
+    "feature_api": "z.number().clamp(min, max)",
+    "family": "number",
+    "f2p_count": 4,
+    "p2p_count": 33,
+    "local_contract": "pass",
+    "harbor_ci": "not run",
+    "path": "tasks/ZOD-467-001-number-clamp"
+  },
+  {
+    "task_id": "ZOD-467-002-string-truncate",
+    "title": "Add Unicode-Aware Truncation to Zod String Schemas",
+    "feature_api": "z.string().truncate(maxLength, suffix?)",
+    "family": "string",
+    "f2p_count": 5,
+    "p2p_count": 56,
+    "local_contract": "pass",
+    "harbor_ci": "not run",
+    "path": "tasks/ZOD-467-002-string-truncate"
+  },
+  {
+    "task_id": "ZOD-467-003-array-unique",
+    "title": "Add Stable Deduplication to Zod Array Schemas",
+    "feature_api": "z.array(...).unique({ key? })",
+    "family": "array",
+    "f2p_count": 5,
+    "p2p_count": 10,
+    "local_contract": "pass",
+    "harbor_ci": "not run",
+    "path": "tasks/ZOD-467-003-array-unique"
+  },
+  {
+    "task_id": "ZOD-467-004-date-add-days",
+    "title": "Add Day Offsets to Zod Date Schemas",
+    "feature_api": "z.date().addDays(days)",
+    "family": "date",
+    "f2p_count": 5,
+    "p2p_count": 5,
+    "local_contract": "pass",
+    "harbor_ci": "not run",
+    "path": "tasks/ZOD-467-004-date-add-days"
+  },
+  {
+    "task_id": "ZOD-467-005-map-invert",
+    "title": "Add Key/Value Inversion to Zod Map Schemas",
+    "feature_api": "z.map(...).invert()",
+    "family": "map",
+    "f2p_count": 4,
+    "p2p_count": 13,
+    "local_contract": "pass",
+    "harbor_ci": "not run",
+    "path": "tasks/ZOD-467-005-map-invert"
+  }
+]

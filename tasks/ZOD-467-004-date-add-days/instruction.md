@@ -1,4 +1,4 @@
-# Add Immutable Day Arithmetic to Zod Date Schemas
+# Add Day Offsets to Zod Date Schemas
 
 ## Repository and baseline
 
@@ -11,27 +11,27 @@ The repository is checked out at the pinned baseline inside the container at `/r
 
 ## Objective
 
-Add an `addDays(days)` method to Zod date schemas that shifts parsed dates by an exact number of 24-hour periods.
+Add an `addDays(days)` method to Zod date schemas that returns a new date shifted by a whole number of days.
 
 ## Required behavior and API
 
-The method returns a schema that produces a new `Date` shifted by `days * 86_400_000` milliseconds. The original input Date object is never mutated. `days` must be a finite integer; otherwise schema construction throws RangeError. Existing date validation still applies to the input.
-
-`addDays(days: number)` is available on `z.date()` schemas and returns a schema that parses to a Date.
+`addDays(days: number)` is available on `z.date()` schemas and returns a schema that parses to a `Date`.
 
 ## Acceptance criteria
 
-- Positive and negative integer shifts produce the correct instant.
-- Month, year and leap-day rollovers work.
-- Input Date objects are not mutated.
-- Fractional, NaN and infinite day counts throw RangeError.
-- Non-Date inputs still fail validation.
+- Positive and negative integer day offsets shift the date correctly.
+- The time of day is preserved.
+- Month, year and leap-year boundaries are handled by the Date API.
+- The input Date instance is not mutated.
+- Existing date validation runs before the shift.
+- Non-integer or non-finite offsets throw RangeError at schema construction.
 
 ## Edge cases
 
-- Leap day 2024-02-29.
-- Year rollover.
-- Zero days.
+- Leap day transitions.
+- Zero offset.
+- Negative offsets across year boundaries.
+- Dates with milliseconds.
 
 ## Constraints
 
@@ -40,3 +40,7 @@ The method returns a schema that produces a new `Date` shifted by `days * 86_400
 - Do not edit tests or add dependencies.
 - Do not use network access at runtime.
 - The solution must build and the existing Vitest suite must continue to pass.
+
+## Validation
+
+The verifier runs a hidden feature suite for this API and an existing regression suite from the repository. Both must pass. Existing validation must run against the raw input before any transform introduced by this feature.

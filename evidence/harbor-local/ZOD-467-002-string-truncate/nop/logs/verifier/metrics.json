@@ -1,0 +1,255 @@
+{
+  "reward": 0,
+  "f2p_passed": 0,
+  "f2p_total": 5,
+  "p2p_passed": 56,
+  "p2p_total": 56,
+  "f2p": [
+    {
+      "name": "string truncate feature truncates to the requested length",
+      "status": "failed"
+    },
+    {
+      "name": "string truncate feature reserves space for the suffix",
+      "status": "failed"
+    },
+    {
+      "name": "string truncate feature counts Unicode code points rather than UTF-16 units",
+      "status": "failed"
+    },
+    {
+      "name": "string truncate feature rejects invalid lengths and suffixes eagerly",
+      "status": "failed"
+    },
+    {
+      "name": "string truncate feature runs existing validation before truncating",
+      "status": "failed"
+    }
+  ],
+  "p2p": [
+    {
+      "name": "string factory checks",
+      "status": "passed"
+    },
+    {
+      "name": "factory checks snapshot caller arrays",
+      "status": "passed"
+    },
+    {
+      "name": "length checks",
+      "status": "passed"
+    },
+    {
+      "name": "includes",
+      "status": "passed"
+    },
+    {
+      "name": "includes with string error message",
+      "status": "passed"
+    },
+    {
+      "name": "startswith/endswith",
+      "status": "passed"
+    },
+    {
+      "name": "email validations",
+      "status": "passed"
+    },
+    {
+      "name": "base64 validations",
+      "status": "passed"
+    },
+    {
+      "name": "base64url validations",
+      "status": "passed"
+    },
+    {
+      "name": "big base64 and base64url",
+      "status": "passed"
+    },
+    {
+      "name": "template literal composes base64 without alternation leaks",
+      "status": "passed"
+    },
+    {
+      "name": "jwt token",
+      "status": "passed"
+    },
+    {
+      "name": "url validations",
+      "status": "passed"
+    },
+    {
+      "name": "url preserves original input",
+      "status": "passed"
+    },
+    {
+      "name": "url trims whitespace",
+      "status": "passed"
+    },
+    {
+      "name": "url returns the string the parser validated",
+      "status": "passed"
+    },
+    {
+      "name": "ipv6 and cidrv6 reject anything outside the address alphabet",
+      "status": "passed"
+    },
+    {
+      "name": "url normalize flag",
+      "status": "passed"
+    },
+    {
+      "name": "url normalize with hostname and protocol constraints",
+      "status": "passed"
+    },
+    {
+      "name": "httpurl",
+      "status": "passed"
+    },
+    {
+      "name": "url error overrides",
+      "status": "passed"
+    },
+    {
+      "name": "emoji validations",
+      "status": "passed"
+    },
+    {
+      "name": "nanoid",
+      "status": "passed"
+    },
+    {
+      "name": "bad nanoid",
+      "status": "passed"
+    },
+    {
+      "name": "good uuid",
+      "status": "passed"
+    },
+    {
+      "name": "bad uuid",
+      "status": "passed"
+    },
+    {
+      "name": "good guid",
+      "status": "passed"
+    },
+    {
+      "name": "bad guid",
+      "status": "passed"
+    },
+    {
+      "name": "nanoid custom length",
+      "status": "passed"
+    },
+    {
+      "name": "nanoid rejects a length that is not a positive integer",
+      "status": "passed"
+    },
+    {
+      "name": "cuid",
+      "status": "passed"
+    },
+    {
+      "name": "cuid2",
+      "status": "passed"
+    },
+    {
+      "name": "ulid",
+      "status": "passed"
+    },
+    {
+      "name": "xid",
+      "status": "passed"
+    },
+    {
+      "name": "ksuid",
+      "status": "passed"
+    },
+    {
+      "name": "regex",
+      "status": "passed"
+    },
+    {
+      "name": "regexp error message",
+      "status": "passed"
+    },
+    {
+      "name": "regexp error custom message",
+      "status": "passed"
+    },
+    {
+      "name": "regex lastIndex reset",
+      "status": "passed"
+    },
+    {
+      "name": "format",
+      "status": "passed"
+    },
+    {
+      "name": "min max getters",
+      "status": "passed"
+    },
+    {
+      "name": "boundary cases with zero length",
+      "status": "passed"
+    },
+    {
+      "name": "length checks count Unicode code points, not UTF-16 code units",
+      "status": "passed"
+    },
+    {
+      "name": "trim",
+      "status": "passed"
+    },
+    {
+      "name": "lowerCase",
+      "status": "passed"
+    },
+    {
+      "name": "slugify",
+      "status": "passed"
+    },
+    {
+      "name": "IPv4 validation",
+      "status": "passed"
+    },
+    {
+      "name": "IPv6 validation",
+      "status": "passed"
+    },
+    {
+      "name": "MAC validation",
+      "status": "passed"
+    },
+    {
+      "name": "MAC validation with custom delimiter",
+      "status": "passed"
+    },
+    {
+      "name": "CIDR v4 validation",
+      "status": "passed"
+    },
+    {
+      "name": "CIDR v6 validation",
+      "status": "passed"
+    },
+    {
+      "name": "E.164 validation",
+      "status": "passed"
+    },
+    {
+      "name": "hostname",
+      "status": "passed"
+    },
+    {
+      "name": "currency code",
+      "status": "passed"
+    },
+    {
+      "name": "hash validation",
+      "status": "passed"
+    }
+  ]
+}

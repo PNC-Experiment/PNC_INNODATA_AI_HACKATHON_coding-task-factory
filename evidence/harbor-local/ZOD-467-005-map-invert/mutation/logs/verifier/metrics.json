@@ -1,0 +1,79 @@
+{
+  "reward": 0.25,
+  "f2p_passed": 1,
+  "f2p_total": 4,
+  "p2p_passed": 13,
+  "p2p_total": 13,
+  "f2p": [
+    {
+      "name": "map invert feature swaps keys and values",
+      "status": "failed"
+    },
+    {
+      "name": "map invert feature keeps the last key for duplicate values",
+      "status": "failed"
+    },
+    {
+      "name": "map invert feature supports empty maps and non-string values",
+      "status": "failed"
+    },
+    {
+      "name": "map invert feature validates the source map before inverting",
+      "status": "passed"
+    }
+  ],
+  "p2p": [
+    {
+      "name": "type inference",
+      "status": "passed"
+    },
+    {
+      "name": "valid parse",
+      "status": "passed"
+    },
+    {
+      "name": "valid parse: size-related methods",
+      "status": "passed"
+    },
+    {
+      "name": "failing when parsing empty map in nonempty ",
+      "status": "passed"
+    },
+    {
+      "name": "failing when map is bigger than max() ",
+      "status": "passed"
+    },
+    {
+      "name": "failing when map does not match size() ",
+      "status": "passed"
+    },
+    {
+      "name": "valid parse async",
+      "status": "passed"
+    },
+    {
+      "name": "throws when a Set is given",
+      "status": "passed"
+    },
+    {
+      "name": "throws when the given map has invalid key and invalid input",
+      "status": "passed"
+    },
+    {
+      "name": "throws when the given map has multiple invalid entries",
+      "status": "passed"
+    },
+    {
+      "name": "dirty",
+      "status": "passed"
+    },
+    {
+      "name": "map with object keys",
+      "status": "passed"
+    },
+    {
+      "name": "min/max",
+      "status": "passed"
+    }
+  ]
+}

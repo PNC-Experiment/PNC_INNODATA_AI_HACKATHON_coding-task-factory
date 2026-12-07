@@ -1,4 +1,4 @@
-# Add Unicode-Aware String Truncation with Suffix Support
+# Add Unicode-Aware Truncation to Zod String Schemas
 
 ## Repository and baseline
 
@@ -11,28 +11,27 @@ The repository is checked out at the pinned baseline inside the container at `/r
 
 ## Objective
 
-Add a `truncate(maxLength, suffix?)` method to Zod string schemas that shortens parsed strings without splitting Unicode code points.
+Add a `truncate(maxLength, suffix?)` method to Zod string schemas that shortens parsed strings without splitting Unicode code points and optionally appends a suffix.
 
 ## Required behavior and API
-
-The result contains at most `maxLength` Unicode code points. When truncation is needed, the suffix is appended and its code points count toward the limit. Strings already within the limit are returned unchanged. `maxLength` must be a non-negative integer, the suffix must be a string, and the suffix must fit inside `maxLength`.
 
 `truncate(maxLength: number, suffix?: string)` is available on `z.string()` schemas and returns a schema that parses to a string.
 
 ## Acceptance criteria
 
-- Long strings are shortened to at most maxLength code points.
-- The suffix is included within the limit.
-- Short strings are unchanged.
-- Emoji and other surrogate-pair characters are never split.
-- Negative or fractional limits throw RangeError.
-- A suffix longer than the limit throws RangeError.
+- Strings longer than maxLength are cut to at most maxLength code points.
+- The suffix is included inside the maxLength budget.
+- Strings at or below maxLength are returned unchanged.
+- Unicode code points (including surrogate pairs) are never split.
+- Existing string validation runs before truncation.
+- Invalid maxLength or an oversized suffix throws at schema construction.
 
 ## Edge cases
 
-- Empty suffix.
-- Suffix exactly equal to the limit.
-- Input with astral Unicode characters.
+- Empty strings and empty suffixes.
+- A suffix equal to maxLength.
+- Emoji and multi-byte characters.
+- maxLength of zero.
 
 ## Constraints
 
@@ -41,3 +40,7 @@ The result contains at most `maxLength` Unicode code points. When truncation is 
 - Do not edit tests or add dependencies.
 - Do not use network access at runtime.
 - The solution must build and the existing Vitest suite must continue to pass.
+
+## Validation
+
+The verifier runs a hidden feature suite for this API and an existing regression suite from the repository. Both must pass. Existing validation must run against the raw input before any transform introduced by this feature.

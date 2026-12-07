@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'evidence/**'
+      - '*.md'
+      - 'TASK_INDEX.json'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pipeline-tests:
+    name: Pipeline unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run tests
+        run: python -m unittest discover -s pipeline/tests -t pipeline -v
+      - name: Doctor
+        run: python pipeline/factory.py doctor --repo .
+
+  harbor-lint:
+    name: Harbor 0.25 lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Harbor
+        run: pip install "harbor==0.25.0"
+      - name: Lint every task
+        run: python pipeline/factory.py lint --tasks tasks --out harbor-lint.json
+      - name: Show lint report
+        if: always()
+        run: cat harbor-lint.json

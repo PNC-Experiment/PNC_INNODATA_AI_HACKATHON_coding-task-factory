@@ -1,0 +1,24 @@
+{
+  "seed": "pnc-innodata-2026",
+  "count": 5,
+  "identical": true,
+  "differing_paths": [],
+  "shipped_matches_fresh_except_probe_fields": true,
+  "refresh_diffs": [],
+  "runs": {
+    "first_template_ids": [
+      "ZOD-467-004-date-add-days",
+      "ZOD-467-001-number-clamp",
+      "ZOD-467-003-array-unique",
+      "ZOD-467-005-map-invert",
+      "ZOD-467-002-string-truncate"
+    ],
+    "second_template_ids": [
+      "ZOD-467-004-date-add-days",
+      "ZOD-467-001-number-clamp",
+      "ZOD-467-003-array-unique",
+      "ZOD-467-005-map-invert",
+      "ZOD-467-002-string-truncate"
+    ]
+  }
+}

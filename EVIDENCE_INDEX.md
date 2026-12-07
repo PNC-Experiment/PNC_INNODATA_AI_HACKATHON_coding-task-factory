@@ -1,16 +1,12 @@
 # Evidence Index
 
-| Evidence | Path |
+| Path | Contents |
 |---|---|
-| Baseline manifest | `docs/BASELINE_MANIFEST.json` |
-| Baseline build log | `evidence/baseline-build.log` |
-| Baseline full suite | `evidence/baseline-full-suite.log` |
-| Baseline targeted recheck (passed) | `evidence/baseline-recheck.log` |
-| Attw environment failure | `evidence/baseline-attw.log` |
-| Feature absence proof | `evidence/feature-absence-check.txt` |
-| Local NOP/Oracle summary | `evidence/local/summary.json` and `evidence/local/<task>/` |
-| Mutation results | `evidence/mutation/<task>/mutant.exit` |
-| Distinctness metrics | `evidence/distinctness.json` |
-| Environment audit | `evidence/environment-audit.txt`, `docs/ENVIRONMENT_BLOCKER.md` |
-| Harbor 0.25 schema notes | `docs/HARBOR_025_SCHEMA_NOTES.md` |
-| Task manifests | `tasks/*/tests/fail_to_pass.json`, `pass_to_pass.json` |
+| `evidence/baseline-*.log` | Baseline install/build/test logs |
+| `evidence/harbor-local/summary.json` | Local Harbor-contract NOP/Oracle/mutation results |
+| `evidence/harbor-local/<task>/<case>/logs/verifier/` | Reward, F2P/P2P logs, metrics |
+| `evidence/distinctness.json` | Pairwise distinctness metrics |
+| `evidence/repeatability.json` | Byte-level repeatability comparison |
+| `evidence/structure.json` | Task package/schema checks |
+| `evidence/harbor-lint.json` | Harbor 0.25 lint results (when Harbor is installed) |
+| `evidence/harbor-ci/` | Real Harbor run summary/verifier logs from GitHub Actions (when available) |

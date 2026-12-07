@@ -1,0 +1,2011 @@
+{
+  "generated_at": "2026-12-07T02:55:39.893282+00:00",
+  "harness": "local-harbor-contract",
+  "note": "Docker/Harbor itself was unavailable on this host. This harness runs the shipped tests/test.sh with Harbor-equivalent env-var overrides and the same /repo, /tests, /logs and /solution contract. Real Harbor execution is performed by the GitHub Actions workflow on a Docker-capable runner.",
+  "base_commit": "b500a2ee95134f81d74da7911d7378dd2853d042",
+  "baseline_archive_sha256": "458f0334064e952270939b5fb6248214e5bc099af634f8c43134aa3a2cd0ab83",
+  "tasks": [
+    {
+      "task_id": "ZOD-467-001-number-clamp",
+      "template": "number-clamp",
+      "feature_api": "z.number().clamp(min, max)",
+      "nop": {
+        "reward": 0.0,
+        "test_exit": 0,
+        "metrics": {
+          "reward": 0,
+          "f2p_passed": 0,
+          "f2p_total": 4,
+          "p2p_passed": 33,
+          "p2p_total": 33,
+          "f2p": [
+            {
+              "name": "number clamp feature clamps values into the inclusive range",
+              "status": "failed"
+            },
+            {
+              "name": "number clamp feature runs existing validation before clamping",
+              "status": "failed"
+            },
+            {
+              "name": "number clamp feature rejects invalid bounds eagerly",
+              "status": "failed"
+            },
+            {
+              "name": "number clamp feature is immutable across repeated parses",
+              "status": "failed"
+            }
+          ],
+          "p2p": [
+            {
+              "name": "number factory checks",
+              "status": "passed"
+            },
+            {
+              "name": "number factory checks snapshot caller arrays",
+              "status": "passed"
+            },
+            {
+              "name": "z.number() basic validation",
+              "status": "passed"
+            },
+            {
+              "name": "NaN validation",
+              "status": "passed"
+            },
+            {
+              "name": "Infinity validation",
+              "status": "passed"
+            },
+            {
+              "name": ".gt() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".gte() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".min() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".lt() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".lte() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".max() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".int() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".positive() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".negative() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".nonpositive() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".nonnegative() validation",
+              "status": "passed"
+            },
+            {
+              "name": "multipleOf",
+              "status": "passed"
+            },
+            {
+              "name": ".multipleOf() accepts exact decimal multiples",
+              "status": "passed"
+            },
+            {
+              "name": ".multipleOf() with positive divisor",
+              "status": "passed"
+            },
+            {
+              "name": ".multipleOf() with negative divisor",
+              "status": "passed"
+            },
+            {
+              "name": ".multipleOf() with scientific notation (multi-digit exponents)",
+              "status": "passed"
+            },
+            {
+              "name": ".multipleOf() with small floats / scientific notation (#5792)",
+              "status": "passed"
+            },
+            {
+              "name": ".step() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".finite() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".safe() validation",
+              "status": "passed"
+            },
+            {
+              "name": "min value getters",
+              "status": "passed"
+            },
+            {
+              "name": "max value getters",
+              "status": "passed"
+            },
+            {
+              "name": "int getter",
+              "status": "passed"
+            },
+            {
+              "name": "finite getter",
+              "status": "passed"
+            },
+            {
+              "name": "string format methods",
+              "status": "passed"
+            },
+            {
+              "name": "negative zero edge case",
+              "status": "passed"
+            },
+            {
+              "name": "error customization",
+              "status": "passed"
+            },
+            {
+              "name": "number formats are distinct at the type level",
+              "status": "passed"
+            }
+          ]
+        },
+        "integrity_log": "f2p_exit=1 p2p_exit=0 check_exit=0",
+        "regression_restored": true
+      },
+      "oracle": {
+        "reward": 1.0,
+        "test_exit": 0,
+        "metrics": {
+          "reward": 1,
+          "f2p_passed": 4,
+          "f2p_total": 4,
+          "p2p_passed": 33,
+          "p2p_total": 33,
+          "f2p": [
+            {
+              "name": "number clamp feature clamps values into the inclusive range",
+              "status": "passed"
+            },
+            {
+              "name": "number clamp feature runs existing validation before clamping",
+              "status": "passed"
+            },
+            {
+              "name": "number clamp feature rejects invalid bounds eagerly",
+              "status": "passed"
+            },
+            {
+              "name": "number clamp feature is immutable across repeated parses",
+              "status": "passed"
+            }
+          ],
+          "p2p": [
+            {
+              "name": "number factory checks",
+              "status": "passed"
+            },
+            {
+              "name": "number factory checks snapshot caller arrays",
+              "status": "passed"
+            },
+            {
+              "name": "z.number() basic validation",
+              "status": "passed"
+            },
+            {
+              "name": "NaN validation",
+              "status": "passed"
+            },
+            {
+              "name": "Infinity validation",
+              "status": "passed"
+            },
+            {
+              "name": ".gt() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".gte() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".min() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".lt() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".lte() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".max() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".int() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".positive() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".negative() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".nonpositive() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".nonnegative() validation",
+              "status": "passed"
+            },
+            {
+              "name": "multipleOf",
+              "status": "passed"
+            },
+            {
+              "name": ".multipleOf() accepts exact decimal multiples",
+              "status": "passed"
+            },
+            {
+              "name": ".multipleOf() with positive divisor",
+              "status": "passed"
+            },
+            {
+              "name": ".multipleOf() with negative divisor",
+              "status": "passed"
+            },
+            {
+              "name": ".multipleOf() with scientific notation (multi-digit exponents)",
+              "status": "passed"
+            },
+            {
+              "name": ".multipleOf() with small floats / scientific notation (#5792)",
+              "status": "passed"
+            },
+            {
+              "name": ".step() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".finite() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".safe() validation",
+              "status": "passed"
+            },
+            {
+              "name": "min value getters",
+              "status": "passed"
+            },
+            {
+              "name": "max value getters",
+              "status": "passed"
+            },
+            {
+              "name": "int getter",
+              "status": "passed"
+            },
+            {
+              "name": "finite getter",
+              "status": "passed"
+            },
+            {
+              "name": "string format methods",
+              "status": "passed"
+            },
+            {
+              "name": "negative zero edge case",
+              "status": "passed"
+            },
+            {
+              "name": "error customization",
+              "status": "passed"
+            },
+            {
+              "name": "number formats are distinct at the type level",
+              "status": "passed"
+            }
+          ]
+        },
+        "integrity_log": "f2p_exit=0 p2p_exit=0 check_exit=0",
+        "regression_restored": null
+      },
+      "mutation": {
+        "reward": 0.0,
+        "test_exit": 0,
+        "metrics": {
+          "reward": 0,
+          "f2p_passed": 0,
+          "f2p_total": 4,
+          "p2p_passed": 33,
+          "p2p_total": 33,
+          "f2p": [
+            {
+              "name": "number clamp feature clamps values into the inclusive range",
+              "status": "failed"
+            },
+            {
+              "name": "number clamp feature runs existing validation before clamping",
+              "status": "failed"
+            },
+            {
+              "name": "number clamp feature rejects invalid bounds eagerly",
+              "status": "failed"
+            },
+            {
+              "name": "number clamp feature is immutable across repeated parses",
+              "status": "failed"
+            }
+          ],
+          "p2p": [
+            {
+              "name": "number factory checks",
+              "status": "passed"
+            },
+            {
+              "name": "number factory checks snapshot caller arrays",
+              "status": "passed"
+            },
+            {
+              "name": "z.number() basic validation",
+              "status": "passed"
+            },
+            {
+              "name": "NaN validation",
+              "status": "passed"
+            },
+            {
+              "name": "Infinity validation",
+              "status": "passed"
+            },
+            {
+              "name": ".gt() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".gte() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".min() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".lt() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".lte() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".max() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".int() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".positive() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".negative() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".nonpositive() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".nonnegative() validation",
+              "status": "passed"
+            },
+            {
+              "name": "multipleOf",
+              "status": "passed"
+            },
+            {
+              "name": ".multipleOf() accepts exact decimal multiples",
+              "status": "passed"
+            },
+            {
+              "name": ".multipleOf() with positive divisor",
+              "status": "passed"
+            },
+            {
+              "name": ".multipleOf() with negative divisor",
+              "status": "passed"
+            },
+            {
+              "name": ".multipleOf() with scientific notation (multi-digit exponents)",
+              "status": "passed"
+            },
+            {
+              "name": ".multipleOf() with small floats / scientific notation (#5792)",
+              "status": "passed"
+            },
+            {
+              "name": ".step() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".finite() validation",
+              "status": "passed"
+            },
+            {
+              "name": ".safe() validation",
+              "status": "passed"
+            },
+            {
+              "name": "min value getters",
+              "status": "passed"
+            },
+            {
+              "name": "max value getters",
+              "status": "passed"
+            },
+            {
+              "name": "int getter",
+              "status": "passed"
+            },
+            {
+              "name": "finite getter",
+              "status": "passed"
+            },
+            {
+              "name": "string format methods",
+              "status": "passed"
+            },
+            {
+              "name": "negative zero edge case",
+              "status": "passed"
+            },
+            {
+              "name": "error customization",
+              "status": "passed"
+            },
+            {
+              "name": "number formats are distinct at the type level",
+              "status": "passed"
+            }
+          ]
+        },
+        "integrity_log": "f2p_exit=1 p2p_exit=0 check_exit=0",
+        "regression_restored": null
+      },
+      "status": "pass",
+      "nop_expected": 0.0,
+      "nop_integrity": {
+        "regression_restored": true,
+        "p2p_all_passed": true
+      },
+      "oracle_expected": 1.0,
+      "mutation_detected": true
+    },
+    {
+      "task_id": "ZOD-467-002-string-truncate",
+      "template": "string-truncate",
+      "feature_api": "z.string().truncate(maxLength, suffix?)",
+      "nop": {
+        "reward": 0.0,
+        "test_exit": 0,
+        "metrics": {
+          "reward": 0,
+          "f2p_passed": 0,
+          "f2p_total": 5,
+          "p2p_passed": 56,
+          "p2p_total": 56,
+          "f2p": [
+            {
+              "name": "string truncate feature truncates to the requested length",
+              "status": "failed"
+            },
+            {
+              "name": "string truncate feature reserves space for the suffix",
+              "status": "failed"
+            },
+            {
+              "name": "string truncate feature counts Unicode code points rather than UTF-16 units",
+              "status": "failed"
+            },
+            {
+              "name": "string truncate feature rejects invalid lengths and suffixes eagerly",
+              "status": "failed"
+            },
+            {
+              "name": "string truncate feature runs existing validation before truncating",
+              "status": "failed"
+            }
+          ],
+          "p2p": [
+            {
+              "name": "string factory checks",
+              "status": "passed"
+            },
+            {
+              "name": "factory checks snapshot caller arrays",
+              "status": "passed"
+            },
+            {
+              "name": "length checks",
+              "status": "passed"
+            },
+            {
+              "name": "includes",
+              "status": "passed"
+            },
+            {
+              "name": "includes with string error message",
+              "status": "passed"
+            },
+            {
+              "name": "startswith/endswith",
+              "status": "passed"
+            },
+            {
+              "name": "email validations",
+              "status": "passed"
+            },
+            {
+              "name": "base64 validations",
+              "status": "passed"
+            },
+            {
+              "name": "base64url validations",
+              "status": "passed"
+            },
+            {
+              "name": "big base64 and base64url",
+              "status": "passed"
+            },
+            {
+              "name": "template literal composes base64 without alternation leaks",
+              "status": "passed"
+            },
+            {
+              "name": "jwt token",
+              "status": "passed"
+            },
+            {
+              "name": "url validations",
+              "status": "passed"
+            },
+            {
+              "name": "url preserves original input",
+              "status": "passed"
+            },
+            {
+              "name": "url trims whitespace",
+              "status": "passed"
+            },
+            {
+              "name": "url returns the string the parser validated",
+              "status": "passed"
+            },
+            {
+              "name": "ipv6 and cidrv6 reject anything outside the address alphabet",
+              "status": "passed"
+            },
+            {
+              "name": "url normalize flag",
+              "status": "passed"
+            },
+            {
+              "name": "url normalize with hostname and protocol constraints",
+              "status": "passed"
+            },
+            {
+              "name": "httpurl",
+              "status": "passed"
+            },
+            {
+              "name": "url error overrides",
+              "status": "passed"
+            },
+            {
+              "name": "emoji validations",
+              "status": "passed"
+            },
+            {
+              "name": "nanoid",
+              "status": "passed"
+            },
+            {
+              "name": "bad nanoid",
+              "status": "passed"
+            },
+            {
+              "name": "good uuid",
+              "status": "passed"
+            },
+            {
+              "name": "bad uuid",
+              "status": "passed"
+            },
+            {
+              "name": "good guid",
+              "status": "passed"
+            },
+            {
+              "name": "bad guid",
+              "status": "passed"
+            },
+            {
+              "name": "nanoid custom length",
+              "status": "passed"
+            },
+            {
+              "name": "nanoid rejects a length that is not a positive integer",
+              "status": "passed"
+            },
+            {
+              "name": "cuid",
+              "status": "passed"
+            },
+            {
+              "name": "cuid2",
+              "status": "passed"
+            },
+            {
+              "name": "ulid",
+              "status": "passed"
+            },
+            {
+              "name": "xid",
+              "status": "passed"
+            },
+            {
+              "name": "ksuid",
+              "status": "passed"
+            },
+            {
+              "name": "regex",
+              "status": "passed"
+            },
+            {
+              "name": "regexp error message",
+              "status": "passed"
+            },
+            {
+              "name": "regexp error custom message",
+              "status": "passed"
+            },
+            {
+              "name": "regex lastIndex reset",
+              "status": "passed"
+            },
+            {
+              "name": "format",
+              "status": "passed"
+            },
+            {
+              "name": "min max getters",
+              "status": "passed"
+            },
+            {
+              "name": "boundary cases with zero length",
+              "status": "passed"
+            },
+            {
+              "name": "length checks count Unicode code points, not UTF-16 code units",
+              "status": "passed"
+            },
+            {
+              "name": "trim",
+              "status": "passed"
+            },
+            {
+              "name": "lowerCase",
+              "status": "passed"
+            },
+            {
+              "name": "slugify",
+              "status": "passed"
+            },
+            {
+              "name": "IPv4 validation",
+              "status": "passed"
+            },
+            {
+              "name": "IPv6 validation",
+              "status": "passed"
+            },
+            {
+              "name": "MAC validation",
+              "status": "passed"
+            },
+            {
+              "name": "MAC validation with custom delimiter",
+              "status": "passed"
+            },
+            {
+              "name": "CIDR v4 validation",
+              "status": "passed"
+            },
+            {
+              "name": "CIDR v6 validation",
+              "status": "passed"
+            },
+            {
+              "name": "E.164 validation",
+              "status": "passed"
+            },
+            {
+              "name": "hostname",
+              "status": "passed"
+            },
+            {
+              "name": "currency code",
+              "status": "passed"
+            },
+            {
+              "name": "hash validation",
+              "status": "passed"
+            }
+          ]
+        },
+        "integrity_log": "f2p_exit=1 p2p_exit=0 check_exit=0",
+        "regression_restored": true
+      },
+      "oracle": {
+        "reward": 1.0,
+        "test_exit": 0,
+        "metrics": {
+          "reward": 1,
+          "f2p_passed": 5,
+          "f2p_total": 5,
+          "p2p_passed": 56,
+          "p2p_total": 56,
+          "f2p": [
+            {
+              "name": "string truncate feature truncates to the requested length",
+              "status": "passed"
+            },
+            {
+              "name": "string truncate feature reserves space for the suffix",
+              "status": "passed"
+            },
+            {
+              "name": "string truncate feature counts Unicode code points rather than UTF-16 units",
+              "status": "passed"
+            },
+            {
+              "name": "string truncate feature rejects invalid lengths and suffixes eagerly",
+              "status": "passed"
+            },
+            {
+              "name": "string truncate feature runs existing validation before truncating",
+              "status": "passed"
+            }
+          ],
+          "p2p": [
+            {
+              "name": "string factory checks",
+              "status": "passed"
+            },
+            {
+              "name": "factory checks snapshot caller arrays",
+              "status": "passed"
+            },
+            {
+              "name": "length checks",
+              "status": "passed"
+            },
+            {
+              "name": "includes",
+              "status": "passed"
+            },
+            {
+              "name": "includes with string error message",
+              "status": "passed"
+            },
+            {
+              "name": "startswith/endswith",
+              "status": "passed"
+            },
+            {
+              "name": "email validations",
+              "status": "passed"
+            },
+            {
+              "name": "base64 validations",
+              "status": "passed"
+            },
+            {
+              "name": "base64url validations",
+              "status": "passed"
+            },
+            {
+              "name": "big base64 and base64url",
+              "status": "passed"
+            },
+            {
+              "name": "template literal composes base64 without alternation leaks",
+              "status": "passed"
+            },
+            {
+              "name": "jwt token",
+              "status": "passed"
+            },
+            {
+              "name": "url validations",
+              "status": "passed"
+            },
+            {
+              "name": "url preserves original input",
+              "status": "passed"
+            },
+            {
+              "name": "url trims whitespace",
+              "status": "passed"
+            },
+            {
+              "name": "url returns the string the parser validated",
+              "status": "passed"
+            },
+            {
+              "name": "ipv6 and cidrv6 reject anything outside the address alphabet",
+              "status": "passed"
+            },
+            {
+              "name": "url normalize flag",
+              "status": "passed"
+            },
+            {
+              "name": "url normalize with hostname and protocol constraints",
+              "status": "passed"
+            },
+            {
+              "name": "httpurl",
+              "status": "passed"
+            },
+            {
+              "name": "url error overrides",
+              "status": "passed"
+            },
+            {
+              "name": "emoji validations",
+              "status": "passed"
+            },
+            {
+              "name": "nanoid",
+              "status": "passed"
+            },
+            {
+              "name": "bad nanoid",
+              "status": "passed"
+            },
+            {
+              "name": "good uuid",
+              "status": "passed"
+            },
+            {
+              "name": "bad uuid",
+              "status": "passed"
+            },
+            {
+              "name": "good guid",
+              "status": "passed"
+            },
+            {
+              "name": "bad guid",
+              "status": "passed"
+            },
+            {
+              "name": "nanoid custom length",
+              "status": "passed"
+            },
+            {
+              "name": "nanoid rejects a length that is not a positive integer",
+              "status": "passed"
+            },
+            {
+              "name": "cuid",
+              "status": "passed"
+            },
+            {
+              "name": "cuid2",
+              "status": "passed"
+            },
+            {
+              "name": "ulid",
+              "status": "passed"
+            },
+            {
+              "name": "xid",
+              "status": "passed"
+            },
+            {
+              "name": "ksuid",
+              "status": "passed"
+            },
+            {
+              "name": "regex",
+              "status": "passed"
+            },
+            {
+              "name": "regexp error message",
+              "status": "passed"
+            },
+            {
+              "name": "regexp error custom message",
+              "status": "passed"
+            },
+            {
+              "name": "regex lastIndex reset",
+              "status": "passed"
+            },
+            {
+              "name": "format",
+              "status": "passed"
+            },
+            {
+              "name": "min max getters",
+              "status": "passed"
+            },
+            {
+              "name": "boundary cases with zero length",
+              "status": "passed"
+            },
+            {
+              "name": "length checks count Unicode code points, not UTF-16 code units",
+              "status": "passed"
+            },
+            {
+              "name": "trim",
+              "status": "passed"
+            },
+            {
+              "name": "lowerCase",
+              "status": "passed"
+            },
+            {
+              "name": "slugify",
+              "status": "passed"
+            },
+            {
+              "name": "IPv4 validation",
+              "status": "passed"
+            },
+            {
+              "name": "IPv6 validation",
+              "status": "passed"
+            },
+            {
+              "name": "MAC validation",
+              "status": "passed"
+            },
+            {
+              "name": "MAC validation with custom delimiter",
+              "status": "passed"
+            },
+            {
+              "name": "CIDR v4 validation",
+              "status": "passed"
+            },
+            {
+              "name": "CIDR v6 validation",
+              "status": "passed"
+            },
+            {
+              "name": "E.164 validation",
+              "status": "passed"
+            },
+            {
+              "name": "hostname",
+              "status": "passed"
+            },
+            {
+              "name": "currency code",
+              "status": "passed"
+            },
+            {
+              "name": "hash validation",
+              "status": "passed"
+            }
+          ]
+        },
+        "integrity_log": "f2p_exit=0 p2p_exit=0 check_exit=0",
+        "regression_restored": null
+      },
+      "mutation": {
+        "reward": 0.0,
+        "test_exit": 0,
+        "metrics": {
+          "reward": 0,
+          "f2p_passed": 0,
+          "f2p_total": 5,
+          "p2p_passed": 56,
+          "p2p_total": 56,
+          "f2p": [
+            {
+              "name": "string truncate feature truncates to the requested length",
+              "status": "failed"
+            },
+            {
+              "name": "string truncate feature reserves space for the suffix",
+              "status": "failed"
+            },
+            {
+              "name": "string truncate feature counts Unicode code points rather than UTF-16 units",
+              "status": "failed"
+            },
+            {
+              "name": "string truncate feature rejects invalid lengths and suffixes eagerly",
+              "status": "failed"
+            },
+            {
+              "name": "string truncate feature runs existing validation before truncating",
+              "status": "failed"
+            }
+          ],
+          "p2p": [
+            {
+              "name": "string factory checks",
+              "status": "passed"
+            },
+            {
+              "name": "factory checks snapshot caller arrays",
+              "status": "passed"
+            },
+            {
+              "name": "length checks",
+              "status": "passed"
+            },
+            {
+              "name": "includes",
+              "status": "passed"
+            },
+            {
+              "name": "includes with string error message",
+              "status": "passed"
+            },
+            {
+              "name": "startswith/endswith",
+              "status": "passed"
+            },
+            {
+              "name": "email validations",
+              "status": "passed"
+            },
+            {
+              "name": "base64 validations",
+              "status": "passed"
+            },
+            {
+              "name": "base64url validations",
+              "status": "passed"
+            },
+            {
+              "name": "big base64 and base64url",
+              "status": "passed"
+            },
+            {
+              "name": "template literal composes base64 without alternation leaks",
+              "status": "passed"
+            },
+            {
+              "name": "jwt token",
+              "status": "passed"
+            },
+            {
+              "name": "url validations",
+              "status": "passed"
+            },
+            {
+              "name": "url preserves original input",
+              "status": "passed"
+            },
+            {
+              "name": "url trims whitespace",
+              "status": "passed"
+            },
+            {
+              "name": "url returns the string the parser validated",
+              "status": "passed"
+            },
+            {
+              "name": "ipv6 and cidrv6 reject anything outside the address alphabet",
+              "status": "passed"
+            },
+            {
+              "name": "url normalize flag",
+              "status": "passed"
+            },
+            {
+              "name": "url normalize with hostname and protocol constraints",
+              "status": "passed"
+            },
+            {
+              "name": "httpurl",
+              "status": "passed"
+            },
+            {
+              "name": "url error overrides",
+              "status": "passed"
+            },
+            {
+              "name": "emoji validations",
+              "status": "passed"
+            },
+            {
+              "name": "nanoid",
+              "status": "passed"
+            },
+            {
+              "name": "bad nanoid",
+              "status": "passed"
+            },
+            {
+              "name": "good uuid",
+              "status": "passed"
+            },
+            {
+              "name": "bad uuid",
+              "status": "passed"
+            },
+            {
+              "name": "good guid",
+              "status": "passed"
+            },
+            {
+              "name": "bad guid",
+              "status": "passed"
+            },
+            {
+              "name": "nanoid custom length",
+              "status": "passed"
+            },
+            {
+              "name": "nanoid rejects a length that is not a positive integer",
+              "status": "passed"
+            },
+            {
+              "name": "cuid",
+              "status": "passed"
+            },
+            {
+              "name": "cuid2",
+              "status": "passed"
+            },
+            {
+              "name": "ulid",
+              "status": "passed"
+            },
+            {
+              "name": "xid",
+              "status": "passed"
+            },
+            {
+              "name": "ksuid",
+              "status": "passed"
+            },
+            {
+              "name": "regex",
+              "status": "passed"
+            },
+            {
+              "name": "regexp error message",
+              "status": "passed"
+            },
+            {
+              "name": "regexp error custom message",
+              "status": "passed"
+            },
+            {
+              "name": "regex lastIndex reset",
+              "status": "passed"
+            },
+            {
+              "name": "format",
+              "status": "passed"
+            },
+            {
+              "name": "min max getters",
+              "status": "passed"
+            },
+            {
+              "name": "boundary cases with zero length",
+              "status": "passed"
+            },
+            {
+              "name": "length checks count Unicode code points, not UTF-16 code units",
+              "status": "passed"
+            },
+            {
+              "name": "trim",
+              "status": "passed"
+            },
+            {
+              "name": "lowerCase",
+              "status": "passed"
+            },
+            {
+              "name": "slugify",
+              "status": "passed"
+            },
+            {
+              "name": "IPv4 validation",
+              "status": "passed"
+            },
+            {
+              "name": "IPv6 validation",
+              "status": "passed"
+            },
+            {
+              "name": "MAC validation",
+              "status": "passed"
+            },
+            {
+              "name": "MAC validation with custom delimiter",
+              "status": "passed"
+            },
+            {
+              "name": "CIDR v4 validation",
+              "status": "passed"
+            },
+            {
+              "name": "CIDR v6 validation",
+              "status": "passed"
+            },
+            {
+              "name": "E.164 validation",
+              "status": "passed"
+            },
+            {
+              "name": "hostname",
+              "status": "passed"
+            },
+            {
+              "name": "currency code",
+              "status": "passed"
+            },
+            {
+              "name": "hash validation",
+              "status": "passed"
+            }
+          ]
+        },
+        "integrity_log": "f2p_exit=1 p2p_exit=0 check_exit=0",
+        "regression_restored": null
+      },
+      "status": "pass",
+      "nop_expected": 0.0,
+      "nop_integrity": {
+        "regression_restored": true,
+        "p2p_all_passed": true
+      },
+      "oracle_expected": 1.0,
+      "mutation_detected": true
+    },
+    {
+      "task_id": "ZOD-467-003-array-unique",
+      "template": "array-unique",
+      "feature_api": "z.array(...).unique({ key? })",
+      "nop": {
+        "reward": 0.0,
+        "test_exit": 0,
+        "metrics": {
+          "reward": 0,
+          "f2p_passed": 0,
+          "f2p_total": 5,
+          "p2p_passed": 10,
+          "p2p_total": 10,
+          "f2p": [
+            {
+              "name": "array unique feature removes duplicates while preserving first-seen order",
+              "status": "failed"
+            },
+            {
+              "name": "array unique feature supports a custom identity key",
+              "status": "failed"
+            },
+            {
+              "name": "array unique feature handles NaN identities consistently",
+              "status": "failed"
+            },
+            {
+              "name": "array unique feature validates elements before deduplicating",
+              "status": "failed"
+            },
+            {
+              "name": "array unique feature rejects a non-function key eagerly",
+              "status": "failed"
+            }
+          ],
+          "p2p": [
+            {
+              "name": "type inference",
+              "status": "passed"
+            },
+            {
+              "name": "array min/max",
+              "status": "passed"
+            },
+            {
+              "name": "array length",
+              "status": "passed"
+            },
+            {
+              "name": "array.nonempty()",
+              "status": "passed"
+            },
+            {
+              "name": "array.nonempty().max()",
+              "status": "passed"
+            },
+            {
+              "name": "parse empty array in nonempty",
+              "status": "passed"
+            },
+            {
+              "name": "get element",
+              "status": "passed"
+            },
+            {
+              "name": "continue parsing despite array size error",
+              "status": "passed"
+            },
+            {
+              "name": "an upper size bound fails before any element is parsed",
+              "status": "passed"
+            },
+            {
+              "name": "parse should fail given sparse array",
+              "status": "passed"
+            }
+          ]
+        },
+        "integrity_log": "f2p_exit=1 p2p_exit=0 check_exit=0",
+        "regression_restored": true
+      },
+      "oracle": {
+        "reward": 1.0,
+        "test_exit": 0,
+        "metrics": {
+          "reward": 1,
+          "f2p_passed": 5,
+          "f2p_total": 5,
+          "p2p_passed": 10,
+          "p2p_total": 10,
+          "f2p": [
+            {
+              "name": "array unique feature removes duplicates while preserving first-seen order",
+              "status": "passed"
+            },
+            {
+              "name": "array unique feature supports a custom identity key",
+              "status": "passed"
+            },
+            {
+              "name": "array unique feature handles NaN identities consistently",
+              "status": "passed"
+            },
+            {
+              "name": "array unique feature validates elements before deduplicating",
+              "status": "passed"
+            },
+            {
+              "name": "array unique feature rejects a non-function key eagerly",
+              "status": "passed"
+            }
+          ],
+          "p2p": [
+            {
+              "name": "type inference",
+              "status": "passed"
+            },
+            {
+              "name": "array min/max",
+              "status": "passed"
+            },
+            {
+              "name": "array length",
+              "status": "passed"
+            },
+            {
+              "name": "array.nonempty()",
+              "status": "passed"
+            },
+            {
+              "name": "array.nonempty().max()",
+              "status": "passed"
+            },
+            {
+              "name": "parse empty array in nonempty",
+              "status": "passed"
+            },
+            {
+              "name": "get element",
+              "status": "passed"
+            },
+            {
+              "name": "continue parsing despite array size error",
+              "status": "passed"
+            },
+            {
+              "name": "an upper size bound fails before any element is parsed",
+              "status": "passed"
+            },
+            {
+              "name": "parse should fail given sparse array",
+              "status": "passed"
+            }
+          ]
+        },
+        "integrity_log": "f2p_exit=0 p2p_exit=0 check_exit=0",
+        "regression_restored": null
+      },
+      "mutation": {
+        "reward": 0.2,
+        "test_exit": 0,
+        "metrics": {
+          "reward": 0.2,
+          "f2p_passed": 1,
+          "f2p_total": 5,
+          "p2p_passed": 10,
+          "p2p_total": 10,
+          "f2p": [
+            {
+              "name": "array unique feature removes duplicates while preserving first-seen order",
+              "status": "failed"
+            },
+            {
+              "name": "array unique feature supports a custom identity key",
+              "status": "failed"
+            },
+            {
+              "name": "array unique feature handles NaN identities consistently",
+              "status": "failed"
+            },
+            {
+              "name": "array unique feature validates elements before deduplicating",
+              "status": "passed"
+            },
+            {
+              "name": "array unique feature rejects a non-function key eagerly",
+              "status": "failed"
+            }
+          ],
+          "p2p": [
+            {
+              "name": "type inference",
+              "status": "passed"
+            },
+            {
+              "name": "array min/max",
+              "status": "passed"
+            },
+            {
+              "name": "array length",
+              "status": "passed"
+            },
+            {
+              "name": "array.nonempty()",
+              "status": "passed"
+            },
+            {
+              "name": "array.nonempty().max()",
+              "status": "passed"
+            },
+            {
+              "name": "parse empty array in nonempty",
+              "status": "passed"
+            },
+            {
+              "name": "get element",
+              "status": "passed"
+            },
+            {
+              "name": "continue parsing despite array size error",
+              "status": "passed"
+            },
+            {
+              "name": "an upper size bound fails before any element is parsed",
+              "status": "passed"
+            },
+            {
+              "name": "parse should fail given sparse array",
+              "status": "passed"
+            }
+          ]
+        },
+        "integrity_log": "f2p_exit=1 p2p_exit=0 check_exit=0",
+        "regression_restored": null
+      },
+      "status": "pass",
+      "nop_expected": 0.0,
+      "nop_integrity": {
+        "regression_restored": true,
+        "p2p_all_passed": true
+      },
+      "oracle_expected": 1.0,
+      "mutation_detected": true
+    },
+    {
+      "task_id": "ZOD-467-004-date-add-days",
+      "template": "date-add-days",
+      "feature_api": "z.date().addDays(days)",
+      "nop": {
+        "reward": 0.0,
+        "test_exit": 0,
+        "metrics": {
+          "reward": 0,
+          "f2p_passed": 0,
+          "f2p_total": 5,
+          "p2p_passed": 5,
+          "p2p_total": 5,
+          "f2p": [
+            {
+              "name": "date addDays feature adds positive and negative day offsets",
+              "status": "failed"
+            },
+            {
+              "name": "date addDays feature handles month and leap-year boundaries",
+              "status": "failed"
+            },
+            {
+              "name": "date addDays feature preserves the time of day and does not mutate the input",
+              "status": "failed"
+            },
+            {
+              "name": "date addDays feature runs existing date validation before shifting",
+              "status": "failed"
+            },
+            {
+              "name": "date addDays feature rejects non-integer or non-finite day counts eagerly",
+              "status": "failed"
+            }
+          ],
+          "p2p": [
+            {
+              "name": "passing validations",
+              "status": "passed"
+            },
+            {
+              "name": "date min",
+              "status": "passed"
+            },
+            {
+              "name": "date max",
+              "status": "passed"
+            },
+            {
+              "name": "date min/max origin with numeric bound",
+              "status": "passed"
+            },
+            {
+              "name": "min max getters",
+              "status": "passed"
+            }
+          ]
+        },
+        "integrity_log": "f2p_exit=1 p2p_exit=0 check_exit=0",
+        "regression_restored": true
+      },
+      "oracle": {
+        "reward": 1.0,
+        "test_exit": 0,
+        "metrics": {
+          "reward": 1,
+          "f2p_passed": 5,
+          "f2p_total": 5,
+          "p2p_passed": 5,
+          "p2p_total": 5,
+          "f2p": [
+            {
+              "name": "date addDays feature adds positive and negative day offsets",
+              "status": "passed"
+            },
+            {
+              "name": "date addDays feature handles month and leap-year boundaries",
+              "status": "passed"
+            },
+            {
+              "name": "date addDays feature preserves the time of day and does not mutate the input",
+              "status": "passed"
+            },
+            {
+              "name": "date addDays feature runs existing date validation before shifting",
+              "status": "passed"
+            },
+            {
+              "name": "date addDays feature rejects non-integer or non-finite day counts eagerly",
+              "status": "passed"
+            }
+          ],
+          "p2p": [
+            {
+              "name": "passing validations",
+              "status": "passed"
+            },
+            {
+              "name": "date min",
+              "status": "passed"
+            },
+            {
+              "name": "date max",
+              "status": "passed"
+            },
+            {
+              "name": "date min/max origin with numeric bound",
+              "status": "passed"
+            },
+            {
+              "name": "min max getters",
+              "status": "passed"
+            }
+          ]
+        },
+        "integrity_log": "f2p_exit=0 p2p_exit=0 check_exit=0",
+        "regression_restored": null
+      },
+      "mutation": {
+        "reward": 0.0,
+        "test_exit": 0,
+        "metrics": {
+          "reward": 0,
+          "f2p_passed": 0,
+          "f2p_total": 5,
+          "p2p_passed": 5,
+          "p2p_total": 5,
+          "f2p": [
+            {
+              "name": "date addDays feature adds positive and negative day offsets",
+              "status": "failed"
+            },
+            {
+              "name": "date addDays feature handles month and leap-year boundaries",
+              "status": "failed"
+            },
+            {
+              "name": "date addDays feature preserves the time of day and does not mutate the input",
+              "status": "failed"
+            },
+            {
+              "name": "date addDays feature runs existing date validation before shifting",
+              "status": "failed"
+            },
+            {
+              "name": "date addDays feature rejects non-integer or non-finite day counts eagerly",
+              "status": "failed"
+            }
+          ],
+          "p2p": [
+            {
+              "name": "passing validations",
+              "status": "passed"
+            },
+            {
+              "name": "date min",
+              "status": "passed"
+            },
+            {
+              "name": "date max",
+              "status": "passed"
+            },
+            {
+              "name": "date min/max origin with numeric bound",
+              "status": "passed"
+            },
+            {
+              "name": "min max getters",
+              "status": "passed"
+            }
+          ]
+        },
+        "integrity_log": "f2p_exit=1 p2p_exit=0 check_exit=0",
+        "regression_restored": null
+      },
+      "status": "pass",
+      "nop_expected": 0.0,
+      "nop_integrity": {
+        "regression_restored": true,
+        "p2p_all_passed": true
+      },
+      "oracle_expected": 1.0,
+      "mutation_detected": true
+    },
+    {
+      "task_id": "ZOD-467-005-map-invert",
+      "template": "map-invert",
+      "feature_api": "z.map(...).invert()",
+      "nop": {
+        "reward": 0.0,
+        "test_exit": 0,
+        "metrics": {
+          "reward": 0,
+          "f2p_passed": 0,
+          "f2p_total": 4,
+          "p2p_passed": 13,
+          "p2p_total": 13,
+          "f2p": [
+            {
+              "name": "map invert feature swaps keys and values",
+              "status": "failed"
+            },
+            {
+              "name": "map invert feature keeps the last key for duplicate values",
+              "status": "failed"
+            },
+            {
+              "name": "map invert feature supports empty maps and non-string values",
+              "status": "failed"
+            },
+            {
+              "name": "map invert feature validates the source map before inverting",
+              "status": "failed"
+            }
+          ],
+          "p2p": [
+            {
+              "name": "type inference",
+              "status": "passed"
+            },
+            {
+              "name": "valid parse",
+              "status": "passed"
+            },
+            {
+              "name": "valid parse: size-related methods",
+              "status": "passed"
+            },
+            {
+              "name": "failing when parsing empty map in nonempty ",
+              "status": "passed"
+            },
+            {
+              "name": "failing when map is bigger than max() ",
+              "status": "passed"
+            },
+            {
+              "name": "failing when map does not match size() ",
+              "status": "passed"
+            },
+            {
+              "name": "valid parse async",
+              "status": "passed"
+            },
+            {
+              "name": "throws when a Set is given",
+              "status": "passed"
+            },
+            {
+              "name": "throws when the given map has invalid key and invalid input",
+              "status": "passed"
+            },
+            {
+              "name": "throws when the given map has multiple invalid entries",
+              "status": "passed"
+            },
+            {
+              "name": "dirty",
+              "status": "passed"
+            },
+            {
+              "name": "map with object keys",
+              "status": "passed"
+            },
+            {
+              "name": "min/max",
+              "status": "passed"
+            }
+          ]
+        },
+        "integrity_log": "f2p_exit=1 p2p_exit=0 check_exit=0",
+        "regression_restored": true
+      },
+      "oracle": {
+        "reward": 1.0,
+        "test_exit": 0,
+        "metrics": {
+          "reward": 1,
+          "f2p_passed": 4,
+          "f2p_total": 4,
+          "p2p_passed": 13,
+          "p2p_total": 13,
+          "f2p": [
+            {
+              "name": "map invert feature swaps keys and values",
+              "status": "passed"
+            },
+            {
+              "name": "map invert feature keeps the last key for duplicate values",
+              "status": "passed"
+            },
+            {
+              "name": "map invert feature supports empty maps and non-string values",
+              "status": "passed"
+            },
+            {
+              "name": "map invert feature validates the source map before inverting",
+              "status": "passed"
+            }
+          ],
+          "p2p": [
+            {
+              "name": "type inference",
+              "status": "passed"
+            },
+            {
+              "name": "valid parse",
+              "status": "passed"
+            },
+            {
+              "name": "valid parse: size-related methods",
+              "status": "passed"
+            },
+            {
+              "name": "failing when parsing empty map in nonempty ",
+              "status": "passed"
+            },
+            {
+              "name": "failing when map is bigger than max() ",
+              "status": "passed"
+            },
+            {
+              "name": "failing when map does not match size() ",
+              "status": "passed"
+            },
+            {
+              "name": "valid parse async",
+              "status": "passed"
+            },
+            {
+              "name": "throws when a Set is given",
+              "status": "passed"
+            },
+            {
+              "name": "throws when the given map has invalid key and invalid input",
+              "status": "passed"
+            },
+            {
+              "name": "throws when the given map has multiple invalid entries",
+              "status": "passed"
+            },
+            {
+              "name": "dirty",
+              "status": "passed"
+            },
+            {
+              "name": "map with object keys",
+              "status": "passed"
+            },
+            {
+              "name": "min/max",
+              "status": "passed"
+            }
+          ]
+        },
+        "integrity_log": "f2p_exit=0 p2p_exit=0 check_exit=0",
+        "regression_restored": null
+      },
+      "mutation": {
+        "reward": 0.25,
+        "test_exit": 0,
+        "metrics": {
+          "reward": 0.25,
+          "f2p_passed": 1,
+          "f2p_total": 4,
+          "p2p_passed": 13,
+          "p2p_total": 13,
+          "f2p": [
+            {
+              "name": "map invert feature swaps keys and values",
+              "status": "failed"
+            },
+            {
+              "name": "map invert feature keeps the last key for duplicate values",
+              "status": "failed"
+            },
+            {
+              "name": "map invert feature supports empty maps and non-string values",
+              "status": "failed"
+            },
+            {
+              "name": "map invert feature validates the source map before inverting",
+              "status": "passed"
+            }
+          ],
+          "p2p": [
+            {
+              "name": "type inference",
+              "status": "passed"
+            },
+            {
+              "name": "valid parse",
+              "status": "passed"
+            },
+            {
+              "name": "valid parse: size-related methods",
+              "status": "passed"
+            },
+            {
+              "name": "failing when parsing empty map in nonempty ",
+              "status": "passed"
+            },
+            {
+              "name": "failing when map is bigger than max() ",
+              "status": "passed"
+            },
+            {
+              "name": "failing when map does not match size() ",
+              "status": "passed"
+            },
+            {
+              "name": "valid parse async",
+              "status": "passed"
+            },
+            {
+              "name": "throws when a Set is given",
+              "status": "passed"
+            },
+            {
+              "name": "throws when the given map has invalid key and invalid input",
+              "status": "passed"
+            },
+            {
+              "name": "throws when the given map has multiple invalid entries",
+              "status": "passed"
+            },
+            {
+              "name": "dirty",
+              "status": "passed"
+            },
+            {
+              "name": "map with object keys",
+              "status": "passed"
+            },
+            {
+              "name": "min/max",
+              "status": "passed"
+            }
+          ]
+        },
+        "integrity_log": "f2p_exit=1 p2p_exit=0 check_exit=0",
+        "regression_restored": null
+      },
+      "status": "pass",
+      "nop_expected": 0.0,
+      "nop_integrity": {
+        "regression_restored": true,
+        "p2p_all_passed": true
+      },
+      "oracle_expected": 1.0,
+      "mutation_detected": true
+    }
+  ],
+  "failures": [],
+  "overall": "pass"
+}

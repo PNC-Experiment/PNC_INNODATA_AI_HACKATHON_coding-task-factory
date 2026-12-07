@@ -1,0 +1,71 @@
+{
+  "reward": 0.2,
+  "f2p_passed": 1,
+  "f2p_total": 5,
+  "p2p_passed": 10,
+  "p2p_total": 10,
+  "f2p": [
+    {
+      "name": "array unique feature removes duplicates while preserving first-seen order",
+      "status": "failed"
+    },
+    {
+      "name": "array unique feature supports a custom identity key",
+      "status": "failed"
+    },
+    {
+      "name": "array unique feature handles NaN identities consistently",
+      "status": "failed"
+    },
+    {
+      "name": "array unique feature validates elements before deduplicating",
+      "status": "passed"
+    },
+    {
+      "name": "array unique feature rejects a non-function key eagerly",
+      "status": "failed"
+    }
+  ],
+  "p2p": [
+    {
+      "name": "type inference",
+      "status": "passed"
+    },
+    {
+      "name": "array min/max",
+      "status": "passed"
+    },
+    {
+      "name": "array length",
+      "status": "passed"
+    },
+    {
+      "name": "array.nonempty()",
+      "status": "passed"
+    },
+    {
+      "name": "array.nonempty().max()",
+      "status": "passed"
+    },
+    {
+      "name": "parse empty array in nonempty",
+      "status": "passed"
+    },
+    {
+      "name": "get element",
+      "status": "passed"
+    },
+    {
+      "name": "continue parsing despite array size error",
+      "status": "passed"
+    },
+    {
+      "name": "an upper size bound fails before any element is parsed",
+      "status": "passed"
+    },
+    {
+      "name": "parse should fail given sparse array",
+      "status": "passed"
+    }
+  ]
+}

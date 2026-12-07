@@ -1,0 +1,39 @@
+{
+  "task_id": "ZOD-467-004-date-add-days",
+  "template": "date-add-days",
+  "title": "Add Day Offsets to Zod Date Schemas",
+  "family": "date",
+  "difficulty": "medium",
+  "feature_api": "z.date().addDays(days)",
+  "source_module": "packages/zod/src/v4/classic/schemas.ts",
+  "base_commit": "b500a2ee95134f81d74da7911d7378dd2853d042",
+  "repo_tag": "v4.6.7",
+  "repo_url": "https://github.com/colinhacks/zod",
+  "baseline_archive_sha256": "458f0334064e952270939b5fb6248214e5bc099af634f8c43134aa3a2cd0ab83",
+  "baseline_source_sha256": "95b134b255f29fe5ac4dda3f64f85eaabd73a6476910abb175e59de1440fc16e",
+  "patched_source_sha256": "3f4f701e891e6a8dc7e27a460dafccfc02991044fed8f041e158f349ee1f4542",
+  "patch_sha256": "12f18076b1e873cfeeda1da145d29fae1954a38b8764dc3cbc76c7e2b48b2b65",
+  "feature_test_sha256": "93c7e8a3ef1b72ffadf038a3e6b57ac936ad2a937ab15b763f544267bbdf867e",
+  "p2p_test": "packages/zod/src/v4/classic/tests/date.test.ts",
+  "p2p_test_sha256": "5c9ea7fb807e69747e7b2df0c99324bc40881e810c2d9360cfa45a663226b022",
+  "mutation": {
+    "find": "      return inst.transform((value) => new Date(value.getTime() + days * 86_400_000));",
+    "replace": "      return inst.transform((value) => new Date(value.getTime()));"
+  },
+  "seed": "pnc-innodata-2026",
+  "pipeline_version": "1.1.0",
+  "f2p": [
+    "date addDays feature adds positive and negative day offsets",
+    "date addDays feature handles month and leap-year boundaries",
+    "date addDays feature preserves the time of day and does not mutate the input",
+    "date addDays feature runs existing date validation before shifting",
+    "date addDays feature rejects non-integer or non-finite day counts eagerly"
+  ],
+  "p2p": [
+    "passing validations",
+    "date min",
+    "date max",
+    "date min/max origin with numeric bound",
+    "min max getters"
+  ]
+}

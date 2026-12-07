@@ -1,0 +1,42 @@
+{
+  "status": "pass",
+  "harbor": "/tmp/opencode/harbor/venv312/bin/harbor",
+  "harbor_version": "0.25.0",
+  "tasks": [
+    {
+      "task_id": "ZOD-467-001-number-clamp",
+      "status": "pass",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "task_id": "ZOD-467-002-string-truncate",
+      "status": "pass",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "task_id": "ZOD-467-003-array-unique",
+      "status": "pass",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "task_id": "ZOD-467-004-date-add-days",
+      "status": "pass",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "task_id": "ZOD-467-005-map-invert",
+      "status": "pass",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

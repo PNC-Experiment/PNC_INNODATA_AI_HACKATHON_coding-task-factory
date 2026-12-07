@@ -19,6 +19,7 @@ describe("number clamp feature", () => {
   });
 
   test("rejects invalid bounds eagerly", () => {
+    expect(z.number().clamp(1, 2).parse(5)).toBe(2);
     expect(() => z.number().clamp(5, 1)).toThrow(RangeError);
     expect(() => z.number().clamp(Number.NaN, 1)).toThrow(TypeError);
   });

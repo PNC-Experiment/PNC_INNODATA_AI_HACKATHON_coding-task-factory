@@ -1,37 +1,55 @@
-# Environment Blocker (Docker and Harbor)
+# Environment Blocker: Docker Containers
 
 ## Observed on the execution host
 
-- `docker` binary may be absent; `docker info` fails because `/var/run/docker.sock` does not exist.
-- PID 1 is not systemd (`systemctl` cannot connect to the bus).
+- The Docker binary is installed. The daemon can be started manually with
+  `dockerd --storage-driver=vfs --iptables=false --bridge=none`.
+- Container creation still fails:
+
+  ```
+  failed to register layer ... Error creating mount namespace before pivot: operation not permitted
+  ```
+
 - `unshare -Ur true` returns `Operation not permitted`.
-- `/proc/self/status` reports `CapEff: 0000000000000000` even for uid 0. The container has no effective capabilities, so a Docker daemon cannot be started, even as root.
-- Even root cannot create `/repo`, `/tests`, `/logs` at the filesystem root of this host.
-- Harbor 0.25.0 requires Python >=3.12; this host has Python 3.11.2. Harbor CLI is not installed.
-- Network access to GitHub, npm and PyPI works.
+- `/proc/self/status` reports `CapEff: 0000000000000000`; the environment has no effective
+  capabilities, so namespaces cannot be created even as root.
+- `docker run hello-world` cannot complete.
+- Harbor 0.25.0 itself is installed in a Python 3.12 virtual environment and `harbor lint` passes on
+  all five tasks. The blocker is the container runtime, not Harbor or the task packages.
 
 ## Consequence
 
-Harbor NOP and Oracle runs cannot be executed. No Docker image was built and no Harbor trial was run. Local Vitest-based verification was performed instead and is labelled as local analogue evidence only.
+Real Harbor NOP/Oracle trials cannot run on this development host. The committed local evidence runs
+the shipped `tests/test.sh` against a fresh baseline with Harbor's `/repo`, `/tests`, `/logs` and
+`/solution` contract and labels it `PASS (local contract)`. It is not claimed as a Docker run.
+GitHub Actions provides the Docker-capable runner for real Harbor evidence.
 
-## Exact commands that failed
+## Reproduction
 
-```
+```bash
 docker info
-# Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
-
 unshare -Ur true
-# unshare: unshare failed: Operation not permitted
-
-id
-# uid=0(root) ... but CapEff=0
+grep CapEff /proc/self/status
+docker run --rm hello-world
 ```
 
-## To complete FC7-FC9 on a capable host
+## Real Harbor path
 
-1. Install and start Docker (or Docker Desktop) with a working `/var/run/docker.sock`.
-2. Install Python 3.12+ and `pip install harbor==0.25.0` (or the exact event-provided 0.25.x build).
-3. From `HACKATHON_FINAL/`, run for each task:
-   `harbor run -p tasks/<TASK_ID> -a nop -k 1 -o out/<TASK_ID>-nop --no-delete -y`
-   `harbor run -p tasks/<TASK_ID> -a oracle -k 1 -o out/<TASK_ID>-oracle --no-delete -y`
-4. Accept a task only if NOP reward is 0.0 and Oracle reward is 1.0.
+The repository includes `.github/workflows/harbor.yml`. On a push to `main` it:
+
+1. discovers every directory under `tasks/` with a `task.toml`;
+2. runs `harbor run -p tasks/<TASK> -a nop -k 1 -o out/<TASK>-nop --no-delete -y`;
+3. runs the Oracle trial with `-a oracle`;
+4. asserts NOP `0.0` and Oracle `1.0`;
+5. uploads the trial logs and verifier output as artifacts;
+6. commits the summary and verifier logs to `evidence/harbor-ci/` and refreshes the reports.
+
+For a manual Docker-capable host:
+
+```bash
+TASK=tasks/ZOD-467-001-number-clamp
+harbor run -p "$TASK" -a nop -k 1 -o out/nop --no-delete -y
+harbor run -p "$TASK" -a oracle -k 1 -o out/oracle --no-delete -y
+```
+
+Accept a task only when the NOP reward is `0.0` and the Oracle reward is `1.0`.

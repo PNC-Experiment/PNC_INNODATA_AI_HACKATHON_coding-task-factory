@@ -1,0 +1,3 @@
+map invert feature swaps keys and values: failed
+map invert feature keeps the last key for duplicate values: failed
+map invert feature supports empty maps and non-string values: failed

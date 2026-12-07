@@ -1,0 +1,5 @@
+date addDays feature adds positive and negative day offsets: failed
+date addDays feature handles month and leap-year boundaries: failed
+date addDays feature preserves the time of day and does not mutate the input: failed
+date addDays feature runs existing date validation before shifting: failed
+date addDays feature rejects non-integer or non-finite day counts eagerly: failed

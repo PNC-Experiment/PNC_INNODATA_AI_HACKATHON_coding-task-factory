@@ -1,0 +1,44 @@
+{
+  "task_id": "ZOD-467-003-array-unique",
+  "template": "array-unique",
+  "title": "Add Stable Deduplication to Zod Array Schemas",
+  "family": "array",
+  "difficulty": "medium",
+  "feature_api": "z.array(...).unique({ key? })",
+  "source_module": "packages/zod/src/v4/classic/schemas.ts",
+  "base_commit": "b500a2ee95134f81d74da7911d7378dd2853d042",
+  "repo_tag": "v4.6.7",
+  "repo_url": "https://github.com/colinhacks/zod",
+  "baseline_archive_sha256": "458f0334064e952270939b5fb6248214e5bc099af634f8c43134aa3a2cd0ab83",
+  "baseline_source_sha256": "95b134b255f29fe5ac4dda3f64f85eaabd73a6476910abb175e59de1440fc16e",
+  "patched_source_sha256": "ea35fffde2b88043d2c882e5c395fbd65acebf2dffc31384d20da3f3bcae45e0",
+  "patch_sha256": "5a4f584d3d22d50dc260ab43f190f7441952679af8bcf97d8baa38dfe73c6a46",
+  "feature_test_sha256": "b81418a29d55c42cecaf16f3dc69bedeaa7297e2a05f4a7900a3524f895ba675",
+  "p2p_test": "packages/zod/src/v4/classic/tests/array.test.ts",
+  "p2p_test_sha256": "763318a811d86e53f2d2dade467dbe28386e5d639ef165e497bfb63f427b6150",
+  "mutation": {
+    "find": "          const identity = key ? key(item) : item;\n          if (!seen.has(identity)) {\n            seen.add(identity);\n            result.push(item);\n          }",
+    "replace": "          result.push(item);"
+  },
+  "seed": "pnc-innodata-2026",
+  "pipeline_version": "1.1.0",
+  "f2p": [
+    "array unique feature removes duplicates while preserving first-seen order",
+    "array unique feature supports a custom identity key",
+    "array unique feature handles NaN identities consistently",
+    "array unique feature validates elements before deduplicating",
+    "array unique feature rejects a non-function key eagerly"
+  ],
+  "p2p": [
+    "type inference",
+    "array min/max",
+    "array length",
+    "array.nonempty()",
+    "array.nonempty().max()",
+    "parse empty array in nonempty",
+    "get element",
+    "continue parsing despite array size error",
+    "an upper size bound fails before any element is parsed",
+    "parse should fail given sparse array"
+  ]
+}
