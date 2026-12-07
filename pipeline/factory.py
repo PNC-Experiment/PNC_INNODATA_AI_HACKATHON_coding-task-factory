@@ -52,7 +52,9 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     repo = load_repo(_repo_root(args.repo), deps=_path(args.deps) if args.deps else None)
     result = doctor(repo, harbor_bin=args.harbor)
     _print(result)
-    return 0 if result["ready_for_probe"] else 1
+    if getattr(args, "strict", False) and not result["ready_for_probe"]:
+        return 1
+    return 0
 
 
 def cmd_generate(args: argparse.Namespace) -> int:
@@ -257,6 +259,11 @@ def build_parser() -> argparse.ArgumentParser:
     doctor_parser = subparsers.add_parser("doctor", help="Check the repository, dependencies and tools")
     common(doctor_parser)
     doctor_parser.add_argument("--harbor", default=None, help="Harbor executable (defaults to PATH)")
+    doctor_parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="Exit nonzero unless probe dependencies (node_modules) are installed",
+    )
     doctor_parser.set_defaults(func=cmd_doctor)
 
     generate_parser = subparsers.add_parser("generate", help="Generate Harbor task packages")

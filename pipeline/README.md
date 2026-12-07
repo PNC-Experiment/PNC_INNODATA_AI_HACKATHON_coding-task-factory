@@ -16,7 +16,8 @@ python3 pipeline/factory.py all      --repo . --out tasks
 ```
 
 - `doctor` checks the repository pin, baseline archive hash, source hash, license, Node/pnpm/git,
-  Docker daemon and Harbor binary. Probe readiness and Harbor readiness are reported separately.
+  Docker daemon and Harbor binary. Probe readiness and Harbor readiness are reported separately;
+  pass `--strict` to exit nonzero when probe dependencies are missing.
 - `generate` selects templates, applies each template's exact edits to the baseline source, probes
   the unpatched baseline and the reference patch, and emits a task package per template.
 - `validate` executes the shipped `tests/test.sh` against a fresh baseline workspace for three

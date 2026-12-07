@@ -78,8 +78,9 @@ python3 pipeline/factory.py report --repo . --tasks tasks --evidence evidence --
   --templates number-clamp,string-truncate,array-unique,date-add-days,map-invert
 ```
 
-`python3 pipeline/factory.py all ...` runs the full sequence. `python3 -m unittest discover -s
-pipeline/tests -t pipeline -v` runs the unit and package tests.
+`python3 pipeline/factory.py all ...` runs the full sequence. `doctor` reports probe and Harbor
+readiness; add `--strict` if missing probe dependencies should be an error. `python3 -m unittest
+discover -s pipeline/tests -t pipeline -v` runs the unit and package tests.
 
 ## Real Harbor run
 
