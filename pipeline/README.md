@@ -41,6 +41,7 @@ workspace at an existing `node_modules` tree; `--keep-workspace` keeps the tempo
 | `taskfactory/generate.py` | edit application, unified patch, baseline/Oracle/P2P probes, package emission |
 | `taskfactory/localrun.py` | local Harbor-contract NOP/Oracle/mutation/integrity harness |
 | `taskfactory/reports.py` | structure, distinctness, repeatability, compliance and index reports |
+| `harbor_ci.py` | parse trial-level Harbor results, assert NOP/Oracle, record CI evidence |
 | `factory.py` | CLI entry point |
 
 ## Template contract

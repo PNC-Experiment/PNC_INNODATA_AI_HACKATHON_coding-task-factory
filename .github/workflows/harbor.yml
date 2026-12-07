@@ -64,43 +64,7 @@ jobs:
       - name: Assert rewards
         if: always()
         run: |
-          python3 - <<'PY'
-          import json
-          import os
-          import pathlib
-          import sys
-
-          task = os.environ["TASK_NAME"]
-          expected = {"nop": 0.0, "oracle": 1.0}
-          failed = False
-          for kind in ("nop", "oracle"):
-              root = pathlib.Path("out") / f"{task}-{kind}"
-              job_files = []
-              for path in root.rglob("result.json"):
-                  try:
-                      data = json.loads(path.read_text())
-                  except Exception:
-                      continue
-                  if "trial_results" in data:
-                      job_files.append(path)
-              if not job_files:
-                  print(f"::error::No job result.json for {kind} under {root}")
-                  failed = True
-                  continue
-              rewards = []
-              for path in job_files:
-                  data = json.loads(path.read_text())
-                  for trial in data.get("trial_results", []):
-                      verifier = trial.get("verifier_result") or {}
-                      values = verifier.get("rewards") or {}
-                      rewards.append(values.get("reward"))
-              print(f"{kind}: {rewards}")
-              if not rewards or any(value != expected[kind] for value in rewards):
-                  print(f"::error::{kind} reward mismatch: expected {expected[kind]}, got {rewards}")
-                  failed = True
-          sys.exit(1 if failed else 0)
-        env:
-          TASK_NAME: ${{ matrix.task }}
+          python pipeline/harbor_ci.py assert --out out --task "${{ matrix.task }}"
       - name: Show results and verifier logs
         if: always()
         run: |
@@ -138,66 +102,7 @@ jobs:
           path: out
       - name: Build Harbor CI summary
         run: |
-          python3 - <<'PY'
-          import datetime as dt
-          import json
-          import pathlib
-          import shutil
-
-          out = pathlib.Path("out")
-          evidence = pathlib.Path("evidence/harbor-ci")
-          shutil.rmtree(evidence, ignore_errors=True)
-          evidence.mkdir(parents=True, exist_ok=True)
-          tasks = sorted({path.name.rsplit("-", 1)[0] for path in out.glob("*-nop") if path.is_dir()})
-          summary = {
-              "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
-              "source": "GitHub Actions real Harbor 0.25 run",
-              "workflow_run": f"{__import__('os').environ.get('GITHUB_SERVER_URL', 'https://github.com')}/"
-                              f"{__import__('os').environ.get('GITHUB_REPOSITORY', '')}/actions/runs/"
-                              f"{__import__('os').environ.get('GITHUB_RUN_ID', '')}",
-              "tasks": [],
-          }
-          failures = []
-          for task in tasks:
-              item = {"task_id": task, "nop": None, "oracle": None, "status": "fail"}
-              for kind in ("nop", "oracle"):
-                  case_root = out / f"{task}-{kind}"
-                  job_files = []
-                  for path in case_root.rglob("result.json"):
-                      try:
-                          data = json.loads(path.read_text())
-                      except Exception:
-                          continue
-                      if "trial_results" in data:
-                          job_files.append((path, data))
-                  rewards = []
-                  for path, data in job_files:
-                      for trial in data.get("trial_results", []):
-                          verifier = trial.get("verifier_result") or {}
-                          values = verifier.get("rewards") or {}
-                          rewards.append(values.get("reward"))
-                      target = evidence / task / kind / path.parent.name
-                      target.mkdir(parents=True, exist_ok=True)
-                      shutil.copy2(path, target / "result.json")
-                  verifier_dirs = sorted(case_root.rglob("verifier"))
-                  for index, verifier_dir in enumerate(verifier_dirs):
-                      target = evidence / task / kind / f"verifier-{index}"
-                      target.mkdir(parents=True, exist_ok=True)
-                      for name in ("reward.txt", "metrics.json", "f2p.log", "p2p.log", "integrity.log", "failures.log"):
-                          source = verifier_dir / name
-                          if source.is_file():
-                              shutil.copy2(source, target / name)
-                  item[kind] = rewards[0] if len(rewards) == 1 else rewards
-                  expected = 0.0 if kind == "nop" else 1.0
-                  if not rewards or any(value != expected for value in rewards):
-                      failures.append(f"{task} {kind}: {rewards}")
-              item["status"] = "pass" if item["nop"] == 0.0 and item["oracle"] == 1.0 else "fail"
-              summary["tasks"].append(item)
-          summary["overall"] = "pass" if summary["tasks"] and not failures else "fail"
-          summary["failures"] = failures
-          (evidence / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-          print(json.dumps(summary, indent=2))
-          PY
+          python pipeline/harbor_ci.py record --out out --evidence evidence/harbor-ci
       - name: Refresh compliance documents
         if: always()
         run: |

@@ -5,46 +5,35 @@
   "tasks": [
     {
       "task_id": "ZOD-467-001-number-clamp",
-      "nop": [],
-      "oracle": [],
-      "status": "fail"
+      "nop": 0.0,
+      "oracle": 1.0,
+      "status": "pass"
     },
     {
       "task_id": "ZOD-467-002-string-truncate",
-      "nop": [],
-      "oracle": [],
-      "status": "fail"
+      "nop": 0.0,
+      "oracle": 1.0,
+      "status": "pass"
     },
     {
       "task_id": "ZOD-467-003-array-unique",
-      "nop": [],
-      "oracle": [],
-      "status": "fail"
+      "nop": 0.0,
+      "oracle": 1.0,
+      "status": "pass"
     },
     {
       "task_id": "ZOD-467-004-date-add-days",
-      "nop": [],
-      "oracle": [],
-      "status": "fail"
+      "nop": 0.0,
+      "oracle": 1.0,
+      "status": "pass"
     },
     {
       "task_id": "ZOD-467-005-map-invert",
-      "nop": [],
-      "oracle": [],
-      "status": "fail"
+      "nop": 0.0,
+      "oracle": 1.0,
+      "status": "pass"
     }
   ],
-  "overall": "fail",
-  "failures": [
-    "ZOD-467-001-number-clamp nop: []",
-    "ZOD-467-001-number-clamp oracle: []",
-    "ZOD-467-002-string-truncate nop: []",
-    "ZOD-467-002-string-truncate oracle: []",
-    "ZOD-467-003-array-unique nop: []",
-    "ZOD-467-003-array-unique oracle: []",
-    "ZOD-467-004-date-add-days nop: []",
-    "ZOD-467-004-date-add-days oracle: []",
-    "ZOD-467-005-map-invert nop: []",
-    "ZOD-467-005-map-invert oracle: []"
-  ]
+  "overall": "pass",
+  "failures": []
 }
