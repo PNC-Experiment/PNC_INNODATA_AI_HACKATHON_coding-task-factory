@@ -1,0 +1,4 @@
+number clamp feature clamps values into the inclusive range: failed
+number clamp feature runs existing validation before clamping: failed
+number clamp feature rejects invalid bounds eagerly: failed
+number clamp feature is immutable across repeated parses: failed

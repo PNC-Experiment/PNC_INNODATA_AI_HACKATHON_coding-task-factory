@@ -12,11 +12,11 @@
 
 | Task | Local contract | Harbor CI | F2P | P2P |
 |---|---|---|---|---|
-| ZOD-467-001-number-clamp | pass | not run | 4 | 33 |
-| ZOD-467-002-string-truncate | pass | not run | 5 | 56 |
-| ZOD-467-003-array-unique | pass | not run | 5 | 10 |
-| ZOD-467-004-date-add-days | pass | not run | 5 | 5 |
-| ZOD-467-005-map-invert | pass | not run | 4 | 13 |
+| ZOD-467-001-number-clamp | pass | fail | 4 | 33 |
+| ZOD-467-002-string-truncate | pass | fail | 5 | 56 |
+| ZOD-467-003-array-unique | pass | fail | 5 | 10 |
+| ZOD-467-004-date-add-days | pass | fail | 5 | 5 |
+| ZOD-467-005-map-invert | pass | fail | 4 | 13 |
 
 ## Automated checks
 

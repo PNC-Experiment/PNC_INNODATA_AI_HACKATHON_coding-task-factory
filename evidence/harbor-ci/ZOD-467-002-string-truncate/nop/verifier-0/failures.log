@@ -1,0 +1,5 @@
+string truncate feature truncates to the requested length: failed
+string truncate feature reserves space for the suffix: failed
+string truncate feature counts Unicode code points rather than UTF-16 units: failed
+string truncate feature rejects invalid lengths and suffixes eagerly: failed
+string truncate feature runs existing validation before truncating: failed

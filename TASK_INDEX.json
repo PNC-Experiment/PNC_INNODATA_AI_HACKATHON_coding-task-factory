@@ -7,7 +7,7 @@
     "f2p_count": 4,
     "p2p_count": 33,
     "local_contract": "pass",
-    "harbor_ci": "not run",
+    "harbor_ci": "fail",
     "path": "tasks/ZOD-467-001-number-clamp"
   },
   {
@@ -18,7 +18,7 @@
     "f2p_count": 5,
     "p2p_count": 56,
     "local_contract": "pass",
-    "harbor_ci": "not run",
+    "harbor_ci": "fail",
     "path": "tasks/ZOD-467-002-string-truncate"
   },
   {
@@ -29,7 +29,7 @@
     "f2p_count": 5,
     "p2p_count": 10,
     "local_contract": "pass",
-    "harbor_ci": "not run",
+    "harbor_ci": "fail",
     "path": "tasks/ZOD-467-003-array-unique"
   },
   {
@@ -40,7 +40,7 @@
     "f2p_count": 5,
     "p2p_count": 5,
     "local_contract": "pass",
-    "harbor_ci": "not run",
+    "harbor_ci": "fail",
     "path": "tasks/ZOD-467-004-date-add-days"
   },
   {
@@ -51,7 +51,7 @@
     "f2p_count": 4,
     "p2p_count": 13,
     "local_contract": "pass",
-    "harbor_ci": "not run",
+    "harbor_ci": "fail",
     "path": "tasks/ZOD-467-005-map-invert"
   }
 ]
